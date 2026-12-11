@@ -1,0 +1,60 @@
+// Accessibility and loading checks on the rebuilt site (the Lighthouse issues fixed after the
+// rewrite). Unlike the parity tests these don't compare with the original: they are rules.
+import { test, expect } from '@playwright/test';
+import { CANDIDATE, SELECTED_PAGES, VIEWPORTS } from './support/pages.mjs';
+import { routeOffline } from './support/routes.mjs';
+
+for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
+  test.describe(`a11y ${path}`, () => {
+    let report;
+
+    test.beforeAll(async ({ browser }) => {
+      const page = await browser.newPage({ viewport: VIEWPORTS.desktop });
+      await routeOffline(page);
+      await page.goto(CANDIDATE + path, { waitUntil: 'load' });
+      report = await page.evaluate(() => {
+        const describe = (el) => el.outerHTML.slice(0, 160);
+        const name = (el) => (el.getAttribute('aria-label')
+          || el.textContent
+          || [...el.querySelectorAll('img[alt]')].map((i) => i.alt).join(' ')).replace(/\s+/g, ' ').trim();
+        const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')]
+          .filter((h) => !h.closest('template'))
+          .map((h) => ({ level: Number(h.tagName[1]), html: describe(h) }));
+        return {
+          mains: document.querySelectorAll('main').length,
+          headingSkips: headings
+            .filter((h, i) => h.level > (i ? headings[i - 1].level : 0) + 1)
+            .map((h) => h.html),
+          unnamedLinks: [...document.querySelectorAll('a[href], [role="button"]')]
+            .filter((a) => !name(a)).map(describe),
+          // a link's or button's accessible name must contain its visible text
+          // (voice control users say what they see)
+          labelMismatches: [...document.querySelectorAll('a[aria-label], button[aria-label], [role="button"][aria-label]')]
+            .filter((el) => {
+              const text = el.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+              return text && !el.getAttribute('aria-label').toLowerCase().includes(text);
+            }).map(describe),
+          imagesWithoutAlt: [...document.images].filter((i) => !i.hasAttribute('alt')).map(describe),
+          // local images reserve their space while loading
+          unsizedImages: [...document.images]
+            .filter((i) => new URL(i.src).origin === location.origin)
+            .filter((i) => !i.getAttribute('width') || !i.getAttribute('height')).map(describe),
+          // the hero video is as large as it renders, before it loads
+          unsizedVideos: [...document.querySelectorAll('video')]
+            .filter((v) => !v.getAttribute('width') || !v.getAttribute('height')).map(describe),
+        };
+      });
+      await page.close();
+    });
+
+    test('has one main landmark', () => expect(report.mains).toBe(1));
+    test('heading levels do not skip', () => expect(report.headingSkips).toEqual([]));
+    test('links and buttons have a name', () => expect(report.unnamedLinks).toEqual([]));
+    test('aria-labels contain the visible text', () => expect(report.labelMismatches).toEqual([]));
+    test('images have an alt attribute', () => expect(report.imagesWithoutAlt).toEqual([]));
+    test('images and videos have width and height', () => {
+      expect(report.unsizedImages).toEqual([]);
+      expect(report.unsizedVideos).toEqual([]);
+    });
+  });
+}

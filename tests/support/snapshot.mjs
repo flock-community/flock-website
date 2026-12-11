@@ -1,7 +1,10 @@
 import { routeOffline } from './routes.mjs';
 
-/** Elements that move continuously or are external embeds: masked in screenshots. */
-export const MASK_SELECTORS = ['.marque', '.marque-mobile', 'video', 'iframe'];
+/**
+ * Elements that move continuously or are external embeds: masked in screenshots.
+ * Hero videos are masked by their container, which crops them (the <video> itself is larger).
+ */
+export const MASK_SELECTORS = ['.marque', '.marque-mobile', '.header-hero-bg-video:has(video)', 'iframe'];
 
 /**
  * Load a page offline, trigger all scroll-into-view interactions and lazy images,
@@ -41,9 +44,10 @@ export async function preparePage(page, url, viewport) {
  */
 export async function contentSnapshot(page) {
   return page.evaluate(() => {
-    // Not content: carousel clones (Swiper loop mode) and Webflow CMS elements that are
-    // permanently hidden (false conditional visibility / empty bound field).
-    const CLONES = '.swiper-slide-duplicate, .slick-cloned, [data-clone], .w-condition-invisible, .w-dyn-bind-empty';
+    // Not visible content: carousel clones (Swiper loop mode), Webflow CMS elements that are
+    // permanently hidden (false conditional visibility / empty bound field) and text for
+    // screen readers only (.sr-only, e.g. headings that complete the outline).
+    const CLONES = '.swiper-slide-duplicate, .slick-cloned, [data-clone], .w-condition-invisible, .w-dyn-bind-empty, .sr-only';
     const visible = (sel) => [...document.querySelectorAll(sel)].filter((el) => !el.closest(CLONES));
     const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();
     // text of an element without embedded <script> data (e.g. Webflow lightbox JSON)

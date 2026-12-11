@@ -19,9 +19,11 @@ const Wrapper = pageWrapper ? 'div' : Fragment;
 <Base {...base}>
   {pageTag?.beforeNav && <PageTag tag={pageTag} />}
   <Nav path={path} />
-  <Wrapper class={pageWrapper ? 'page-wrapper' : undefined}>
-    {pageTag && !pageTag.beforeNav && <PageTag tag={pageTag} />}
-    <slot />
-  </Wrapper>
+  <main>
+    <Wrapper class={pageWrapper ? 'page-wrapper' : undefined}>
+      {pageTag && !pageTag.beforeNav && <PageTag tag={pageTag} />}
+      <slot />
+    </Wrapper>
+  </main>
   <Footer path={path} />
 </Base>

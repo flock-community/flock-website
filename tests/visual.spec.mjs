@@ -13,6 +13,9 @@ const MAX_DIFF_RATIO = Number(process.env.MAX_DIFF_RATIO ?? 0.005);
 async function screenshot(browser, url, viewport) {
   const page = await browser.newPage();
   await preparePage(page, url, viewport);
+  // Videos are blocked offline. Size them as the loaded hero video (1920×1080) on both sites,
+  // so the page looks like it does with the video playing (the rebuild sets this size upfront).
+  await page.evaluate(() => document.querySelectorAll('video').forEach((v) => { v.width = 1920; v.height = 1080; }));
   // freeze continuously moving elements at their start position (both sites), then mask them
   await page.addStyleTag({ content: `${MASK_SELECTORS.join(', ')} { transform: none !important; animation: none !important; }` });
   const png = await page.screenshot({

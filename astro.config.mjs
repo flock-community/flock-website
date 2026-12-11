@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import { satteri } from '@astrojs/markdown-satteri';
+import imageDimensions from './src/integrations/image-dimensions.ts';
 import pathPrefix from './src/integrations/path-prefix.ts';
 
 export default defineConfig({
@@ -10,7 +11,8 @@ export default defineConfig({
   // GitHub Pages serves /foo from foo.html
   build: { format: 'file' },
   trailingSlash: 'never',
-  integrations: [react(), pathPrefix(process.env.PATH_PREFIX || '/')],
+  // imageDimensions runs before pathPrefix: it reads the unprefixed image paths
+  integrations: [react(), imageDimensions(), pathPrefix(process.env.PATH_PREFIX || '/')],
   // keep quotes as written: the original site doesn't use curly quotes
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
   devToolbar: { enabled: false },

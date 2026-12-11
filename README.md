@@ -28,7 +28,7 @@ npm run check    # type-check (.astro, .ts, .tsx)
 | Content (cases, people, posts, videos, events, speakers, …) | `src/content/<collection>/*.md`, schemas in `src/content.config.ts` |
 | Content queries (sorted lists, lookups by id) | `src/lib/content.ts` |
 | Lookup tables | `src/data/*.json` (navigation, technologies, image widths, …), shared meta texts in `src/data/meta.ts` |
-| CSS | `src/styles/*.css`, bundled into `/assets/css/site.css` (`src/lib/css-bundle.ts`) |
+| CSS | `src/styles/*.css`, imported in order by `src/styles/site.css`; Astro bundles and minifies them into `/_astro/` |
 | JS | `src/scripts/main.js` + `modules/` (nav, carousel, team shuffle, lightbox, pop-ups, load more, scroll reveal) |
 | Images, fonts | `public/assets/images`, `public/assets/fonts` |
 | robots.txt, sitemap.xml, CNAME | `src/pages/robots.txt.ts`, `src/pages/[file].ts` |
@@ -45,7 +45,11 @@ npm run check    # type-check (.astro, .ts, .tsx)
   `.md`.
 - **Images**: put them in `public/assets/images`. `<Img sizes="…">` adds a `srcset` with the
   responsive variants (`name-p-500.jpg`, …) when the original's width is listed in
-  `src/data/imageWidths.json`.
+  `src/data/imageWidths.json`. Every local `<img>` gets `width`/`height` attributes from the image
+  file after the build (`src/integrations/image-dimensions.ts`), so its space is reserved while it
+  loads; the CSS (`img { height: auto }`) keeps the rendered size the same.
+- **Image alt text**: give images that are the only content of a link an `alt` (it is the link's
+  name); decorative images get `alt=""`.
 
 ### Components
 
@@ -61,8 +65,15 @@ npm run check    # type-check (.astro, .ts, .tsx)
 ### CSS
 
 The CSS follows the original site's class names and is written desktop-first. Each file can hold
-`@media (max-width: 991px | 767px | 479px)` blocks; the bundler moves all of them after the base
-rules (in that order), so the cascade works the same as the original single stylesheet.
+`@media (max-width: 991px | 767px | 479px)` blocks; a PostCSS plugin (`postcss.config.mjs`) moves
+all of them after the base rules (in that order), so the cascade works the same as the original
+single stylesheet. Add a new file to the `@import` list in `src/styles/site.css`.
+
+- **Headings**: keep the outline in order (h1 → h2 → h3, no skipped levels). When the design needs
+  a different look than the level, use the look classes: `<h2 class="h4">`, `<div class="h1">`. A
+  section without a visible heading can get `<h2 class="sr-only">`.
+- The page content is wrapped in `<main>` (`src/layouts/Page.astro`); it has `display: contents`,
+  so it doesn't affect the layout.
 
 ## Tests
 
@@ -117,8 +128,8 @@ is created by the first workflow run.
 | `sitemap.xml`, `CNAME` | not written | written |
 
 `PATH_PREFIX=/some/folder/` builds the site for a sub folder. After the build, root-relative URLs in
-the HTML get the prefix (`src/integrations/path-prefix.ts`), and the CSS uses relative URLs. Pages
-and components just write root-relative URLs (`/contact`, `/assets/…`).
+the HTML and CSS get the prefix (`src/integrations/path-prefix.ts`). Pages, components and CSS
+just write root-relative URLs (`/contact`, `/assets/…`).
 
 ### Production (later)
 

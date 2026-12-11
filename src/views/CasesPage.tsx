@@ -17,6 +17,7 @@ export default function CasesPage({ cases }: { cases: Case[] }) {
       </div>
       <Checkboxes checks={CHECKS} />
       <div className="container">
+        <h2 className="sr-only">Cases</h2>
         <div className="_100-width">
           <div role="list" className="_100-width">
             {cases.map((item) => <CaseItem key={item.id} item={item} />)}

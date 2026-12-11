@@ -1,5 +1,8 @@
 /* base */
 
+/* .h1 / .h2 / .h4 give another element the look of that heading level, so the heading
+   outline can be correct without changing the design (e.g. <div class="h4">, <h2 class="h4">) */
+
 body {
   background-color: var(--color-bg);
   color: #333;
@@ -8,7 +11,8 @@ body {
   line-height: 20px;
 }
 
-h1 {
+h1,
+.h1 {
   color: var(--color-text);
   letter-spacing: .6px;
   text-transform: uppercase;
@@ -20,7 +24,8 @@ h1 {
   line-height: 48px;
 }
 
-h2 {
+h2,
+.h2 {
   color: #fff;
   text-transform: uppercase;
   margin-top: 20px;
@@ -43,7 +48,8 @@ h3 {
   line-height: 31px;
 }
 
-h4 {
+h4,
+.h4 {
   color: var(--color-text);
   letter-spacing: .6px;
   text-transform: uppercase;
@@ -53,6 +59,16 @@ h4 {
   font-size: 18px;
   font-weight: 400;
   line-height: 24px;
+}
+
+/* h2 has no letter-spacing of its own (on an <h1>, don't take h1's) */
+.h2 {
+  letter-spacing: inherit;
+}
+
+/* keep the inherited alignment when .h4 is on an <h2> (h2 is centered on small screens) */
+.h4 {
+  text-align: inherit;
 }
 
 p {
@@ -198,7 +214,8 @@ blockquote {
 }
 
 @media screen and (max-width: 991px) {
-  h2 {
+  h2,
+  .h2 {
       font-size: 6vw;
     }
 
@@ -215,12 +232,14 @@ blockquote {
 }
 
 @media screen and (max-width: 479px) {
-  h1 {
+  h1,
+  .h1 {
       font-size: 33px;
       line-height: 36px;
     }
 
-  h2 {
+  h2,
+  .h2 {
       text-align: center;
       font-size: 32px;
     }

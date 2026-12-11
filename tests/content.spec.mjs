@@ -5,6 +5,7 @@ import { BASELINE, CANDIDATE, SELECTED_PAGES, VIEWPORTS } from './support/pages.
 import { contentSnapshot, preparePage } from './support/snapshot.mjs';
 import { cached, slug } from './support/cache.mjs';
 import { DEAD_CONTENT } from './support/dead-content.mjs';
+import { applyA11yFixes } from './support/a11y-fixes.mjs';
 
 for (const path of SELECTED_PAGES) {
   test.describe(`content ${path}`, () => {
@@ -24,6 +25,7 @@ for (const path of SELECTED_PAGES) {
       const res = await preparePage(page, CANDIDATE + path, VIEWPORTS.desktop);
       actual = { status: res.status(), ...(await contentSnapshot(page)) };
       await page.close();
+      expected = applyA11yFixes(path, expected, actual);
     });
 
     test('responds with 200', () => {

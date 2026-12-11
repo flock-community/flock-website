@@ -37,7 +37,7 @@ export function LogoItem({ org }: { org: Organisation }) {
   return (
     <div role="listitem" className="partners-logos-item">
       <a href={o.url} className="partners-logos-item">
-        <Img src={o.logo} className={o.kind === 'client' ? 'partners-logos-item-img _2' : 'partners-logos-item-img'} sizes="(max-width: 479px) 17vw, (max-width: 767px) 18vw, (max-width: 991px) 9vw, 8vw" />
+        <Img src={o.logo} alt={o.name} className={o.kind === 'client' ? 'partners-logos-item-img _2' : 'partners-logos-item-img'} sizes="(max-width: 479px) 17vw, (max-width: 767px) 18vw, (max-width: 991px) 9vw, 8vw" />
       </a>
     </div>
   );

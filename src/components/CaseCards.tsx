@@ -41,7 +41,7 @@ export function FeaturedCase({ item }: { item: Case }) {
         <div className="case-small">
           <h3 className="text-centered">{title}</h3>
           <div className="thumbnail-image_parent-small">
-            <Img src={thumbnail} alt="Alt Text" className="image_cover" sizes="(max-width: 479px) 80vw, (max-width: 767px) 78vw, (max-width: 991px) 77vw, 22vw" />
+            <Img src={thumbnail} alt={title} className="image_cover" sizes="(max-width: 479px) 80vw, (max-width: 767px) 78vw, (max-width: 991px) 77vw, 22vw" />
           </div>
         </div>
         <div className="box_button-footer"><Button href={caseUrl(item)} color={color} className="button no-margin" label="Bekijk deze case" /></div>
@@ -61,7 +61,7 @@ export function CaseItem({ item }: { item: Case }) {
       </div>
       <div className="plateau">
         <a href={url} className="case_image cases-page">
-          <Img src={thumbnail} className="image_full-width--contain cases-page" sizes="(max-width: 767px) 83vw, (max-width: 991px) 75vw, 49vw" />
+          <Img src={thumbnail} alt={title} className="image_full-width--contain cases-page" sizes="(max-width: 767px) 83vw, (max-width: 991px) 75vw, 49vw" />
         </a>
         <div className="case-intro">
           <a href={url} className="full-height"><h3 className="text-style-left">{title}</h3><p className="larger">{summary || intro}</p></a>

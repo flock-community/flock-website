@@ -21,6 +21,11 @@ article, aside, details, figcaption, figure, footer, header, main, menu, nav, se
   display: block;
 }
 
+/* the page's main landmark; generates no box, so it doesn't affect the layout */
+main {
+  display: contents;
+}
+
 audio, canvas, progress, video {
   vertical-align: baseline;
   display: inline-block;
@@ -65,6 +70,9 @@ img {
   vertical-align: middle;
   max-width: 100%;
   display: inline-block;
+  /* images get width/height attributes at build time (src/integrations/image-dimensions.ts)
+     to reserve their space; this keeps them rendering at the size they had without */
+  height: auto;
 }
 
 svg:not(:root) {

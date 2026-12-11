@@ -40,7 +40,7 @@ export default function NetwerkPage({ speakers, clientCases, clients, partners }
                 {/* moved into the list by "Load more" (src/scripts/modules/load-more.js) */}
                 <template data-load-more-items="speakers">{speakerCards.slice(FIRST_SPEAKERS)}</template>
                 <div role="navigation" aria-label="List" className="pagination">
-                  <a href="?8d5d7c79_page=2" aria-label="Next Page" className="button speakers-pagination" data-load-more="speakers">
+                  <a href="?8d5d7c79_page=2" className="button speakers-pagination" data-load-more="speakers">
                     <div className="text-button">Load more</div>
                   </a>
                 </div>

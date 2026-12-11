@@ -1,9 +1,10 @@
 ---
-// HTML document: <head> meta tags, analytics, stylesheet and the site script.
+// HTML document: <head> meta tags, analytics, stylesheet (bundled by Astro) and the site script.
 import site from '../data/site.json';
 import defaultOg from '../data/og.json';
 import { production } from '../lib/env';
 import { cleanPath } from '../lib/paths';
+import '../styles/site.css';
 
 export type Og = {
   title?: string;
@@ -52,7 +53,9 @@ const ogImageUrl = ogImage ? site.url + ogImage : '';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google" content="notranslate">
   {canonical && <link rel="canonical" href={site.url + cleanPath(Astro.url.pathname)}>}
-  <link rel="stylesheet" href="/assets/css/site.css">
+  {/* fonts used above the fold (headings, body text), so text doesn't shift when they swap in */}
+  <link rel="preload" href="/assets/fonts/TechnaSans-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="/assets/fonts/robotocondensed/ieVl2ZhZI2eCN5jzbjEETS9weq8-19K7DQk6YvM.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="shortcut icon" href={site.favicon} type="image/x-icon">
   <link rel="apple-touch-icon" href={site.touchIcon}>
   <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalyticsId}`}></script>

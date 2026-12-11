@@ -2,6 +2,8 @@
 
 .event-logo {
   max-width: 100px;
+  /* the width follows the fixed height, not the width attribute */
+  width: auto;
   height: 37px;
   margin-bottom: 10px;
   margin-left: 10px;

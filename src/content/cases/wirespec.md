@@ -16,7 +16,7 @@ But let’s get more specific: imagine two teams working on modules A and B sepa
 
 Theoretically, both teams could adhere to an open API specification and structure their information accordingly.
 
-#### But in practice, open API specs are huge and for that reason difficult to maintain.
+<h2 class="h4">But in practice, open API specs are huge and for that reason difficult to maintain.</h2>
 
 As a result both teams only respect the contract more or less (usually less) and it takes dozens of iterations to have the two modules communicate flawlessly. We’ve seen it fail too many times and dreamt of making our lives easier. We figured a simpler, faster and more concise method must be possible. This is how we started Wirespec.
 
@@ -24,7 +24,7 @@ Our goal was to write a new language which would not only specify how the data n
 
 &zwj;
 
-#### Wirespec isn’t a programming language but rather a contract specification language, one which describes how data is organised and moved around within a software system.
+<h2 class="h4">Wirespec isn’t a programming language but rather a contract specification language, one which describes how data is organised and moved around within a software system.</h2>
 
 &zwj;
 
@@ -34,7 +34,7 @@ Furthermore, it helps generate the necessary code to make this data transfer hap
 
 &zwj;
 
-#### Current status
+<h2 class="h4">Current status</h2>
 
 &zwj;
 

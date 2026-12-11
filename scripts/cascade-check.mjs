@@ -5,7 +5,7 @@
 // Usage: node scripts/cascade-check.mjs [pageFilter] [--widths=1440,991,767,479]
 // Needs: baseline server on :8081 and a fresh build in _site.
 import { chromium } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PAGES } from '../tests/support/pages.mjs';
 import { routeOffline } from '../tests/support/routes.mjs';
@@ -14,7 +14,8 @@ const filter = process.argv.slice(2).find((a) => !a.startsWith('--'));
 const widths = (process.argv.find((a) => a.startsWith('--widths=')) || '--widths=1440,991,767,479').split('=')[1].split(',').map(Number);
 const ORIGINAL_CSS = readFileSync('scraped/assets/cdn.prod.website-files.com/60e1f1787616f6139570f60c/css/flockcommunity.webflow.shared.b28903674.css', 'utf8');
 const FRAMEWORK = ORIGINAL_CSS.split('\n').slice(0, 2093).join('\n');
-const OURS = readFileSync('_site/assets/css/site.css', 'utf8');
+// the CSS bundle Astro emitted (one file, see src/styles/site.css)
+const OURS = readFileSync(join('_site/_astro', readdirSync('_site/_astro').find((f) => f.endsWith('.css'))), 'utf8');
 // With JS disabled the original's WebFont loader doesn't run: give both variants our fonts.
 const FONTS = readFileSync('src/styles/fonts.css', 'utf8');
 // Intentional differences (state handled by our JS instead of Webflow's inline styles, etc.)

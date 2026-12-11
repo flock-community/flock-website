@@ -26,6 +26,7 @@ export default function BlogPage({ posts, people, category }: { posts: Post[]; p
         </div>
       </header>
       <div className="container">
+        <h2 className="sr-only">Blogs</h2>
         <div>
           <div role="list" className="flexbox-content_parent">
             {category
