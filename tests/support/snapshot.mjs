@@ -1,10 +1,11 @@
 import { routeOffline } from './routes.mjs';
 
 /**
- * Elements that move continuously or are external embeds: masked in screenshots.
+ * Elements that move continuously or are external embeds (incl. click-to-play YouTube
+ * thumbnails): masked in screenshots.
  * Hero videos are masked by their container, which crops them (the <video> itself is larger).
  */
-export const MASK_SELECTORS = ['.marque', '.marque-mobile', '.header-hero-bg-video:has(video)', 'iframe'];
+export const MASK_SELECTORS = ['.marque', '.marque-mobile', '.header-hero-bg-video:has(video)', 'iframe', '[data-youtube]'];
 
 /**
  * Load a page offline, trigger all scroll-into-view interactions and lazy images,
@@ -95,8 +96,9 @@ export async function contentSnapshot(page) {
         return lines;
       })(),
       links: visible('a[href]').map((a) => `${link(a.getAttribute('href'))} | ${norm(textOf(a))}${a.target ? ` [${a.target}]` : ''}`),
-      images: visible('img').map((i) => `${asset(i.getAttribute('src'))} | ${i.alt}`),
-      embeds: visible('iframe, video source').map((e) => youtubeId(e.getAttribute('src'))),
+      images: visible('img').filter((i) => !i.closest('[data-youtube]')).map((i) => `${asset(i.getAttribute('src'))} | ${i.alt}`),
+      // click-to-play YouTube buttons count as the embedded video
+      embeds: visible('iframe, video source, [data-youtube]').map((e) => (e.dataset.youtube ? `youtube:${e.dataset.youtube}` : youtubeId(e.getAttribute('src')))),
     };
   });
 }

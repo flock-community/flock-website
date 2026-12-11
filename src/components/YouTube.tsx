@@ -6,17 +6,21 @@ type Props = {
   className?: string;
 };
 
-/** Direct YouTube embed */
-export default function YouTube({ id, title, ratio = 480 / 854, className }: Props) {
+/**
+ * YouTube video, click to play: shows the video's thumbnail and a play button; the player
+ * (an iframe) is only loaded on click (src/scripts/modules/youtube.js). Loading YouTube's
+ * player for every embed up front costs ~1 MB of scripts, cookies and fonts per video.
+ */
+export default function YouTube({ id, title = 'YouTube video', ratio = 480 / 854, className }: Props) {
   return (
     <div style={{ paddingTop: `${ratio * 100}%` }} className={className ? `${className} video-embed` : 'video-embed'}>
-      <iframe
-        src={`https://www.youtube.com/embed/${id}`}
-        title={title || 'YouTube video'}
-        loading="lazy"
-        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-        allowFullScreen
-      />
+      <button type="button" className="video-embed-play" data-youtube={id} data-title={title} aria-label={`Video afspelen: ${title}`}>
+        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} loading="lazy" alt="" width="480" height="360" />
+        <svg viewBox="0 0 68 48" aria-hidden="true">
+          <path className="video-embed-play-bg" d="M66.5 7.7c-.8-2.9-2.5-5.4-5.4-6.2C55.8.1 34 0 34 0S12.2.1 6.9 1.6c-3 .7-4.6 3.2-5.4 6.1C.1 13 0 24 0 24s.1 11 1.5 16.3c.8 2.9 2.5 5.4 5.4 6.2C12.2 47.9 34 48 34 48s21.8-.1 27.1-1.6c3-.7 4.6-3.2 5.4-6.1C67.9 35 68 24 68 24s-.1-11-1.5-16.3z" />
+          <path d="M45 24 27 14v20" fill="#fff" />
+        </svg>
+      </button>
     </div>
   );
 }

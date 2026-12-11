@@ -169,3 +169,30 @@ for (const [site, base] of Object.entries(only)) {
     });
   });
 }
+
+test('analytics and feedback scripts load on the first interaction, not before', async ({ page }) => {
+  const requests = [];
+  page.on('request', (r) => requests.push(r.url()));
+  await routeOffline(page);
+  await page.setViewportSize(VIEWPORTS.desktop);
+  await page.goto(`${CANDIDATE}/contact`, { waitUntil: 'load' });
+  await page.waitForTimeout(1000);
+  const thirdParty = () => requests.filter((u) => /googletagmanager|userback/.test(u));
+  expect(thirdParty()).toEqual([]);
+  expect(await page.evaluate(() => window.dataLayer.length)).toBe(2); // js + config, queued
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => thirdParty().length).toBe(2);
+});
+
+for (const path of ['/flock-tv', '/flock-hack-days']) {
+  test(`YouTube videos on ${path} load the player only when clicked`, async ({ page }) => {
+    const requests = [];
+    page.on('request', (r) => requests.push(r.url()));
+    await preparePage(page, `${CANDIDATE}${path}`, VIEWPORTS.desktop);
+    expect(requests.filter((u) => u.includes('youtube.com/embed'))).toEqual([]);
+    const button = page.locator('button[data-youtube]:visible').first();
+    const id = await button.getAttribute('data-youtube');
+    await button.click();
+    await expect(page.locator(`iframe[src="https://www.youtube.com/embed/${id}?autoplay=1"]`)).toHaveCount(1);
+  });
+}

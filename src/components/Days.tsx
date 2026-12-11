@@ -17,7 +17,7 @@ export function DaySlide({ slide, n }: { slide: Slide; n: number }) {
               <div className="flex-wrapper"><div>{n}</div><div>/6</div></div>
             </div>
             <div className="gallery-pic">
-              {s.youtube && <YouTube id={s.youtube} ratio={0.5620608899297424} className="video-com-days" />}
+              {s.youtube && <YouTube id={s.youtube} title={s.title} ratio={0.5620608899297424} className="video-com-days" />}
               {s.image && (
                 <Img src={s.image} alt={s.imageAlt || s.title} className="image_cover"
                   sizes={community ? '(max-width: 479px) 81vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 33vw' : '100vw'} />

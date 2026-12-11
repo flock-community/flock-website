@@ -58,25 +58,34 @@ const ogImageUrl = ogImage ? site.url + ogImage : '';
   <link rel="preload" href="/assets/fonts/robotocondensed/ieVl2ZhZI2eCN5jzbjEETS9weq8-19K7DQk6YvM.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="shortcut icon" href={site.favicon} type="image/x-icon">
   <link rel="apple-touch-icon" href={site.touchIcon}>
-  <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalyticsId}`}></script>
+  {/* Google Analytics and Userback: configured right away, their scripts load on the first
+      interaction (scroll, pointer, key, touch) so they don't slow down the page load.
+      Queued gtag() calls (the page view) are sent when gtag.js arrives. */}
   <script is:inline set:html={`
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', '${site.googleAnalyticsId}', { anonymize_ip: false });
+    window.Userback = window.Userback || {};
+    Userback.access_token = '${site.userbackToken}';
+    (function () {
+      var events = ['scroll', 'pointerdown', 'pointermove', 'keydown', 'touchstart'];
+      var options = { once: true, passive: true, capture: true };
+      function add(src) {
+        var s = document.createElement('script'); s.async = true; s.src = src;
+        document.head.appendChild(s);
+      }
+      function load() {
+        events.forEach(function (e) { window.removeEventListener(e, load, options); });
+        add('https://www.googletagmanager.com/gtag/js?id=${site.googleAnalyticsId}');
+        add('https://static.userback.io/widget/v1.js');
+      }
+      events.forEach(function (e) { window.addEventListener(e, load, options); });
+    })();
   `}></script>
 </head>
 <body class={bodyClass || undefined}>
   <slot />
-  <script is:inline set:html={`
-    window.Userback = window.Userback || {};
-    Userback.access_token = '${site.userbackToken}';
-    (function (d) {
-      var s = d.createElement('script'); s.async = true;
-      s.src = 'https://static.userback.io/widget/v1.js';
-      (d.head || d.body).appendChild(s);
-    })(document);
-  `}></script>
   <script>
     import '../scripts/main.js';
   </script>
