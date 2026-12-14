@@ -38,25 +38,3 @@
   clear: none;
   margin-right: 15px;
 }
-
-.richtext figure.align-floatright {
-  float: right;
-  clear: none;
-  margin-left: 15px;
-}
-
-.richtext figure.align-center {
-  clear: both;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.richtext figure.align-fullwidth {
-  text-align: center;
-  clear: both;
-  width: 100%;
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  display: block;
-}

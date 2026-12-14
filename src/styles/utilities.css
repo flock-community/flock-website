@@ -35,10 +35,6 @@
   margin-bottom: 0;
 }
 
-.margin-bottom-xs {
-  margin-bottom: 5px;
-}
-
 .hide {
   display: none;
 }
@@ -47,10 +43,6 @@
   justify-content: center;
   width: 100%;
   display: flex;
-}
-
-.dont-delete {
-  display: none;
 }
 
 .no-events {
@@ -101,14 +93,6 @@
 
 .hide-empty-state {
   display: none;
-}
-
-@media screen and (max-width: 991px) {
-
-}
-
-@media screen and (max-width: 767px) {
-
 }
 
 @media screen and (max-width: 479px) {

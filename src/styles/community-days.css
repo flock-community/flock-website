@@ -24,12 +24,6 @@
   font-weight: 700;
 }
 
-.cap-head.in-footer {
-  text-align: left;
-  flex: 0 auto;
-  margin-right: 10px;
-}
-
 .quote {
   text-align: left;
   font-family: Technasans, sans-serif;

@@ -1,41 +1,5 @@
 /* network */
 
-.close-icon {
-  width: 25px;
-  color: var(--color-yellow);
-}
-
-.close-icon:hover {
-  color: var(--color-green);
-}
-
-.pop-up-content {
-  z-index: 5;
-  text-align: center;
-  flex-direction: column;
-  flex: none;
-  justify-content: center;
-  align-items: center;
-  width: 120vh;
-  margin-left: auto;
-  margin-right: auto;
-  display: flex;
-  position: relative;
-}
-
-.close-icon-div {
-  z-index: 5;
-  color: #fff;
-  cursor: pointer;
-  transition: transform .35s ease-out;
-  position: absolute;
-  inset: 5vw 5vw auto auto;
-}
-
-.close-icon-div:hover {
-  transform: scale(1.1);
-}
-
 .pop-up {
   z-index: 9990000;
   background-color: #0d0e0de6;
@@ -106,15 +70,6 @@
 
 .partners-slide_pop-up.is-open {
   display: flex;
-}
-
-.navbar_wrapper {
-  transition: opacity .1s;
-}
-
-.has-popup .navbar_wrapper {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .partners-slide_pop-up {
@@ -408,9 +363,6 @@
 }
 
 @media screen and (max-width: 991px) {
-  .pop-up-content {
-      width: 100%;
-    }
 
   .partners-box {
       padding: 25px;

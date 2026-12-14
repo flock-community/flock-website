@@ -30,11 +30,13 @@
   /* "Animate In" / "Animate In 2": scroll into view (modules/reveal.js adds .is-in).
      Hidden only when JS runs, so content never stays invisible without it. */
   .js .animate-in:not(.is-in),
-  .js .animate:not(.is-in) {
+  .js .animate:not(.is-in),
+  .js [data-reveal]:not(.is-in) {
     opacity: 0;
   }
 
-  .animate-in.is-in {
+  .animate-in.is-in,
+  [data-reveal].is-in {
     animation: reveal 1s var(--ease-out-cubic) .3s backwards;
   }
 
@@ -77,10 +79,5 @@
 
   .marque.clients {
     --marquee-distance: -100vw;
-  }
-
-  .marque-mobile {
-    --marquee-distance: -150vw;
-    animation: marquee 10s linear infinite;
   }
 }

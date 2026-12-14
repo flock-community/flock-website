@@ -11,7 +11,8 @@ import { preparePage } from './support/snapshot.mjs';
 
 export const BASELINE_DIR = '.baseline/_site';
 const BASELINE = 'http://localhost:8081';
-const MAX_DIFF_RATIO = Number(process.env.MAX_DIFF_RATIO ?? 0.0005);
+// a few pixels of anti-aliasing (e.g. rotated text) may differ
+const MAX_DIFF_PIXELS = Number(process.env.MAX_DIFF_PIXELS ?? 50);
 // external embeds and videos (blocked offline, so they never finish loading the same way)
 const MASK = ['iframe', 'video', '[data-youtube]'];
 
@@ -70,7 +71,7 @@ for (const path of SELECTED_PAGES) {
       const ratio = changed / (w * h);
 
       let where = '';
-      if (ratio > MAX_DIFF_RATIO) {
+      if (changed > MAX_DIFF_PIXELS) {
         // the rows that differ, side by side: baseline | current | diff, in
         // test-results/<test>/compare.png
         const rows = diffRows(diff);
@@ -84,7 +85,7 @@ for (const path of SELECTED_PAGES) {
         await testInfo.attach('compare (baseline | current | diff)', { body: comparePng, contentType: 'image/png' });
       }
       expect.soft(b.height, 'page height').toBe(a.height);
-      expect(ratio, `${changed} pixels (${(ratio * 100).toFixed(3)}%) differ${where}`).toBeLessThanOrEqual(MAX_DIFF_RATIO);
+      expect(changed, `${changed} pixels (${(ratio * 100).toFixed(3)}%) differ${where}`).toBeLessThanOrEqual(MAX_DIFF_PIXELS);
     });
   }
 }

@@ -1,52 +1,11 @@
 /* carousel */
 
-.fs-slide-content {
-  width: 60vw;
-  position: relative;
-}
-
-.fs-slider {
-  background-color: #0000;
-  justify-content: center;
-  width: 800px;
-  height: 540px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 50px;
-  display: flex;
-}
-
-.fs-mask {
-  overflow: visible;
-}
-
-.fs-dynamic-feed {
-  width: 100%;
-}
-
-.fs-collection-item {
-  width: 100%;
-  padding: 50px;
-}
-
-.fs-collection-wrapper {
-  width: 100%;
-  display: none;
-}
-
 .gallery-pic {
   z-index: 1;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   width: 100%;
   height: auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.slider-section {
-  width: 100%;
-  display: none;
   position: relative;
   overflow: hidden;
 }
@@ -318,7 +277,6 @@
       padding-right: 20px;
     }
 
-  .gallery-box-senior-react,
   .gallery-box-full-stack-engineer {
       clear: none;
       flex: 1;

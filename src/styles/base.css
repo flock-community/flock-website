@@ -130,10 +130,6 @@ blockquote {
   line-height: 31px;
 }
 
-.link_no-underline {
-  text-decoration: none;
-}
-
 .span_color {
   color: var(--color-cyan);
 }
@@ -149,8 +145,7 @@ blockquote {
   text-decoration: underline;
 }
 
-.paragraph-2,
-.paragraph-3 {
+.paragraph-2 {
   text-align: justify;
   padding-left: 20px;
   padding-right: 20px;
@@ -180,8 +175,7 @@ blockquote {
   line-height: 100px;
 }
 
-.bold-text-7,
-.bold-text-8 {
+.bold-text-7 {
   font-weight: 400;
 }
 

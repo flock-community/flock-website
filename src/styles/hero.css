@@ -463,7 +463,7 @@
     }
 }
 
-/* team faces form an arc on wide screens (was an inline <style> on the Webflow pages) */
+/* team faces form an arc on wide screens (was an inline \3c style> on the Webflow pages) */
 @media screen and (min-width: 1024px) {
   .hero-team_collection-item:nth-child(2) { margin-top: -60px; }
   .hero-team_collection-item:nth-child(3) { margin-top: -120px; }

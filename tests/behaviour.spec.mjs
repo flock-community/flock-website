@@ -32,7 +32,7 @@ test.describe('behaviour', () => {
     await routeOffline(page);
     await page.setViewportSize(VIEWPORTS.desktop);
     await page.goto(`${base}/contact`, { waitUntil: 'load' });
-    const footer = page.locator('.footer-column.animate-in').first();
+    const footer = page.locator('footer [data-reveal]').last();
     await page.waitForTimeout(500);
     expect(Number(await footer.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(0.1);
     await footer.scrollIntoViewIfNeeded();
@@ -52,7 +52,7 @@ test.describe('behaviour', () => {
 
   test('footer marquee scrolls continuously', async ({ page }) => {
     await preparePage(page, `${base}/contact`, VIEWPORTS.desktop);
-    const marquee = page.locator('.marque').first();
+    const marquee = page.locator('[data-marquee]').first();
     // (not scrollIntoViewIfNeeded: a moving element never becomes "stable")
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const x = () => marquee.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
@@ -66,20 +66,20 @@ test.describe('behaviour', () => {
 
   test('menu button opens and closes the navigation', async ({ page }) => {
     await preparePage(page, `${base}/`, VIEWPORTS.desktop);
-    const link = page.locator('.nav-menu .nav-link', { hasText: 'Over ons' });
+    const link = page.locator('#nav-menu a', { hasText: 'Over ons' });
     await expect(link).toBeHidden();
-    await page.locator('.menu-button').click();
+    await page.locator('[data-nav-toggle]').click();
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', '/over-ons');
-    await page.locator('.menu-button').click();
+    await page.locator('[data-nav-toggle]').click();
     await expect(link).toBeHidden();
   });
 
   test('menu works on mobile too', async ({ page }) => {
     await preparePage(page, `${base}/cases`, VIEWPORTS.mobile);
-    const link = page.locator('.nav-menu .nav-link', { hasText: 'Contact' });
+    const link = page.locator('#nav-menu a', { hasText: 'Contact' });
     await expect(link).toBeHidden();
-    await page.locator('.menu-button').click();
+    await page.locator('[data-nav-toggle]').click();
     await expect(link).toBeVisible();
   });
 
@@ -133,7 +133,7 @@ test.describe('behaviour', () => {
     await expect(popup).toBeVisible();
     await expect(popup.locator('.pop-up-heading').first()).toHaveText('Frank Kootte');
     // the fixed nav fades out while the pop-up is open
-    const nav = page.locator('body > .navbar_wrapper');
+    const nav = page.locator('body > header');
     await expect(nav).toHaveCSS('opacity', '0');
     await popup.locator('.partners-pop-up_close.hide-tablet').click();
     await expect(popup).toBeHidden();
