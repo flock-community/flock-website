@@ -1,4 +1,5 @@
 import { cn } from '../lib/cn';
+import { LABEL } from './BoxTag';
 
 export type PageTagProps = {
   label?: string;
@@ -12,7 +13,6 @@ export type PageTagProps = {
   links?: { label: string; url: string; color: string }[];
 };
 
-const TAG = 'relative top-[17px] border px-[21px] py-[7px] text-[15px] tracking-[.6px] uppercase -skew-x-9';
 
 /** Small label strip at the top of a page */
 export default function PageTag({ tag }: { tag: PageTagProps }) {
@@ -21,13 +21,13 @@ export default function PageTag({ tag }: { tag: PageTagProps }) {
       {tag.links ? (
         <div role="list" className="flex items-center">
           {tag.links.map((link) => (
-            <div key={link.url} role="listitem" className={`${TAG} mr-2.5 border-grey-500 bg-surface max-sm:mx-[5px] max-sm:px-2 max-sm:py-[3px] max-sm:text-center max-sm:leading-[14px]`}>
+            <div key={link.url} role="listitem" className={`${LABEL} mr-2.5 border-grey-500 bg-surface max-sm:mx-[5px] max-sm:px-2 max-sm:py-[3px] max-sm:text-center max-sm:leading-[14px]`}>
               <a href={link.url} style={{ color: link.color }} className="no-underline max-sm:text-[12px] max-sm:break-keep max-sm:whitespace-nowrap">{link.label}</a>
             </div>
           ))}
         </div>
       ) : (
-        <div className={cn(TAG, 'border-line max-sm:pr-[19px] max-sm:pl-4.5', tag.color === 'green' ? 'text-green' : 'text-cyan', tag.dark ? 'z-1000 bg-page' : 'bg-surface')}>{tag.label}</div>
+        <div className={cn(LABEL, 'border-line max-sm:pr-[19px] max-sm:pl-4.5', tag.color === 'green' ? 'text-green' : 'text-cyan', tag.dark ? 'z-1000 bg-page' : 'bg-surface')}>{tag.label}</div>
       )}
     </div>
   );

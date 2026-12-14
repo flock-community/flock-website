@@ -10,9 +10,10 @@ const BUTTON = 'mr-2.5 mb-2.5 min-h-[45px] self-auto max-sm:mx-0';
 export default function ContactPage() {
   return (
     <Section variant="hero">
-      <Hero title="Drop us a line">
-        <p>Heb je een te gekke opdracht voor ons? <br />Ben je benieuwd naar onze Flock. Days en andere events? <br />Bel of mail ons gerust.</p>
-      </Hero>
+      <Hero
+        title="Drop us a line"
+        intro={<p>Heb je een te gekke opdracht voor ons? <br />Ben je benieuwd naar onze Flock. Days en andere events? <br />Bel of mail ons gerust.</p>}
+       />
       <Container size="small" overlap>
         <div className="relative -mt-10 flex w-full flex-wrap items-end justify-center max-lg:static max-lg:flex-col max-lg:flex-nowrap max-md:items-center max-sm:-mt-5" data-reveal="">
           <a href="tel:+31614227453" className={buttonClass('cyan', BUTTON)}>

@@ -12,9 +12,10 @@ export default function CasesPage({ cases }: { cases: Case[] }) {
   return (
     <Section variant="hero">
       <HeroVideo src={SLOMO_REVERSE} />
-      <Hero title="Frontrunners">
-        <HeroIntro>Optimale oplossingen voor complexe vraagstukken<br />&zwj;<br />React, Vue, Angular, Java, Web Components, Scala, Zio, Springboot, Kotlin<br /><br /> You name it, we know it!</HeroIntro>
-      </Hero>
+      <Hero
+        title="Frontrunners"
+        intro={<HeroIntro>Optimale oplossingen voor complexe vraagstukken<br />&zwj;<br />React, Vue, Angular, Java, Web Components, Scala, Zio, Springboot, Kotlin<br /><br /> You name it, we know it!</HeroIntro>}
+       />
       <Checkboxes checks={CHECKS} />
       <Container>
         <h2 className="sr-only">Cases</h2>

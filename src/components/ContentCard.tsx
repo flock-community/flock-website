@@ -1,0 +1,45 @@
+import type { ElementType, ReactNode } from 'react';
+import { cn } from '../lib/cn';
+import { LABEL } from './BoxTag';
+import Img from './Img';
+
+const TAG_COLORS = { cyan: 'text-cyan', green: 'text-green', yellow: 'text-yellow' };
+
+type Props = {
+  /** label on the top edge */
+  tag: ReactNode;
+  tagColor?: keyof typeof TAG_COLORS;
+  /** darker card on a light section */
+  dark?: boolean;
+  as?: ElementType;
+  /** content on the bottom edge (a button) */
+  footer: ReactNode;
+  /** content area: extra classes */
+  className?: string;
+  children: ReactNode;
+};
+
+/** Card with a label on its top edge and a button on its bottom edge (blog posts, cases, the
+    home page pillars). Fills its column; give the column its width. */
+export default function ContentCard({ tag, tagColor = 'cyan', dark, as: Tag = 'div', footer, className, children }: Props) {
+  return (
+    <Tag className="mt-5 flex h-full w-full flex-col flex-wrap items-start p-2.5 text-center max-lg:justify-center max-sm:p-0" data-reveal="">
+      <div className="flex w-full justify-center">
+        <div className={cn(LABEL, 'border-line max-sm:pr-[19px] max-sm:pl-4.5', TAG_COLORS[tagColor], dark ? 'bg-page' : 'bg-surface')}>{tag}</div>
+      </div>
+      <div className={cn('flex h-full w-full flex-1 flex-col items-start justify-between border border-line bg-surface px-10 pt-6 pb-12 max-sm:px-[25px]', dark && 'bg-page max-sm:px-6 max-sm:pb-10', className)}>
+        {children}
+      </div>
+      <div className="relative -top-5 flex w-full justify-center">{footer}</div>
+    </Tag>
+  );
+}
+
+/** Photo in a content card: fixed height per breakpoint, cropped */
+export function CardThumbnail({ src, alt, sizes }: { src: string; alt?: string; sizes: string }) {
+  return (
+    <div className="relative mt-4 mb-6 flex h-[250px] w-full items-center justify-center max-lg:h-50 max-md:h-55 max-sm:h-auto">
+      <Img src={src} alt={alt} className="relative z-0 size-full object-cover max-sm:block" sizes={sizes} />
+    </div>
+  );
+}

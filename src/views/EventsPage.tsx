@@ -16,9 +16,10 @@ export default function EventsPage({ events }: { events: Event[] }) {
   return (
     <Section variant="hero">
       <HeroVideo src={SLOMO_REVERSE} />
-      <Hero title="kennis delen">
-        <HeroIntro>Bij Flock. delen wij graag onze kennis. Daarom organiseren wij regelmatig events waar gelijkgestemden samen komen om elkaar te inspireren, van elkaar te leren en gezamenlijk impact te maken. Wees welkom op een van onze:<br /> <a href="/flock-community-days">Community Days </a><br /><a href="/flock-hack-days">Flock. Days</a></HeroIntro>
-      </Hero>
+      <Hero
+        title="kennis delen"
+        intro={<HeroIntro>Bij Flock. delen wij graag onze kennis. Daarom organiseren wij regelmatig events waar gelijkgestemden samen komen om elkaar te inspireren, van elkaar te leren en gezamenlijk impact te maken. Wees welkom op een van onze:<br /> <a href="/flock-community-days">Community Days </a><br /><a href="/flock-hack-days">Flock. Days</a></HeroIntro>}
+       />
       <Checkboxes checks={CHECKS} />
       <Container as="article" size="small" overlap>
         <h2 className="mx-auto mt-5 text-center max-sm:leading-[31px]" data-reveal="">Aankomende events</h2>

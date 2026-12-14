@@ -1,6 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '../lib/cn';
 
+/** Small skewed label (page tag, card tag): add border/background/text colours */
+export const LABEL = 'relative top-[17px] border px-[21px] py-[7px] text-[15px] tracking-[.6px] uppercase -skew-x-9';
+
 /** Strip above a card holding one or more <Tag>s */
 export function TagStrip({ children, className, reveal }: { children: ReactNode; className?: string; reveal?: boolean }) {
   return <div className={cn('flex w-full justify-center pt-5', className)} data-reveal={reveal ? '' : undefined}>{children}</div>;
