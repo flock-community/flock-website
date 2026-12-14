@@ -33,6 +33,27 @@ A typical session:
 
 You can stop halfway. Next time you open Claude, it'll tell you which change you were working on.
 
+## Pointing at things on the page
+
+On the local preview you can leave notes on the page itself instead of describing where
+something is. It only works on the local preview (`http://localhost:4321/...`), not online.
+
+1. Open the local preview link Claude gave you. A small bar of icons sits at the bottom of the
+   page.
+2. Hold the **Option (⌥)** key. Whatever is under your mouse gets a purple outline.
+3. Still holding Option, click the thing you want changed. A small box opens.
+4. Type what you want (*"make this button yellow"*, *"this text is out of date"*) and press
+   **Enter**. A purple dot marks the spot. Click the dot to change or delete the note.
+5. Repeat on as many things and pages as you like. The notes stay put if you reload.
+6. When you're done, click the **tag icon** in the bar at the bottom, then
+   **Copy … annotations**.
+7. Go back to Claude, paste (**⌘V**) and press Enter.
+
+Copying clears the notes from the page, so paste them right away.
+
+Tip: if holding Option is awkward, click the tag icon first. Then every click leaves a note until
+you press **Esc**.
+
 ## Tips
 
 - Say which page you mean, or paste its link.

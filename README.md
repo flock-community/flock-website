@@ -174,3 +174,24 @@ save → publish), `START-HERE.md` explains it to her, and `.claude/settings.jso
   discarding work, and edits to `.github/` and `.claude/`.
 
 Developers can switch the guard off for a session with `FLOCK_GUARDRAILS=off claude`.
+
+### Annotating the local preview
+
+[astro-agent-annotate](https://github.com/robertvanhoesel/astro-agent-annotate) adds a tag icon to
+the Astro dev toolbar (`devToolbar` is enabled in `astro.config.mjs` for this). On
+`npm run dev`, hold Alt/Option and click any element, type a note, and repeat across pages. Then
+use **Copy N annotations** in the toolbar panel and paste the markdown into Claude. Notes are
+kept in `localStorage` until copied. Owner-facing steps are in `START-HERE.md`.
+
+Things to know:
+
+- **Dev only.** The integration and the toolbar don't exist in `npm run build`, so `_site` and the
+  tests are unaffected.
+- **Source paths point to the layout.** Our markup is rendered by React components, and Astro only
+  tags elements written in `.astro` files. So each note's path is `src/layouts/Page.astro:…`.
+  Find the element from the page URL and the HTML snippet in each note instead (`CLAUDE.md` tells
+  Claude this).
+- **Peer dependency override.** Version 0.0.2 declares `astro: ^4 || ^5`. It works on Astro 7, so
+  `package.json` has an `overrides` entry that lets it use our Astro version. Drop the override
+  once upstream widens its peer range
+  ([issue #8](https://github.com/robertvanhoesel/astro-agent-annotate/issues/8) asks for Astro 6).

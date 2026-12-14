@@ -52,6 +52,15 @@ updates live as you edit. Ask her to look at it on a narrow window too (phone si
 
 The edit is done when she says she is happy with what she sees.
 
+She can also point at things on the local preview: hold Option and click an element, type a
+note, then paste the notes here (see "Pointing at things on the page" in `START-HERE.md`). When
+she isn't sure how to say which element she means, remind her of this. Pasted notes start with
+`# Annotations` and are grouped by page URL. Each note has her text, a source path and the
+element's HTML. Ignore the source path: it always points to `src/layouts/Page.astro`, because
+the markup is rendered by React components. Use the URL and the HTML snippet (classes, text) to
+find the component or content file. Treat each note as a request, and repeat them back before
+editing as usual.
+
 ### 4. Save
 
 **Save** = check, commit and push, in one go:
