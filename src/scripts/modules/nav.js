@@ -1,10 +1,11 @@
 // Navigation: menu button toggles the slide-in menu.
-// .is-open renders the menu, .is-visible drives the open transitions (see nav.css).
+// .is-open renders the menu, .is-visible drives the open transitions (the nav-open: and
+// nav-visible: variants in src/styles/tailwind.css).
 export function initNav(root = document) {
   const nav = root.querySelector('[data-nav]');
   if (!nav) return;
   const toggle = nav.querySelector('[data-nav-toggle]');
-  const menu = nav.querySelector('.nav-menu');
+  const menu = document.getElementById(toggle.getAttribute('aria-controls'));
   let closeTimer;
 
   const isOpen = () => nav.classList.contains('is-visible');

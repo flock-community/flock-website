@@ -3,6 +3,8 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests',
   testMatch: '*.spec.mjs',
+  // the visual suite compares with a local baseline build (npm run baseline); not on CI
+  testIgnore: process.env.CI ? ['visual.spec.mjs'] : [],
   fullyParallel: true,
   workers: process.env.CI ? 2 : 6,
   timeout: 90_000,
@@ -18,5 +20,10 @@ export default defineConfig({
       port: 8080,
       reuseExistingServer: !process.env.CI,
     },
+    ...(process.env.CI ? [] : [{
+      command: 'node tests/support/static-server.mjs .baseline/_site 8081',
+      port: 8081,
+      reuseExistingServer: true,
+    }]),
   ],
 });

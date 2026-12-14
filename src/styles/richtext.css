@@ -1,62 +1,49 @@
-/* richtext: CMS rich text content (cases) */
+/* Rich text: content written in Markdown (case pages). Its elements have no classes, so
+   they are styled here; everything else is styled with utilities in the markup. */
+@layer components {
+  .richtext {
+    display: flow-root; /* contains floated figures */
 
-/* Formerly Webflow's .w-richtext: clearfix around floated figures */
-.richtext::before,
-.richtext::after {
-  content: " ";
-  grid-area: 1 / 1 / 2 / 2;
-  display: table;
-}
+    & p {
+      position: relative;
+      text-align: left;
+      @apply text-body;
+    }
 
-.richtext::after {
-  clear: both;
-}
+    & :is(ol, ul) {
+      overflow: hidden;
+    }
 
-.richtext ol,
-.richtext ul {
-  overflow: hidden;
-}
+    /* a heading styled as a smaller one: <h2 class="h4"> */
+    & .h4 {
+      margin-block: 10px;
+      font-family: Technasans, sans-serif;
+      font-size: 18px;
+      line-height: 24px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      text-align: inherit;
+    }
 
-.richtext figure {
-  max-width: 60%;
-  position: relative;
-  display: table;
-}
+    & figure {
+      position: relative;
+      display: table;
+      max-width: 60%;
+    }
 
-.richtext figure > div {
-  display: inline-block;
-  color: transparent;
-  font-size: 0;
-}
+    & figure > div {
+      display: inline-block;
+      color: transparent;
+      font-size: 0;
+    }
 
-.richtext figure img {
-  width: 100%;
-}
+    & figure img {
+      width: 100%;
+    }
 
-.richtext figure.align-floatleft {
-  float: left;
-  clear: none;
-  margin-right: 15px;
-}
-
-.richtext figure.align-floatright {
-  float: right;
-  clear: none;
-  margin-left: 15px;
-}
-
-.richtext figure.align-center {
-  clear: both;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.richtext figure.align-fullwidth {
-  text-align: center;
-  clear: both;
-  width: 100%;
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  display: block;
+    & figure.align-floatleft {
+      float: left;
+      margin-right: 15px;
+    }
+  }
 }

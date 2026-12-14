@@ -1,6 +1,8 @@
 import type { DaySlide as Slide, Edition } from '../lib/content';
 import { longDate } from '../lib/format';
 import Button from './Button';
+import { CarouselSlide, SlidePhoto } from './Carousel';
+import { CardTag } from './ContentCard';
 import Img from './Img';
 import YouTube from './YouTube';
 
@@ -8,30 +10,14 @@ import YouTube from './YouTube';
 export function DaySlide({ slide, n }: { slide: Slide; n: number }) {
   const s = slide.data;
   const community = s.series === 'community-days';
+  const media = s.youtube
+    ? <YouTube id={s.youtube} title={s.title} ratio={0.5620608899297424} />
+    : s.image && <SlidePhoto src={s.image} alt={s.imageAlt || s.title} sizes={community ? '(max-width: 479px) 81vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 33vw' : '(max-width: 991px) 85vw, 42vw'} />;
   return (
-    <div role="listitem" className="swiper-slide">
-      <div className={community ? 'slide' : 'com-days-slide'}>
-        <div className="slider-content swip-slid">
-          <div className="gallery-box com-days">
-            <div className="boxtag-long boxtag-slider com-days">
-              <div className="flex-wrapper"><div>{n}</div><div>/6</div></div>
-            </div>
-            <div className="gallery-pic">
-              {s.youtube && <YouTube id={s.youtube} title={s.title} ratio={0.5620608899297424} className="video-com-days" />}
-              {s.image && (
-                <Img src={s.image} alt={s.imageAlt || s.title} className="image_cover"
-                  sizes={community ? '(max-width: 479px) 81vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 33vw' : '(max-width: 991px) 85vw, 42vw'} />
-              )}
-            </div>
-            <div className={community ? 'div-block-11' : undefined}>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-            {community && <img src="/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg" loading="lazy" alt="" className="pattern-dark-lines" />}
-          </div>
-        </div>
-      </div>
-    </div>
+    <CarouselSlide n={n} total={6} tag="edge" pattern={community ? 'lines' : undefined} media={media}>
+      <h3>{s.title}</h3>
+      <p>{s.text}</p>
+    </CarouselSlide>
   );
 }
 
@@ -39,18 +25,18 @@ export function DaySlide({ slide, n }: { slide: Slide; n: number }) {
 export function EditionCard({ edition }: { edition: Edition }) {
   const e = edition.data;
   return (
-    <div role="listitem" className="event-half">
-      <div className="box_tag-top">
-        <div className="tag yellow length">{longDate(e.date)}</div>
+    <div role="listitem" className="relative w-1/2 max-md:w-full">
+      <div className="flex w-full justify-center">
+        <CardTag color="yellow" className="ml-2.5">{longDate(e.date)}</CardTag>
       </div>
-      <div className="box box-dark comdays-box-lastedition">
+      <div className="flex size-full flex-1 flex-col items-start justify-start border border-line bg-page px-10 pt-10 pb-7.5 text-left max-lg:justify-center max-lg:p-5">
         <h3>{e.title}</h3>
-        <div className="edition_hosted-wrap no-marg">
-          <p className="hosted-by-txt">Hosted by</p>
-          {e.hosts.map((host) => <Img key={host} src={host} className="hosted-by_img" sizes="(max-width: 767px) 28px, 38px" />)}
+        <div className="mt-[5px] mb-0 flex items-center justify-start gap-2.5 max-md:w-full max-md:flex-wrap max-md:gap-2">
+          <p className="mb-0">Hosted by</p>
+          {e.hosts.map((host) => <Img key={host} src={host} className="size-[38px] max-md:size-7" sizes="(max-width: 767px) 28px, 38px" />)}
         </div>
-        <div className="edition-txt-wrap left">
-          {e.link && <Button href={e.link} external className="button allign-left" label="Meer info" platforms={e.platforms} arrow />}
+        <div className="flex flex-col items-start text-left">
+          {e.link && <Button href={e.link} external className="mt-5 self-start max-sm:mx-0" label="Meer info" platforms={e.platforms} arrow />}
         </div>
       </div>
     </div>

@@ -39,7 +39,15 @@ edit happens inside a change; `main` is only updated by publishing.
 ### 2. Make the edit
 
 Follow the patterns in `README.md`: content lives in `src/content/<collection>/*.md` (copy an
-existing entry), images in `src/assets/images`. Keep the change to what she asked for.
+existing entry), images in `src/assets/images`. Change only what she asked for, and leave the
+code it touches cleaner than you found it.
+
+Layout and styling changes are made in the component's markup, with Tailwind classes on the
+elements themselves (see "Styling" in `README.md`). When a change seems to need an override
+(a rule that undoes another rule, a selector reaching through several wrappers, a fixed offset
+like `bottom: 26px`, `!important`), the structure is wrong: restructure the component instead
+(move the element where it belongs, drop the wrapper, use a grid). When cards or columns
+should line up, make them share one component and one layout.
 
 Files over 20 MB (mostly videos) don't belong in the repository: ask her to compress them, or
 to host the video on YouTube.

@@ -1,6 +1,8 @@
 import type { DaySlide, Edition } from '../lib/content';
 import { DaysHeader, Editions, Impressions, Summary, type SummaryItem } from '../components/DaysSections';
+import Container from '../components/Container';
 import Img from '../components/Img';
+import Section from '../components/Section';
 import YouTube from '../components/YouTube';
 
 const SUMMARY: SummaryItem[] = [
@@ -48,26 +50,26 @@ const QUOTES: Quote[] = [
   },
 ];
 
+const TEXT = 'relative text-left text-body';
+
 function QuoteItem({ quote: q }: { quote: Quote }) {
   return (
-    <div className="comdays_faces-item">
-      <div className="comdays_faces-img-wrap animate-in">
-        <Img src={q.photo} className="head-img" sizes="82px" />
+    <div className="flex w-full items-start justify-start max-sm:gap-5">
+      <div className="relative mr-5 size-[94px] flex-none rounded-full border border-grey-500 p-[5px] max-sm:mr-0 max-sm:mb-2.5" data-reveal="">
+        <Img src={q.photo} className="size-full rounded-full object-cover" sizes="82px" />
         {q.youtube && (
           // opens the video in a lightbox (src/scripts/modules/lightbox.js)
-          <a href="#" className="comdays_faces-ply-wrap" data-lightbox-youtube={q.youtube} aria-label="Bekijk de video">
-            <img src="/assets/images/66963b9386f5944659908122_play.svg" loading="lazy" alt="" className="comdays-play-bttn" />
+          <a href="#" className="absolute -right-[5px] -bottom-[5px] flex size-8 items-center justify-center rounded-full bg-yellow transition-[scale] duration-400 ease-[cubic-bezier(.77,0,.175,1)] hover:scale-130" data-lightbox-youtube={q.youtube} aria-label="Bekijk de video">
+            <img src="/assets/images/66963b9386f5944659908122_play.svg" loading="lazy" alt="" className="w-3" />
           </a>
         )}
       </div>
-      <div className="comdays_faces-txt-wrap animate-in">
-        <div>
-          <p>{`"${q.text}"`}</p>
-        </div>
-        <p className="comdays_faces-name">{q.name}</p>
-        <div className="flex-wrapper">
-          <img src="/assets/images/60e2a82e7616f6b5b273b9f9_small-line.svg" loading="lazy" alt="" className="small-line" />
-          <p className="p-50">{q.role}</p>
+      <div className="w-full self-center text-center" data-reveal="">
+        <p className={TEXT}>{`"${q.text}"`}</p>
+        <p className={`${TEXT} mb-0 font-bold uppercase`}>{q.name}</p>
+        <div className="flex items-center">
+          <img src="/assets/images/60e2a82e7616f6b5b273b9f9_small-line.svg" loading="lazy" alt="" className="mr-2.5 mb-[3px] max-sm:hidden" />
+          <p className={`${TEXT} opacity-50`}>{q.role}</p>
         </div>
       </div>
     </div>
@@ -78,30 +80,20 @@ export default function CommunityDaysPage({ slides, editions }: { slides: DaySli
   return (
     <>
       <DaysHeader
-        className="header com-days _2"
+        raised
         title={<>Flock.<br />Community Days<br /></>}
         intro="De kracht van Flock. is de kracht van de Community. Twee keer per jaar nodigen we onze partners, collega's en klanten uit om een dag samen te werken in ons kantoor, om anderen te inspireren en zelf geïnspireerd te raken. "
-        article={
-          <article className="content-com-days_header min-margin">
-            <div className="box-com-days_header animate-in">
-              <div className="_100-width relative-flex" />
-              <YouTube id="HxcXG6r8SBM" title="FLOCK Community Day Film 2024" ratio={0.5617021276595745} className="video-com-days" />
-            </div>
-            <div>
-              <div className="hide-empty-state" />
-            </div>
-          </article>
-        }
+        video={<YouTube id="HxcXG6r8SBM" title="FLOCK Community Day Film 2024" ratio={0.5617021276595745} />}
       />
-      <Summary items={SUMMARY} sectionClass="section-com-days_sum light big-marg" />
-      <section className="section">
-        <div className="container small">
-          <h2 className="text-left margin-bottom animate-in">Inspirerende inzichten</h2>
-          <div className="comdays_faces-wrapper">
+      <Summary items={SUMMARY} spaced />
+      <Section>
+        <Container size="small">
+          <h2 className="mt-5 mb-10.5 text-left max-sm:text-[35px]/[31px]" data-reveal="">Inspirerende inzichten</h2>
+          <div className="flex flex-col items-start justify-start gap-12 max-sm:items-center">
             {QUOTES.map((quote) => <QuoteItem key={quote.name} quote={quote} />)}
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
       <Impressions slides={slides} />
       <Editions editions={editions} />
     </>

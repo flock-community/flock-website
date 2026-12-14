@@ -1,43 +1,38 @@
+import BoxTag from '../components/BoxTag';
+import { buttonClass, ButtonContent } from '../components/Button';
+import Container from '../components/Container';
+import Hero from '../components/Hero';
+import Section from '../components/Section';
 import SocialIcons from '../components/SocialIcons';
+
+const BUTTON = 'mr-2.5 mb-2.5 min-h-[45px] self-auto max-sm:mx-0';
 
 export default function ContactPage() {
   return (
-    <section className="section padding-top-xl">
-      <header className="container flex-centered">
-        <h1 className="hero-title">Drop us a line</h1>
-        <div className="intro-wrapper">
-          <p className="paragraph-5">Heb je een te gekke opdracht voor ons? <br />Ben je benieuwd naar onze Flock. Days en andere events? <br />Bel of mail ons gerust.</p>
-        </div>
-      </header>
-      <div className="container small margin">
-        <div className="flexbox-content_parent justify-center animate-in">
-          <a href="tel:+31614227453" className="button margin no-margin">
-            <div className="button-content">
-              <img src="/assets/images/60e43d20abc342cbe0709cc9_tel.svg" loading="lazy" alt="" className="icon-button phone" />
-              <div className="text-button">+31(0)610039982</div>
-            </div>
+    <Section variant="hero">
+      <Hero
+        title="Drop us a line"
+        intro={<p>Heb je een te gekke opdracht voor ons? <br />Ben je benieuwd naar onze Flock. Days en andere events? <br />Bel of mail ons gerust.</p>}
+       />
+      <Container size="small" overlap>
+        <div className="relative -mt-10 flex w-full flex-wrap items-end justify-center max-lg:static max-lg:flex-col max-lg:flex-nowrap max-md:items-center max-sm:-mt-5" data-reveal="">
+          <a href="tel:+31614227453" className={buttonClass('cyan', BUTTON)}>
+            <ButtonContent label="+31(0)610039982" icon={<img src="/assets/images/60e43d20abc342cbe0709cc9_tel.svg" loading="lazy" alt="" className="mr-[3px] size-[18px] skew-x-9" />} />
           </a>
-          <a href="mailto:info@flock.community" className="button margin yellow no-margin">
-            <div className="button-content">
-              <img src="/assets/images/60e43d206048dd6c4e69c3f3_Vector.svg" loading="lazy" alt="" className="icon-button" />
-              <div className="text-button">info@flock.community</div>
-            </div>
+          <a href="mailto:info@flock.community" className={buttonClass('yellow', BUTTON)}>
+            <ButtonContent label="info@flock.community" icon={<img src="/assets/images/60e43d206048dd6c4e69c3f3_Vector.svg" loading="lazy" alt="" className="mr-[7px] size-4 skew-x-9" />} />
           </a>
           <SocialIcons />
         </div>
-        <div className="box-top animate-in">
-          <div className="boxtag-long">Adres</div>
-        </div>
-        <div className="plateau animate-in">
-          <address className="contact">
-            <h2 className="no-margins">HQ Flock.</h2>
-            <div className="space-top-small">
-              <p>Lange Viestraat 2B<br />3511 BK Utrecht</p>
-            </div>
-            <a href="https://goo.gl/maps/bukP2UK6igHatdxV9" target="_blank" className="link">Open in Google Maps</a>
+        <BoxTag className="relative z-2 mt-5" reveal>Adres</BoxTag>
+        <div className="mt-5 flex gap-13.5 border border-grey-800 bg-surface bg-pattern p-13.5 max-lg:items-start max-lg:gap-2.5 max-md:px-6 max-md:pb-6 max-sm:gap-5" data-reveal="">
+          <address className="flex w-full flex-col items-center text-center not-italic">
+            <h2 className="-mt-[23px] mb-0">HQ Flock.</h2>
+            <p className="relative mt-4 text-left text-[17px] max-md:text-[14px]">Lange Viestraat 2B<br />3511 BK Utrecht</p>
+            <a href="https://goo.gl/maps/bukP2UK6igHatdxV9" target="_blank" className="tracking-[.6px] uppercase italic no-underline hover:underline">Open in Google Maps</a>
           </address>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

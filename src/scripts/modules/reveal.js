@@ -1,6 +1,6 @@
-// Scroll reveal ("Animate In" interactions): adds .is-in once an element enters the
-// viewport; motion.css does the animation. Each element animates once.
-const SELECTOR = '.animate-in, .animate';
+// Scroll reveal: adds .is-in once a [data-reveal] element enters the viewport;
+// src/styles/base.css does the animation. Each element animates once.
+const SELECTOR = '[data-reveal]';
 
 export function initReveal() {
   const elements = document.querySelectorAll(SELECTOR);

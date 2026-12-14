@@ -1,11 +1,15 @@
 import type { DaySlide, Edition } from '../lib/content';
 import Button, { YOUTUBE_ICON } from '../components/Button';
 import { DaysHeader, Editions, Impressions, Summary, type SummaryItem } from '../components/DaysSections';
-import Icon from '../components/Icon';
+import Container from '../components/Container';
+import { CARD_ROW, CardTag } from '../components/ContentCard';
 import Img from '../components/Img';
+import Section from '../components/Section';
 import YouTube from '../components/YouTube';
 
 const LINKEDIN_ICON = '/assets/images/613235e03bfb63e46ec2e04d_linkedin.svg';
+/** small logo after a button label */
+const ICON = 'relative -bottom-0.5 ml-10 w-[23px]';
 
 const SUMMARY: SummaryItem[] = [
   {
@@ -28,78 +32,75 @@ const SUMMARY: SummaryItem[] = [
   },
 ];
 
-function ProjectCard({ tag, title, className, media, button }: { tag: string; title: string; className: string; media: React.ReactNode; button: React.ReactNode }) {
+// the first column takes what the other two leave
+const COLUMNS = ['flex-1 max-sm:w-full max-sm:flex-none', 'w-[33%] flex-none max-lg:w-full', 'w-[33%] flex-none max-lg:w-full'];
+
+function ProjectCard({ tag, title, media, button, column }: { tag: string; title: string; media: React.ReactNode; button: React.ReactNode; column: number }) {
   return (
-    <div className={className}>
-      <div className="content animate-in">
-        <div className="box_tag-top">
-          <div className="tag">{tag}</div>
+    <div className={`flex flex-col items-start ${COLUMNS[column]}`}>
+      <div className="mt-5 flex size-full flex-col flex-wrap items-start p-2.5 text-center max-lg:justify-center max-sm:p-0" data-reveal="">
+        <div className="flex w-full justify-center"><CardTag>{tag}</CardTag></div>
+        <div className="flex size-full flex-1 flex-col items-start justify-between border border-line bg-page px-10 pt-6 pb-12 max-sm:px-6 max-sm:pb-10">
+          <h3 className="mx-auto text-center">{title}</h3>
+          <div className="relative flex h-55 w-full items-center justify-center max-lg:h-auto max-md:h-55 max-sm:h-auto">{media}</div>
         </div>
-        <div className="box box-dark">
-          <h3 className="text-centered">{title}</h3>
-          <div className="hackdays-projecten-img-wrap">{media}</div>
-        </div>
-        <div className="box_tag-bottom">{button}</div>
+        <div className="-mt-[21px] flex w-full justify-center pt-px">{button}</div>
       </div>
     </div>
   );
 }
 
+const PHOTO = 'relative z-0 size-full object-cover max-sm:block';
+const MORE = 'min-h-[45px] self-auto';
+
 export default function HackDaysPage({ slides, editions }: { slides: DaySlide[]; editions: Edition[] }) {
   return (
     <>
       <DaysHeader
-        className="header com-days"
         title={<>Flock. Days<br /></>}
         intro={`Elke twee weken komen we een dag samen om te doen wat we het liefste doen: hacken, hacken en nog meer hacken. Het is "fun for fun's sake", maar we leren ook veel en lossen daadwerkelijke problemen op.`}
-        article={<article className="content-com-days_header animate-in" />}
       />
-      <Summary items={SUMMARY} sectionClass="section-com-days_sum light" />
-      <section className="section">
-        <div className="container">
-          <h2 className="animate-in">Hack days.<br />Projecten</h2>
-          <div className="flexbox-content_parent com-days">
+      <Summary items={SUMMARY} />
+      <Section>
+        <Container>
+          <h2 className="mt-5 text-center" data-reveal="">Hack days.<br />Projecten</h2>
+          <div className={CARD_ROW}>
             <ProjectCard
-              className="flexbox-child"
+              column={0}
               tag="Blog"
               title="Separating IAM from Business Logic with Ory"
-              media={<Img src="/assets/images/66b4f0825b65ffede7b47239_Ory.png" alt="Alt Text" className="image_cover" sizes="(max-width: 991px) 80vw, 22vw" />}
+              media={<Img src="/assets/images/66b4f0825b65ffede7b47239_Ory.png" alt="" className={PHOTO} sizes="(max-width: 991px) 80vw, 22vw" />}
               button={
-                <Button href="https://medium.com/flock-community/a-case-study-on-separating-iam-from-business-logic-with-ory-6ecbe3626069" external className="button no-margin" label="Lees verder" arrow>
-                  <img src={LINKEDIN_ICON} loading="lazy" alt="" className="m-small" />
+                <Button href="https://medium.com/flock-community/a-case-study-on-separating-iam-from-business-logic-with-ory-6ecbe3626069" external className={MORE} label="Lees verder" arrow>
+                  <img src={LINKEDIN_ICON} loading="lazy" alt="" className={ICON} />
                 </Button>
               }
             />
             <ProjectCard
-              className="flexbox-child _33"
+              column={1}
               tag="Case"
               title="WIRESPEC - THE ALTERNATIVE TO OPEN API SPECS"
-              media={<Img src="/assets/images/66b4eef6e38f1db9587e14d2_WIRESPEC.png" alt="Alt Text" className="image_cover" sizes="(max-width: 991px) 80vw, 22vw" />}
+              media={<Img src="/assets/images/66b4eef6e38f1db9587e14d2_WIRESPEC.png" alt="" className={PHOTO} sizes="(max-width: 991px) 80vw, 22vw" />}
               button={
-                <Button href="/cases/wirespec" external className="button no-margin" label="Lees verder" arrow>
-                  <img src={LINKEDIN_ICON} loading="lazy" alt="" className="m-small" />
+                <Button href="/cases/wirespec" external className={MORE} label="Lees verder" arrow>
+                  <img src={LINKEDIN_ICON} loading="lazy" alt="" className={ICON} />
                 </Button>
               }
             />
             <ProjectCard
-              className="flexbox-child _33"
+              column={2}
               tag="Video"
               title="Hack-Days 2023"
               media={<YouTube id="_x3TibVmAHY" title="WELCOME TO OUR FLOCK-MEETUPS!" ratio={0.5617021276595745} />}
               button={
-                // the arrow sits outside .button-content here, as in the original
-                <a href="https://www.youtube.com/watch?v=_x3TibVmAHY" target="_blank" className="button no-margin">
-                  <div className="button-content">
-                    <div className="text-button">KIJK verder</div>
-                    <img src={YOUTUBE_ICON} loading="lazy" alt="" className="m-small" />
-                  </div>
-                  <Icon name="arrow-small" className="arrow-small" />
-                </a>
+                <Button href="https://www.youtube.com/watch?v=_x3TibVmAHY" external className={MORE} label="KIJK verder" arrow>
+                  <img src={YOUTUBE_ICON} loading="lazy" alt="" className={ICON} />
+                </Button>
               }
             />
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
       <Impressions slides={slides} />
       <Editions editions={editions} />
     </>

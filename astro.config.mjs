@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
 import { satteri } from '@astrojs/markdown-satteri';
 import imageDimensions from './src/integrations/image-dimensions.ts';
 import pathPrefix from './src/integrations/path-prefix.ts';
@@ -18,4 +19,5 @@ export default defineConfig({
   // keep quotes as written: the original site doesn't use curly quotes
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
   devToolbar: { enabled: false },
+  vite: { plugins: [tailwindcss()] },
 });

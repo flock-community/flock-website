@@ -10,7 +10,9 @@
     "test:behaviour": "playwright test behaviour",
     "serve:build": "node tests/support/static-server.mjs _site 8080",
     "check": "astro check",
-    "test:a11y": "playwright test a11y"
+    "test:a11y": "playwright test a11y",
+    "baseline": "scripts/build-baseline.sh",
+    "test:visual": "playwright test visual"
   },
   "type": "module",
   "devDependencies": {
@@ -18,13 +20,17 @@
     "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/react": "^7.1.10",
     "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.5.0",
-    "postcss": "^8.5.34",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
   "private": true,

@@ -1,0 +1,82 @@
+/* All site CSS. Imported by src/layouts/Base.astro; Astro bundles and minifies it into /_astro/.
+   Tailwind's theme and utilities, the fonts, base.css (element defaults, instead of Tailwind's
+   preflight) and richtext.css (Markdown content). */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './fonts.css';
+@import './base.css';
+@import './richtext.css';
+
+@source '../';
+
+@theme {
+  /* desktop-first: base classes are the desktop design, max-lg: / max-md: / max-sm: adjust
+     for tablets (< 992px), landscape phones (< 768px) and phones (< 480px) */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #0d0e0d;
+  --color-night: #070908;
+  --color-page: #19201f;
+  --color-page-dark: #191d1d;
+  --color-page-deep: #182121;
+  --color-surface: #1f2828;
+  --color-line: #373737;
+  --color-grey-800: #2e2e2e;
+  --color-grey-700: #2e3232;
+  --color-grey-500: #555;
+  --color-fg: #f1f1f1;
+  --color-cyan: #23e5db;
+  --color-green: #09f2b4;
+  --color-yellow: #f0e043;
+
+  --font-*: initial;
+  --font-display: Technasans, sans-serif;
+  --font-body: Roboto, sans-serif;
+  --font-condensed: Roboto Condensed, sans-serif;
+
+  /* easings used by the interactions */
+  --ease-out-cubic: cubic-bezier(.215, .61, .355, 1);
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+  /* marquees scroll by --marquee-distance (set per marquee), see src/components/Marquee.tsx */
+  --animate-marquee: marquee 35s linear infinite;
+  --animate-marquee-fast: marquee 10s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(var(--marquee-distance)); }
+  }
+
+  /* page load (src/components/Hero.tsx) */
+  --animate-hero-in: fade-in 2s ease-out backwards, grow-in 2s ease-out backwards;
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes grow-in { from { transform: scale(.87); } }
+  /* home page load: fade in while rising into place */
+  --animate-rise-in: fade-in 2s ease-out backwards, rise-in 3s ease-out backwards;
+  --animate-rise-in-slow: fade-in 3s ease-out backwards, rise-in 3s ease-out backwards;
+  @keyframes rise-in { from { translate: 0 var(--rise-from, 60px); } }
+
+  --ease-out-elastic: linear(0, .2178 2.1%, 1.1144 8.49%, 1.2959 10.7%, 1.3463 11.81%, 1.3705 12.94%, 1.3726, 1.3618 15.32%, 1.3274 16.62%, 1.0581 24.31%, .9702 29.48%, .9372 34.56%, .9612 41.05%, 1.0041 48.32%, 1.0091 54.88%, .9986 69.14%, 1);
+}
+
+/* States set by the scripts in src/scripts/modules */
+@custom-variant nav-open ([data-nav].is-open &);      /* menu rendered (nav.js) */
+@custom-variant nav-visible ([data-nav].is-visible &); /* menu opened (nav.js) */
+@custom-variant popup-open (.has-popup &);             /* a speaker pop-up is open (popups.js) */
+
+/* Background patterns */
+@utility bg-pattern {
+  background-image: url("/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg");
+}
+
+/* Body text in content blocks: 17px, 14px on small screens */
+@utility text-body {
+  font-size: 17px;
+  @variant max-md {
+    font-size: 14px;
+  }
+}

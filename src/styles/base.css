@@ -1,315 +1,324 @@
-/* base */
+/* Base: element defaults the design is built on (headings, text, lists), and the scroll
+   reveal. Everything else is styled with utilities in the markup; Tailwind's own reset
+   (preflight) is not used, these rules take its place. */
+@layer base {
 
-/* .h1 / .h2 / .h4 give another element the look of that heading level, so the heading
-   outline can be correct without changing the design (e.g. <div class="h4">, <h2 class="h4">) */
+  * {
+    box-sizing: border-box;
+  }
 
-body {
-  background-color: var(--color-bg);
-  color: #333;
-  font-family: Roboto Condensed, sans-serif;
-  font-size: 14px;
-  line-height: 20px;
-}
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    height: 100%;
+    font-family: sans-serif;
+  }
 
-h1,
-.h1 {
-  color: var(--color-text);
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  margin-top: 20px;
-  margin-bottom: 10px;
-  font-family: Technasans, sans-serif;
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 48px;
-}
+  body {
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+  }
 
-h2,
-.h2 {
-  color: #fff;
-  text-transform: uppercase;
-  margin-top: 20px;
-  margin-bottom: 10px;
-  font-family: Technasans, sans-serif;
-  font-size: 3vw;
-  font-weight: 400;
-  line-height: 100%;
-}
+  article, aside, details, figcaption, figure, footer, header, main, menu, nav, section, summary {
+    display: block;
+  }
 
-h3 {
-  color: var(--color-text);
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  margin-top: 20px;
-  margin-bottom: 10px;
-  font-family: Technasans, sans-serif;
-  font-size: 25px;
-  font-weight: 400;
-  line-height: 31px;
-}
+  /* the page's main landmark; generates no box, so it doesn't affect the layout */
+  main {
+    display: contents;
+  }
 
-h4,
-.h4 {
-  color: var(--color-text);
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  font-family: Technasans, sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 24px;
-}
+  audio, canvas, progress, video {
+    vertical-align: baseline;
+    display: inline-block;
+  }
 
-/* h2 has no letter-spacing of its own (on an <h1>, don't take h1's) */
-.h2 {
-  letter-spacing: inherit;
-}
+  template {
+    display: none;
+  }
 
-/* keep the inherited alignment when .h4 is on an <h2> (h2 is centered on small screens) */
-.h4 {
-  text-align: inherit;
-}
+  [hidden] {
+    display: none !important;
+  }
 
-p {
-  color: var(--color-text);
-  text-transform: none;
-  margin-bottom: 10px;
-  font-family: Roboto, sans-serif;
-  font-size: 15px;
-  line-height: 160%;
-}
+  a {
+    background-color: transparent;
+  }
 
-a {
-  color: var(--color-cyan);
-  text-decoration: underline;
-}
+  a:active, a:hover {
+    outline: 0;
+  }
 
-a:hover {
-  color: var(--color-green);
-  text-decoration: none;
-}
+  b, strong {
+    font-weight: bold;
+  }
 
-ul {
-  color: #fff;
-  margin-top: 20px;
-  margin-bottom: 10px;
-  padding-left: 0;
-  font-size: 15px;
-  line-height: 24px;
-}
+  small {
+    font-size: 80%;
+  }
 
-li {
-  text-align: left;
-  background-image: url("/assets/images/60e2c7cfc444797bcabf4df4_pijltje.svg");
-  background-position: 0 0;
-  background-repeat: no-repeat;
-  background-size: auto;
-  justify-content: flex-start;
-  padding-bottom: 8px;
-  padding-left: 35px;
-  font-size: 17px;
-  list-style-type: none;
-  display: flex;
-}
+  sub, sup {
+    vertical-align: baseline;
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+  }
 
-blockquote {
-  background-color: var(--color-black);
-  color: #fff;
-  text-align: center;
-  letter-spacing: .6px;
-  text-transform: none;
-  border-left: 0 solid #000;
-  margin-top: 20px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 24px;
-  font-family: Technasans, sans-serif;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 31px;
-}
+  sup { top: -.5em; }
+  sub { bottom: -.25em; }
 
-.link_no-underline {
-  text-decoration: none;
-}
+  img {
+    border: 0;
+    vertical-align: middle;
+    max-width: 100%;
+    display: inline-block;
+    /* images get width/height attributes at build time (src/integrations/image-dimensions.ts)
+       to reserve their space; this keeps them rendering at the size they had without */
+    height: auto;
+  }
 
-.span_color {
-  color: var(--color-cyan);
-}
+  svg:not(:root) {
+    overflow: hidden;
+  }
 
-.link {
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  font-style: italic;
-  text-decoration: none;
-}
+  hr {
+    box-sizing: content-box;
+    height: 0;
+  }
 
-.link:hover {
-  text-decoration: underline;
-}
+  button, input, optgroup, select, textarea {
+    color: inherit;
+    font: inherit;
+    margin: 0;
+  }
 
-.paragraph-2,
-.paragraph-3 {
-  text-align: justify;
-  padding-left: 20px;
-  padding-right: 20px;
-}
+  button {
+    cursor: pointer;
+    -webkit-appearance: button;
+    border: 0;
+    overflow: visible;
+    text-transform: none;
+  }
 
-.heading-8 {
-  margin-bottom: -17px;
-}
+  input {
+    line-height: normal;
+  }
 
-.heading-10 {
-  text-align: center;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding-top: 94px;
-  padding-bottom: 64px;
-  font-size: 100px;
-  display: flex;
-}
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
 
-.heading-10.animate-in {
-  margin-top: 64px;
-  padding-top: 0;
-  padding-bottom: 0;
-  font-size: 70px;
-  font-weight: 400;
-  line-height: 100px;
-}
+  td, th {
+    padding: 0;
+  }
 
-.bold-text-7,
-.bold-text-8 {
-  font-weight: 400;
-}
+  h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
 
-.paragraph-5 {
-  text-align: center;
-  padding-top: 0;
-}
+  h4 { margin-top: 10px; font-size: 18px; line-height: 24px; }
+  h5 { margin-top: 10px; font-size: 14px; line-height: 20px; }
+  h6 { margin-top: 10px; font-size: 12px; line-height: 18px; }
 
-.heading-12 {
-  text-align: left;
-  padding-right: 0;
-}
+  p {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
 
-.heading-13,
-.heading-14 {
-  text-align: left;
-}
+  blockquote {
+    border-left: 5px solid #e2e2e2;
+    margin: 0 0 10px;
+    padding: 10px 20px;
+    font-size: 18px;
+    line-height: 22px;
+  }
 
-.link-3 {
-  justify-content: center;
-  display: flex;
-}
+  figure {
+    margin: 0 0 10px;
+  }
 
-.paragraph-7 {
-  font-size: 17px;
-}
+  figcaption {
+    text-align: center;
+    margin-top: 5px;
+  }
 
-.p-50 {
-  opacity: .5;
-}
+  ul, ol {
+    margin-top: 0;
+    margin-bottom: 10px;
+    padding-left: 40px;
+  }
 
-@media screen and (max-width: 991px) {
-  h2,
-  .h2 {
-      font-size: 6vw;
-    }
+  label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    display: block;
+  }
 
-  .heading-10.animate-in {
-      font-size: 50px;
-      line-height: 100%;
-    }
-}
+  ::selection {
+    color: #fff;
+    background: var(--color-yellow);
+  }
 
-@media screen and (max-width: 767px) {
-  .heading-8 {
-      padding-left: 0;
-    }
-}
+  ::-webkit-scrollbar { width: 12px; }
+  ::-webkit-scrollbar-track { background: var(--color-page-dark); }
+  ::-webkit-scrollbar-thumb,
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-yellow); height: 15vh; }
 
-@media screen and (max-width: 479px) {
-  h1,
-  .h1 {
-      font-size: 33px;
-      line-height: 36px;
-    }
+  body {
+    background-color: var(--color-page);
+    color: #333;
+    font-family: Roboto Condensed, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+  }
 
-  h2,
-  .h2 {
-      text-align: center;
-      font-size: 32px;
-    }
+  h1 {
+    color: var(--color-fg);
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-family: Technasans, sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 48px;
+  }
+
+  h2 {
+    color: #fff;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-family: Technasans, sans-serif;
+    font-size: 3vw;
+    font-weight: 400;
+    line-height: 100%;
+  }
 
   h3 {
-      font-size: 24px;
-      line-height: 26px;
+    color: var(--color-fg);
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-family: Technasans, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 31px;
+  }
+
+  h4 {
+    color: var(--color-fg);
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-family: Technasans, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+
+  p {
+    color: var(--color-fg);
+    text-transform: none;
+    margin-bottom: 10px;
+    font-family: Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 160%;
+  }
+
+  a {
+    color: var(--color-cyan);
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: var(--color-green);
+    text-decoration: none;
+  }
+
+  ul {
+    color: #fff;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    padding-left: 0;
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  li {
+    text-align: left;
+    background-image: url("/assets/images/60e2c7cfc444797bcabf4df4_pijltje.svg");
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: auto;
+    justify-content: flex-start;
+    padding-bottom: 8px;
+    padding-left: 35px;
+    font-size: 17px;
+    list-style-type: none;
+    display: flex;
+  }
+
+  blockquote {
+    background-color: var(--color-black);
+    color: #fff;
+    text-align: center;
+    letter-spacing: .6px;
+    text-transform: none;
+    border-left: 0 solid #000;
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 24px;
+    font-family: Technasans, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 31px;
+  }
+
+  @media screen and (max-width: 991px) {
+    h2 {
+        font-size: 6vw;
+      }
+  }
+
+  @media screen and (max-width: 479px) {
+    h1 {
+        font-size: 33px;
+        line-height: 36px;
+      }
+
+    h2 {
+        text-align: center;
+        font-size: 32px;
+      }
+
+    h3 {
+        font-size: 24px;
+        line-height: 26px;
+      }
+  }
+
+  /* Scroll reveal (src/scripts/modules/reveal.js adds .is-in). Backwards fill only, so once
+     finished the element is back on its own styles. Off for reduced motion. */
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(30px) scale(.8); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* hidden only when JS runs, so content never stays invisible without it */
+    .js [data-reveal]:not(.is-in) {
+      opacity: 0;
     }
 
-  .heading-8 {
-      justify-content: flex-start;
-      align-self: flex-start;
-      align-items: center;
-      padding-left: 0;
-      padding-right: 17px;
-      display: flex;
+    [data-reveal].is-in {
+      animation: reveal 1s var(--ease-out-cubic) .3s backwards;
     }
-
-  .heading-10.animate-in {
-      font-size: 47px;
-    }
-
-  .bold-text-7 {
-      text-align: left;
-      display: flex;
-      position: relative;
-    }
-}
-
-/* .animate-in: scroll-reveal blocks (animation in animate.js); also centers text */
-.animate-in {
-  text-align: center;
-  margin-top: 20px;
-}
-
-.animate-in p {
-  color: var(--color-text);
-  text-align: left;
-  padding-top: 0;
-  padding-left: 0;
-  padding-right: 0;
-  font-size: 17px;
-  font-style: normal;
-  position: relative;
-  top: 0;
-}
-
-@media screen and (max-width: 991px) {
-  .animate-in {
-      margin-top: 20px;
-    }
-
-  .animate-in p {
-      text-align: left;
-    }
-}
-
-@media screen and (max-width: 767px) {
-  .animate-in p {
-      font-size: 14px;
-    }
-}
-
-@media screen and (max-width: 479px) {
-  .animate-in {
-      margin-top: 20px;
-    }
-
-  .animate-in p {
-      text-align: left;
-      font-size: 14px;
-    }
+  }
 }

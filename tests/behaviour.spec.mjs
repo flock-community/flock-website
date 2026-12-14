@@ -10,7 +10,7 @@ const base = CANDIDATE;
 async function leftmostSlideText(page, container) {
   return page.locator(container).first().evaluate((root) => {
     const left = root.getBoundingClientRect().left;
-    const slides = [...root.querySelectorAll('.swiper-slide')];
+    const slides = [...root.querySelectorAll('[data-carousel-track] > *')];
     const best = slides
       .map((s) => ({ s, d: Math.abs(s.getBoundingClientRect().left - left) }))
       .sort((a, b) => a.d - b.d)[0];
@@ -32,7 +32,7 @@ test.describe('behaviour', () => {
     await routeOffline(page);
     await page.setViewportSize(VIEWPORTS.desktop);
     await page.goto(`${base}/contact`, { waitUntil: 'load' });
-    const footer = page.locator('.footer-column.animate-in').first();
+    const footer = page.locator('footer [data-reveal]').last();
     await page.waitForTimeout(500);
     expect(Number(await footer.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(0.1);
     await footer.scrollIntoViewIfNeeded();
@@ -43,7 +43,7 @@ test.describe('behaviour', () => {
     await routeOffline(page);
     await page.setViewportSize(VIEWPORTS.desktop);
     await page.goto(`${base}/contact`, { waitUntil: 'commit' });
-    const title = page.locator('.hero-title');
+    const title = page.locator('main h1');
     await title.waitFor({ state: 'attached' });
     await page.waitForTimeout(300);
     expect(Number(await title.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(0.9);
@@ -52,7 +52,7 @@ test.describe('behaviour', () => {
 
   test('footer marquee scrolls continuously', async ({ page }) => {
     await preparePage(page, `${base}/contact`, VIEWPORTS.desktop);
-    const marquee = page.locator('.marque').first();
+    const marquee = page.locator('[data-marquee]').first();
     // (not scrollIntoViewIfNeeded: a moving element never becomes "stable")
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const x = () => marquee.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
@@ -66,28 +66,28 @@ test.describe('behaviour', () => {
 
   test('menu button opens and closes the navigation', async ({ page }) => {
     await preparePage(page, `${base}/`, VIEWPORTS.desktop);
-    const link = page.locator('.nav-menu .nav-link', { hasText: 'Over ons' });
+    const link = page.locator('#nav-menu a', { hasText: 'Over ons' });
     await expect(link).toBeHidden();
-    await page.locator('.menu-button').click();
+    await page.locator('[data-nav-toggle]').click();
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', '/over-ons');
-    await page.locator('.menu-button').click();
+    await page.locator('[data-nav-toggle]').click();
     await expect(link).toBeHidden();
   });
 
   test('menu works on mobile too', async ({ page }) => {
     await preparePage(page, `${base}/cases`, VIEWPORTS.mobile);
-    const link = page.locator('.nav-menu .nav-link', { hasText: 'Contact' });
+    const link = page.locator('#nav-menu a', { hasText: 'Contact' });
     await expect(link).toBeHidden();
-    await page.locator('.menu-button').click();
+    await page.locator('[data-nav-toggle]').click();
     await expect(link).toBeVisible();
   });
 
   for (const [path, container] of [
-    ['/flock-hack-days', '.swiper'],
-    ['/flock-community-days', '.swiper'],
-    ['/werken-bij', '.swiper'],
-    ['/over-ons', '.swiper.behind'],
+    ['/flock-hack-days', '[data-carousel]'],
+    ['/flock-community-days', '[data-carousel]'],
+    ['/werken-bij', '[data-carousel]'],
+    ['/over-ons', '[data-carousel]'],
   ]) {
     test(`carousel on ${path} navigates with next/prev and loops`, async ({ page }) => {
       await preparePage(page, `${base}${path}`, VIEWPORTS.desktop);
@@ -95,17 +95,17 @@ test.describe('behaviour', () => {
       await section.scrollIntoViewIfNeeded();
       const first = await settledSlide(page, container, () => true);
       expect(first).toMatch(/^1\//);
-      await page.locator('.slider-next').first().click();
+      await page.locator('[data-carousel-next]').first().click();
       const second = await settledSlide(page, container, (t) => t !== first);
       expect(second).toMatch(/^2\//);
-      await page.locator('.slider-prev').first().click();
+      await page.locator('[data-carousel-prev]').first().click();
       await settledSlide(page, container, (t) => t === first);
       // looping: going back from the first slide wraps around to the last one
-      await page.locator('.slider-prev').first().click();
+      await page.locator('[data-carousel-prev]').first().click();
       const last = await settledSlide(page, container, (t) => t !== first);
       // (slide counters are hard-coded text like "4/6", so compare with the last real slide)
       const lastReal = await page.locator(container).first().evaluate((root) => {
-        const real = [...root.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate):not([data-clone])')];
+        const real = [...root.querySelectorAll('[data-carousel-track] > :not([data-clone])')];
         return real.at(-1).textContent.replace(/\s+/g, ' ').trim();
       });
       expect(last).toBe(lastReal);
@@ -114,28 +114,28 @@ test.describe('behaviour', () => {
 
   test('netwerk "Load more" reveals the remaining speakers', async ({ page }) => {
     await preparePage(page, `${base}/netwerk`, VIEWPORTS.desktop);
-    const speakers = page.locator('.speaker-item');
+    const speakers = page.locator('#speakers > *');
     await expect(speakers).toHaveCount(4);
-    const more = page.locator('.speakers-pagination');
+    const more = page.locator('[data-load-more]');
     await more.scrollIntoViewIfNeeded();
     await more.click();
     await expect(speakers).toHaveCount(6);
-    await expect(page.locator('.speaker-item h3').last()).toBeVisible();
+    await expect(page.locator('#speakers > * h3').last()).toBeVisible();
     await expect(more).toBeHidden();
   });
 
   test('netwerk speaker pop-up opens and closes', async ({ page }) => {
     await preparePage(page, `${base}/netwerk`, VIEWPORTS.desktop);
-    const item = page.locator('.speaker-item').first();
-    const popup = item.locator('.partners-slide_pop-up');
+    const item = page.locator('#speakers > *').first();
+    const popup = item.locator('[data-popup]');
     await expect(popup).toBeHidden();
-    await item.locator('.partners-pop-up_open').click();
+    await item.locator('[data-popup-open]').click();
     await expect(popup).toBeVisible();
-    await expect(popup.locator('.pop-up-heading').first()).toHaveText('Frank Kootte');
+    await expect(popup.locator('h3').first()).toHaveText('Frank Kootte');
     // the fixed nav fades out while the pop-up is open
-    const nav = page.locator('body > .navbar_wrapper');
+    const nav = page.locator('body > header');
     await expect(nav).toHaveCSS('opacity', '0');
-    await popup.locator('.partners-pop-up_close.hide-tablet').click();
+    await popup.locator('[data-popup-close]:visible').click();
     await expect(popup).toBeHidden();
     await expect(nav).toHaveCSS('opacity', '1');
   });
@@ -145,7 +145,7 @@ test.describe('behaviour', () => {
     // the page embeds the same video elsewhere, so count visible instances
     const video = page.locator('iframe[src*="_x3TibVmAHY"]:visible');
     const before = await video.count();
-    await page.locator('.comdays_faces-ply-wrap').click();
+    await page.locator('[data-lightbox-youtube]').click();
     await expect(video).toHaveCount(before + 1);
     await page.keyboard.press('Escape');
     await expect(video).toHaveCount(before);
@@ -153,7 +153,7 @@ test.describe('behaviour', () => {
 
   test('team cards on werken-bij are shuffled and limited to 7', async ({ page }) => {
     await preparePage(page, `${base}/werken-bij`, VIEWPORTS.desktop);
-    await expect(page.locator('.hero-team_collection-item')).toHaveCount(7);
+    await expect(page.locator('[data-team-shuffle] > *')).toHaveCount(7);
   });
 
   test('Google Analytics and Userback are installed', async ({ page }) => {

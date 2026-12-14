@@ -2,16 +2,17 @@ import type { Person, Post } from '../lib/content';
 import { byIds } from '../lib/content';
 import { dmy } from '../lib/format';
 import Button, { type Platform } from './Button';
+import ContentCard, { CardColumn, CardThumbnail } from './ContentCard';
 import Img from './Img';
 
-function AuthorHeads({ authors, people, className, centered }: { authors: string[]; people: Person[]; className?: string; centered?: boolean }) {
+function AuthorHeads({ authors, people, className = '', centered }: { authors: string[]; people: Person[]; className?: string; centered?: boolean }) {
   return (
-    <div className={className ? `_100-width ${className}` : '_100-width'}>
+    <div className={`flex w-full flex-wrap justify-center ${className}`}>
       {authors.length > 0 && (
-        <div role="list" className={centered ? 'flexbox-content_parent justify-center' : 'flexbox-content_parent'}>
+        <div role="list" className={`relative flex w-full flex-wrap max-lg:static ${centered ? 'items-center justify-center max-lg:flex-col max-lg:flex-nowrap max-lg:items-stretch' : 'max-lg:justify-center'}`}>
           {byIds(people, authors).map((person) => (
             <div key={person.id} role="listitem">
-              <div className="small-head"><Img src={person.data.photo} className="head-img" sizes="41px" /></div>
+              <div className="mr-[5px] size-[45px] flex-none rounded-full border border-grey-500 p-px max-sm:mb-2.5"><Img src={person.data.photo} className="size-full rounded-full object-cover" sizes="41px" /></div>
             </div>
           ))}
         </div>
@@ -20,37 +21,25 @@ function AuthorHeads({ authors, people, className, centered }: { authors: string
   );
 }
 
-function ReadMore({ post, platforms }: { post: Post; platforms: Platform[] }) {
-  return (
-    <div className="box_button-footer">
-      <Button href={post.data.url} external className="button no-margin" label="Lees verder" platforms={platforms} arrow />
-    </div>
-  );
-}
+const ReadMore = ({ post, platforms }: { post: Post; platforms: Platform[] }) => (
+  <Button href={post.data.url} external className="min-h-[45px] self-auto" label="Lees verder" platforms={platforms} arrow />
+);
 
 /** Card on /blog (all posts) */
 export function PostCard({ post, people }: { post: Post; people: Person[] }) {
   const p = post.data;
   return (
-    <div role="listitem" className="flexbox-child _33 more-padding">
-      <article className="content animate-in">
-        <div className="box_tag-top">
-          <div className="tag">{dmy(p.date)}</div>
+    <CardColumn spaced>
+      <ContentCard as="article" tag={dmy(p.date)} footer={<ReadMore post={post} platforms={p.platforms} />}>
+        <div className="flex w-full flex-wrap justify-center">
+          <h3 className="mx-auto text-center">{p.title}</h3>
         </div>
-        <div className="box">
-          <div className="_100-width">
-            <h3 className="text-centered">{p.title}</h3>
-          </div>
-          <div className="_100-width">
-            <div className="thumbnail-image_parent-small">
-              <Img src={p.image} alt={p.imageAlt || p.title} className="image_cover" sizes="(max-width: 479px) 79vw, (max-width: 767px) 76vw, (max-width: 991px) 75vw, 21vw" />
-            </div>
-            <AuthorHeads authors={p.authors} people={people} />
-          </div>
+        <div className="flex w-full flex-wrap justify-center">
+          <CardThumbnail src={p.image} alt={p.imageAlt || p.title} sizes="(max-width: 479px) 79vw, (max-width: 767px) 76vw, (max-width: 991px) 75vw, 21vw" />
+          <AuthorHeads authors={p.authors} people={people} />
         </div>
-        <ReadMore post={post} platforms={p.platforms} />
-      </article>
-    </div>
+      </ContentCard>
+    </CardColumn>
   );
 }
 
@@ -58,23 +47,15 @@ export function PostCard({ post, people }: { post: Post; people: Person[] }) {
 export function PostCardFiltered({ post, people, withSummary }: { post: Post; people: Person[]; withSummary: boolean }) {
   const p = post.data;
   return (
-    <div role="listitem" className="flexbox-child _33">
-      <article className="content animate-in">
-        <div className="box_tag-top">
-          <div className="tag">{dmy(p.date)}</div>
+    <CardColumn>
+      <ContentCard as="article" tag={dmy(p.date)} footer={<ReadMore post={post} platforms={['medium']} />}>
+        <div className="flex w-full items-start justify-center">
+          <h3 className="mx-auto text-center">{p.title}</h3>
         </div>
-        <div className="box">
-          <div className="title-min-height">
-            <h3 className="text-centered">{p.title}</h3>
-          </div>
-          <div className="thumbnail-image_parent-small">
-            <Img src={p.image} alt={p.imageAlt || p.title} className="image_cover" sizes="(max-width: 479px) 79vw, (max-width: 767px) 76vw, (max-width: 991px) 78vw, 23vw" />
-          </div>
-          {withSummary && p.summary && <p>{p.summary}</p>}
-          <AuthorHeads authors={p.authors} people={people} className={withSummary ? 'space-top-small' : undefined} centered />
-        </div>
-        <ReadMore post={post} platforms={['medium']} />
-      </article>
-    </div>
+        <CardThumbnail src={p.image} alt={p.imageAlt || p.title} sizes="(max-width: 479px) 79vw, (max-width: 767px) 76vw, (max-width: 991px) 78vw, 23vw" />
+        {withSummary && p.summary && <p className="relative text-left text-body">{p.summary}</p>}
+        <AuthorHeads authors={p.authors} people={people} className={withSummary ? 'mt-4' : ''} centered />
+      </ContentCard>
+    </CardColumn>
   );
 }
