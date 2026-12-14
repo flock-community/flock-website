@@ -58,38 +58,6 @@
   height: 100%;
 }
 
-.intro-wrapper {
-  text-align: center;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 50px;
-  margin-left: auto;
-  margin-right: auto;
-  display: flex;
-}
-
-.intro-wrapper.animate-in {
-  text-align: center;
-}
-
-.titles {
-  margin-top: 0;
-}
-
-.titles.animate-in {
-  margin-top: 20px;
-  color: var(--color-text);
-  flex-direction: column;
-  align-self: flex-start;
-  align-items: flex-start;
-  display: flex;
-}
-
-.titles.animate-in.span_color {
-  color: var(--color-yellow);
-  text-align: left;
-}
-
 .name {
   z-index: 2;
   background-color: var(--color-black);
@@ -122,31 +90,6 @@
   bottom: -50px;
 }
 
-.groepsfoto {
-  justify-content: center;
-  width: 100vw;
-  max-width: 100vw;
-  display: flex;
-  position: relative;
-  overflow: hidden;
-}
-
-.mouse-left {
-  cursor: w-resize;
-  width: 45vw;
-  height: 100%;
-  position: absolute;
-  inset: 0% auto 0% 0%;
-}
-
-.mouse-right {
-  cursor: e-resize;
-  width: 45vw;
-  height: 100%;
-  position: absolute;
-  inset: 0% 0% 0% auto;
-}
-
 @media screen and (max-width: 991px) {
   .header {
       padding-top: 210px;
@@ -166,19 +109,6 @@
       margin-bottom: 10px;
     }
 
-  .intro-wrapper.animate-in {
-      margin-bottom: 20px;
-    }
-
-  .titles.animate-in {
-      padding-left: 0;
-      font-size: 4vw;
-    }
-
-  .titles.animate-in.span_color {
-      font-size: 5vw;
-    }
-
   .name {
       padding: 3px 7px;
       font-size: 11px;
@@ -190,11 +120,6 @@
       padding-top: 0;
       bottom: -25px;
     }
-
-  .mouse-left,
-  .mouse-right {
-      display: none;
-    }
 }
 
 @media screen and (max-width: 767px) {
@@ -205,10 +130,6 @@
 
   .header.com-days {
       padding-top: 240px;
-    }
-
-  .titles.animate-in {
-      padding-left: 0;
     }
 }
 
@@ -222,20 +143,9 @@
       font-size: 11vw;
     }
 
-  .titles.animate-in {
-      margin-top: 0;
-      margin-bottom: 0;
-      font-size: 7vw;
-    }
-
   .team {
       z-index: 3;
       padding-top: 0;
-    }
-
-  .groepsfoto {
-      width: 130vw;
-      overflow: scroll;
     }
 }
 

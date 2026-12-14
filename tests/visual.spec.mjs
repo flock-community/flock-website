@@ -22,6 +22,7 @@ const HOME_CARDS = 'the three cards at the bottom share one layout: same height,
 const VACANCY = 'the vacancy card is rebuilt as one centred card (its old layout relied on offsets cancelling each other); the yellow play icon is the video\'s play button';
 const INTENDED = {
   '/events @ mobile': 'the checkmark row uses the compact phone style, as on /cases',
+  ...Object.fromEntries(['desktop', 'landscape', 'tablet'].map((v) => [`/over-ons @ ${v}`, 'the three photo blocks share one layout (the last photo gets the same 20px top margin as the others)'])),
   ...Object.fromEntries(Object.keys(VIEWPORTS).flatMap((v) => [[`/ @ ${v}`, HOME_CARDS], [`/werken-bij @ ${v}`, VACANCY]])),
 };
 // Pages whose scaled photos anti-alias a few hundred pixels differently at the same size and
