@@ -6,7 +6,7 @@ thumbnail: "/assets/images/63e386a357fed53c48fddfd7_CASE-INGFRONTENDTEAM.png"
 background: "/assets/images/63e386a357fed53c48fddfd7_CASE-INGFRONTENDTEAM.png"
 technologies:
   - "web-components"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ogImage: "/assets/images/63e386a357fed53c48fddfd7_CASE-INGFRONTENDTEAM.png"
 ---
 

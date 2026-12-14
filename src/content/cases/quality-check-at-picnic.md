@@ -7,7 +7,7 @@ background: "/assets/images/6540df765ff06cd1bf2dab95_Picnic Iphone.png"
 technologies:
   - "java"
   - "springboot"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 Picnic, a forward-thinking online supermarket, aspires to be the "modern milkman," catering to customers with busy schedules and young children by delivering daily and weekly groceries. Operating from large distribution and fulfilment centres as well as local hubs, the distinctive sight of their Electric Picnic Vehicles (EPVs) is a common occurrence on city streets, particularly in residential areas.

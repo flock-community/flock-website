@@ -6,7 +6,7 @@ thumbnail: "/assets/images/61e57089acd01b238220b8cf_NS INT Iphone.png"
 background: "/assets/images/61e57089acd01b238220b8cf_NS INT Iphone.png"
 technologies:
   - "type-script"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 The NS International Planner, the official Dutch railway app, was originally built with  AngularJS. As it usually happens, time turned the original AngularJS into a bug-prone, sickly old ‘grandpa’ and it became increasingly obvious that a major update was required.  

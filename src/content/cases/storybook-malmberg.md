@@ -7,7 +7,7 @@ thumbnail: "/assets/images/639af83c5112d3302563db4e_Storybook.png"
 background: "/assets/images/639af83c5112d3302563db4e_Storybook.png"
 technologies:
   - "java-script"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 Most front-end developers will be familiar with Storybook, an awesome tool that lends itself perfectly for building robust UI-components in isolation. Not only is it super handy for us, engineers - what we value most about Storybook is its ability  to foster collaboration,  to align  disciplines of a project or guide teams across organisations.

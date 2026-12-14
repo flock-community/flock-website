@@ -7,7 +7,7 @@ background: "/assets/images/614098706efc027654cdc27c_Bring the elephants home re
 technologies:
   - "kotlin"
   - "react"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 metaTitle: "Bring the Elephant Home"
 ogImage: "/assets/images/614098706efc027654cdc27c_Bring the elephants home really final.png"
 ---

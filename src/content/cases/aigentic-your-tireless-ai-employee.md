@@ -6,7 +6,7 @@ thumbnail: "/assets/images/668fa8d8f3a31810f96786d0_Aigentic - case.png"
 background: "/assets/images/668fa8d8f3a31810f96786d0_Aigentic - case.png"
 technologies:
   - "ai"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 If you are a business owner, you are likely striving to automate as many processes as possible to save money, time, and other resources. Some processes are easier to delegate to a computer than others. Even before the advent of AI, software engineers could easily automate tasks with a clear and consistent structure, such as online forms. However, other jobs, especially those involving customer communication, email handling, and follow-up on requests and claims, are impossible to automate with traditional code. These tasks don't follow consistent logic and lack clear internal structure, making you reliant on staff who often find these tasks repetitive and boring.

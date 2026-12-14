@@ -8,7 +8,7 @@ background: "/assets/images/6aaa7979d02d09204771d3ac_ChatGPT Image Sep 16, 2026,
 technologies:
   - "react"
   - "node-js"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 Essent supplies electricity and gas to more than two million customers and helps them understand their energy use. The Energy Insights team makes that possible by building these insights into the online portal, the Essent app, and the customer service dashboard. Flocker Tom joined the team in July as a full-stack engineer.

@@ -6,7 +6,7 @@ thumbnail: "/assets/images/621debeee29380354cb5f612_Bol checkout iPhone.png"
 background: "/assets/images/621debeee29380354cb5f612_Bol checkout iPhone.png"
 technologies:
   - "kotlin"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 The first checkout in [bol.com](http://bol.com/)'s webshop was built in Java and JavaScript around 2005. As years went by and the company expanded into new market segments and services, what was state-of-the-art at the time became outdated and called for major renovation.

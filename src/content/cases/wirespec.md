@@ -7,7 +7,7 @@ thumbnail: "/assets/images/65f41ad88d59cc8b2a93d2e5_Wirespec - case.png"
 background: "/assets/images/65f41ad88d59cc8b2a93d2e5_Wirespec - case.png"
 technologies:
   - "java"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 As software engineers  working directly for companies such as ING, DHL, and bol we've been repeatedly faced with the same type of challenges emerging in complex, distributed systems. The thing is: the programs we write are part of a network and in order to work they need to be able to communicate with other systems. Admittedly the current trend to move from a monolithic to a microservices architecture has solid foundations for some businesses but we realised it comes with major hurdles, too. The first and foremost problem is defining and adhering to specs which govern the communication between the services, which is almost never easy and straightforward. As a consequence, a lot of time and resources are being wasted at the customer’s side. We see it all too often in our daily job and, naturally, we started to think of a cure.

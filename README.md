@@ -31,6 +31,7 @@ npm run check    # type-check (.astro, .ts, .tsx)
 | CSS | `src/styles/*.css`, imported in order by `src/styles/site.css`; Astro bundles and minifies them into `/_astro/` |
 | JS | `src/scripts/main.js` + `modules/` (nav, carousel, team shuffle, lightbox, pop-ups, load more, scroll reveal) |
 | Images, fonts | photos and logos (png/jpg/webp) in `src/assets/images`; SVGs, favicons, og:images and CSS backgrounds in `public/assets/images`; fonts in `public/assets/fonts` |
+| Hero videos | `public/assets/videos` (H.264 MP4, ~1.4–2.7 Mbit/s at 1920×1080); case pages choose theirs with `video:` |
 | robots.txt, sitemap.xml, CNAME | `src/pages/robots.txt.ts`, `src/pages/[file].ts` |
 
 ### Content

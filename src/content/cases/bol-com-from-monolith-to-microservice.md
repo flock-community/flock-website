@@ -8,7 +8,7 @@ background: "/assets/images/612cde4c9d8f11c9caf6e61c_Mobile App bol.com final We
 technologies:
   - "kotlin"
   - "springboot"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ogImage: "/assets/images/612cdaac82a4e0675cc5d265_iPhone bolcom.png"
 ---
 

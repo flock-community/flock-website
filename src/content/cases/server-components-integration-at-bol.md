@@ -6,7 +6,7 @@ thumbnail: "/assets/images/665ec000baaadea38636505d_CSS Willem - case copy.png"
 background: "/assets/images/665ec000baaadea38636505d_CSS Willem - case copy.png"
 technologies:
   - "react"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 As Flock. engineers we meet monthly for two highly productive days, dedicated to learning, problem-solving, and exploring new ideas. These "Hack Days" provide a valuable opportunity to address real technical challenges faced by our clients, promoting collaboration and innovation.

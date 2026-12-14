@@ -7,7 +7,7 @@ background: "/assets/images/6aaba3eaa3f2f498092d46fb_ChatGPT Image Sep 17, 2026 
 technologies:
   - "react"
   - "storybook"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 To comply with the EU Deforestation Regulation (EUDR), bol needs to be able to show, for every product it sells, whether it has contributed to deforestation. That called for a brand-new compliance application, and Flock.'er Cees joined the team building it, alongside fellow Flock.'er Niels.

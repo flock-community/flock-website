@@ -7,7 +7,7 @@ thumbnail: "/assets/images/612ce7f532861225395fd071_DHL mobile Website.png"
 background: "/assets/images/612ce7f532861225395fd071_DHL mobile Website.png"
 technologies:
   - "scala"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 ## Background

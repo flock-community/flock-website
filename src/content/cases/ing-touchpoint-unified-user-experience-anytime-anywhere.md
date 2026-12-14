@@ -7,7 +7,7 @@ thumbnail: "/assets/images/612ce552145d39a5b32af139_ING developer portal ipad.pn
 background: "/assets/images/612ce552145d39a5b32af139_ING developer portal ipad.png"
 technologies:
   - "web-components"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 ## Background

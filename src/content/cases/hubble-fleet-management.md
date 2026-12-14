@@ -9,7 +9,7 @@ technologies:
   - "kotlin"
   - "react"
   - "springboot"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 Hubble is a Dutch company offering state-of-the-art vehicle fleet management systems. Their products were designed ‘by the fleet managers for the fleet managers’, with the goal of saving time, money and workload for those in charge of a company’s car park. We’re proud to say that what started quite casually as a proof of concept during one of our Flock. Days grew into a full-blown cooperation with Hubble. The goal was to automate manual processes, free the manpower to do other tasks and, last but not least, scale-up the operations in the future.  

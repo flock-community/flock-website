@@ -10,7 +10,7 @@ technologies:
   - "type-script"
   - "react"
   - "springboot"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 metaDescription: "As many companies are looking to achieve greater visibility into their financial exposure, ING undertook the construction of a state-of-the-art supplier risk assessment platform. Combining the powers of news analytics with a sleek and user-friendly design, the new platform is likely to outpace similar solutions  available on the market."
 ---
 

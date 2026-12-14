@@ -7,7 +7,7 @@ thumbnail: "/assets/images/612ceae4854deb97cb2aba64_ING homepage Website.png"
 background: "/assets/images/612ceae4854deb97cb2aba64_ING homepage Website.png"
 technologies:
   - "web-components"
-video: "https://www.dropbox.com/s/muoasdsq8dz1fl6/flock-video-slomo.mp4?raw=1&autoplay=1"
+video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
 ## Background
