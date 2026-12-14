@@ -109,8 +109,10 @@ PAGES_FILTER=netwerk npm test      # one page
 SITE=candidate npm run test:behaviour
 ```
 
-CI (`.github/workflows/test.yml`) runs the content and behaviour suites on every push and pull
-request. The visual suite is local only: it is slow, and screenshots on CI runners vary too much.
+CI (`.github/workflows/test.yml`) runs the behaviour and a11y suites on every push and pull
+request; `main` requires it to pass before a pull request can be merged. The content and visual
+parity suites are local only: the site owner changes content on purpose, so they no longer match
+the scrape. (The visual suite is also slow, and screenshots on CI runners vary too much.)
 
 `tests/support/dead-content.mjs` lists markup in the original that is never visible (dead
 Webflow leftovers). It is removed from the scrape before comparing.
@@ -160,3 +162,15 @@ the custom domain in Settings → Pages, and point DNS at GitHub Pages. Pages ar
 The site was first rebuilt with Eleventy and Nunjucks (up to commit `72c27ba`, formerly branch
 `eleventy-rewrite`). That commit also holds the one-off scripts (`scripts/migrate/`) that turned the
 scraped Webflow HTML into the content collections.
+
+## Working with Claude Code
+
+The site owner edits the site through Claude Code. `CLAUDE.md` defines her workflow (change → preview →
+save → publish), `START-HERE.md` explains it to her, and `.claude/settings.json` wires up two hooks:
+
+- `.claude/hooks/session-start.mjs` prints the current change, unsaved edits and preview links at
+  the start of each session.
+- `.claude/hooks/guard.mjs` blocks commits and pushes on `main`, force pushes, history rewrites,
+  discarding work, and edits to `.github/` and `.claude/`.
+
+Developers can switch the guard off for a session with `FLOCK_GUARDRAILS=off claude`.

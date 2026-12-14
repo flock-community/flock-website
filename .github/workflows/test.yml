@@ -25,7 +25,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       # Visual parity (screenshots) is not run in CI: slow and sensitive to the runner's
       # rendering. Run it locally with `npm run test:visual`.
-      - run: npx playwright test content behaviour
+      - run: npx playwright test behaviour a11y
         env:
           CI: true
       - uses: actions/upload-artifact@v4
