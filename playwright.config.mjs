@@ -14,11 +14,6 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'node tests/support/static-server.mjs scraped/pages 8081',
-      port: 8081,
-      reuseExistingServer: !process.env.CI,
-    },
-    {
       command: 'node tests/support/static-server.mjs _site 8080',
       port: 8080,
       reuseExistingServer: !process.env.CI,

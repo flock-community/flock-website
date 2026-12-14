@@ -1,5 +1,5 @@
-// Accessibility and loading checks on the rebuilt site (the Lighthouse issues fixed after the
-// rewrite). Unlike the parity tests these don't compare with the original: they are rules.
+// Accessibility and loading checks on every page (the Lighthouse issues fixed after the
+// rewrite).
 import { test, expect } from '@playwright/test';
 import { CANDIDATE, SELECTED_PAGES, VIEWPORTS } from './support/pages.mjs';
 import { routeOffline } from './support/routes.mjs';
