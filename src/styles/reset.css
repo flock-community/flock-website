@@ -166,9 +166,7 @@ label {
 
 /* Inline-block links (Webflow's w-inline-block). :where() keeps specificity at
    one class so component rules (e.g. .button { display: flex }) still win. */
-:where(a).button,
-:where(a).full-height,
-:where(a).partners-logos-item {
+:where(a).button {
   max-width: 100%;
   display: inline-block;
 }

@@ -1,8 +1,8 @@
-// Speaker pop-ups (/netwerk): .partners-pop-up_open shows its sibling .partners-slide_pop-up;
-// any .partners-pop-up_close (or Escape) hides them all. Works for items added later (load more).
-const OPEN = '.partners-pop-up_open';
-const CLOSE = '.partners-pop-up_close';
-const POPUP = '.partners-slide_pop-up';
+// Speaker pop-ups (/netwerk, src/components/Speaker.tsx): [data-popup-open] shows its sibling
+// [data-popup]; any [data-popup-close] (or Escape) hides them all. Works for items added later (load more).
+const OPEN = '[data-popup-open]';
+const CLOSE = '[data-popup-close]';
+const POPUP = '[data-popup]';
 
 // while a pop-up is open the fixed nav fades out (as in the original interaction)
 const closeAll = () => {

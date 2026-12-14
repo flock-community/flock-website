@@ -1,21 +1,4 @@
 /* "Load more" (was Webflow's .w-pagination-wrapper / .w-pagination-next); site rules below override */
-.pagination {
-  flex-wrap: wrap;
-  justify-content: center;
-  display: flex;
-}
-
-.speakers-pagination {
-  color: #333;
-  background-color: #fafafa;
-  border: 1px solid #ccc;
-  border-radius: 2px;
-  margin-left: 10px;
-  margin-right: 10px;
-  padding: 9px 20px;
-  font-size: 14px;
-  display: block;
-}
 
 /* buttons */
 
@@ -84,31 +67,12 @@
   margin-top: 400px;
 }
 
-.button.no-margin {
-  flex: 0 auto;
-  align-self: auto;
-  min-height: 45px;
-  margin-top: 0;
-}
-
-.button.speakers-pagination {
-  border-color: #ccc0;
-  border-radius: 0;
-}
-
 .arrow-small {
   flex: none;
   width: 11px;
   position: relative;
   bottom: 8px;
   left: 2px;
-}
-
-.m-small {
-  width: 23px;
-  margin-left: 40px;
-  position: relative;
-  bottom: -2px;
 }
 
 @media screen and (max-width: 991px) {
@@ -121,10 +85,6 @@
 @media screen and (max-width: 767px) {
   .button.margin.yellow {
       margin-top: 0;
-    }
-
-  .button.speakers-pagination {
-      margin-top: 20px;
     }
 }
 
@@ -145,18 +105,5 @@
       margin-top: 0;
       margin-left: 0;
       margin-right: 0;
-    }
-
-  .button.margin.no-margin {
-      margin-left: 0;
-      margin-right: 0;
-    }
-
-  .button.speakers-pagination {
-      margin-top: 0;
-    }
-
-  .text-button {
-      white-space: nowrap;
     }
 }

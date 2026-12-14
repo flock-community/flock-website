@@ -2,15 +2,6 @@
 
 /* The footer's inner .wf-container.footer keeps the container's own spacing
    (the outer .footer margin/padding must not apply to it). */
-.wf-container.footer {
-  padding-top: 0;
-}
-
-@media screen and (min-width: 992px) {
-  .wf-container.footer {
-    margin-top: 0;
-  }
-}
 
 .footer {
   text-transform: uppercase;

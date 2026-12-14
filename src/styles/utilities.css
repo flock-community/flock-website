@@ -1,28 +1,6 @@
 /* utilities: helper classes (spacing, alignment, visibility).
    Loaded right after base so component rules can override them, as in the original. */
 
-.text-centered {
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.text-centered.larger {
-  text-align: left;
-}
-
-.no-margin {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-@media screen and (max-width: 479px) {
-
-  .text-centered.animate-in {
-      line-height: 31px;
-    }
-}
-
 /* hidden visually, but read by screen readers (e.g. a heading that completes the outline) */
 .sr-only {
   position: absolute;

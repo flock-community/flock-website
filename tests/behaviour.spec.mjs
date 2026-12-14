@@ -114,28 +114,28 @@ test.describe('behaviour', () => {
 
   test('netwerk "Load more" reveals the remaining speakers', async ({ page }) => {
     await preparePage(page, `${base}/netwerk`, VIEWPORTS.desktop);
-    const speakers = page.locator('.speaker-item');
+    const speakers = page.locator('#speakers > *');
     await expect(speakers).toHaveCount(4);
-    const more = page.locator('.speakers-pagination');
+    const more = page.locator('[data-load-more]');
     await more.scrollIntoViewIfNeeded();
     await more.click();
     await expect(speakers).toHaveCount(6);
-    await expect(page.locator('.speaker-item h3').last()).toBeVisible();
+    await expect(page.locator('#speakers > * h3').last()).toBeVisible();
     await expect(more).toBeHidden();
   });
 
   test('netwerk speaker pop-up opens and closes', async ({ page }) => {
     await preparePage(page, `${base}/netwerk`, VIEWPORTS.desktop);
-    const item = page.locator('.speaker-item').first();
-    const popup = item.locator('.partners-slide_pop-up');
+    const item = page.locator('#speakers > *').first();
+    const popup = item.locator('[data-popup]');
     await expect(popup).toBeHidden();
-    await item.locator('.partners-pop-up_open').click();
+    await item.locator('[data-popup-open]').click();
     await expect(popup).toBeVisible();
-    await expect(popup.locator('.pop-up-heading').first()).toHaveText('Frank Kootte');
+    await expect(popup.locator('h3').first()).toHaveText('Frank Kootte');
     // the fixed nav fades out while the pop-up is open
     const nav = page.locator('body > header');
     await expect(nav).toHaveCSS('opacity', '0');
-    await popup.locator('.partners-pop-up_close.hide-tablet').click();
+    await popup.locator('[data-popup-close]:visible').click();
     await expect(popup).toBeHidden();
     await expect(nav).toHaveCSS('opacity', '1');
   });

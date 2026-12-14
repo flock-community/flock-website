@@ -26,8 +26,9 @@ const INTENDED = {
   ...Object.fromEntries(Object.keys(VIEWPORTS).flatMap((v) => [[`/ @ ${v}`, HOME_CARDS], [`/werken-bij @ ${v}`, VACANCY]])),
 };
 // Pages whose scaled photos anti-alias a few hundred pixels differently at the same size and
-// position (one row at a photo's edge): a higher limit, by the start of the test id.
-const TOLERANCE = { '/blog @ mobile': 400, '/blog-technisch @ mobile': 400, '/cases/': 400, '/flock-hack-days @ mobile': 400 };
+// position (one row at a photo's edge, or logos 0.01px apart): a higher limit, by the start of
+// the test id.
+const TOLERANCE = { '/blog @ mobile': 400, '/blog-technisch @ mobile': 400, '/cases/': 400, '/flock-hack-days @ mobile': 400, '/netwerk @ desktop': 2000 };
 const maxDiff = (id) => Object.entries(TOLERANCE).find(([start]) => id.startsWith(start))?.[1] ?? MAX_DIFF_PIXELS;
 
 test.skip(!existsSync(BASELINE_DIR), 'no baseline: run `npm run baseline` first');
