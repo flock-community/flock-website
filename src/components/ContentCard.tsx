@@ -7,7 +7,9 @@ const TAG_COLORS = { cyan: 'text-cyan', green: 'text-green', yellow: 'text-yello
 
 type Props = {
   /** label on the top edge */
-  tag: ReactNode;
+  tag?: ReactNode;
+  /** other content on the top edge, instead of a label */
+  top?: ReactNode;
   tagColor?: keyof typeof TAG_COLORS;
   /** darker card on a light section */
   dark?: boolean;
@@ -23,11 +25,11 @@ type Props = {
 
 /** Card with a label on its top edge and a button on its bottom edge (blog posts, cases, the
     home page pillars). Fills its column; give the column its width. */
-export default function ContentCard({ tag, tagColor = 'cyan', dark, as: Tag = 'div', moreTags, footer, className, children }: Props) {
+export default function ContentCard({ tag, top, tagColor = 'cyan', dark, as: Tag = 'div', moreTags, footer, className, children }: Props) {
   return (
     <Tag className="mt-5 flex h-full w-full flex-col flex-wrap items-start p-2.5 text-center max-lg:justify-center max-sm:p-0" data-reveal="">
       <div className="flex w-full justify-center">
-        <CardTag color={tagColor} dark={dark}>{tag}</CardTag>
+        {top ?? <CardTag color={tagColor} dark={dark}>{tag}</CardTag>}
         {moreTags}
       </div>
       <div className={cn('flex h-full w-full flex-1 flex-col items-start justify-between border border-line bg-surface px-10 pt-6 pb-12 max-sm:px-[25px]', dark && 'bg-page max-sm:px-6 max-sm:pb-10', className)}>
@@ -35,6 +37,15 @@ export default function ContentCard({ tag, tagColor = 'cyan', dark, as: Tag = 'd
       </div>
       {footer && <div className="relative -top-5 flex w-full justify-center">{footer}</div>}
     </Tag>
+  );
+}
+
+/** One of three columns of content cards; `spaced` adds room around the card */
+export function CardColumn({ spaced, children }: { spaced?: boolean; children: ReactNode }) {
+  return (
+    <div role="listitem" className={cn('flex w-[33%] flex-none flex-col items-start max-lg:w-full', spaced && 'p-3 max-lg:grow max-md:p-0')}>
+      {children}
+    </div>
   );
 }
 

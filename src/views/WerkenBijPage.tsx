@@ -1,6 +1,6 @@
 import type { Case, GallerySlide as Slide, Person } from '../lib/content';
 import CarouselControls from '../components/CarouselControls';
-import { FeaturedCase } from '../components/CaseCards';
+import { CaseCard } from '../components/CaseCards';
 import { GallerySlide } from '../components/Gallery';
 import Icon from '../components/Icon';
 import Team from '../components/Team';
@@ -72,7 +72,7 @@ export default function WerkenBijPage({ team, mobileTeam, gallery, featuredCases
           <h2 className="animate-in">Uitgelichte cases</h2>
           <div>
             <div role="list" className="flexbox-content_parent">
-              {featuredCases.map((item) => <FeaturedCase key={item.id} item={item} />)}
+              {featuredCases.map((item) => <CaseCard key={item.id} item={item} spaced />)}
             </div>
           </div>
         </div>

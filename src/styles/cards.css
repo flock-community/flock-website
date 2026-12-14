@@ -84,47 +84,11 @@
   position: relative;
 }
 
-.case-box {
-  border: 1px solid var(--color-grey-800);
-  background-color: var(--color-bg-dark);
-  flex-direction: column;
-  flex: 1;
-  align-items: center;
-  width: 100%;
-  max-width: 840px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 50px;
-  display: flex;
-}
-
 .case-image_home {
   object-fit: cover;
   width: 100%;
   margin-top: 20px;
   margin-bottom: 30px;
-}
-
-.case-small {
-  background-color: #1f2828;
-  border: 1px solid #373737;
-  flex-direction: column;
-  flex: 1;
-  justify-content: space-between;
-  align-items: flex-start;
-  width: 100%;
-  height: 100%;
-  padding: 20px 32px;
-  display: flex;
-}
-
-.techno-case-top-icons {
-  flex-wrap: wrap;
-  justify-content: center;
-  padding-left: 5px;
-  display: flex;
-  position: relative;
-  bottom: -31px;
 }
 
 .counter {
@@ -141,15 +105,6 @@
   margin-top: 10px;
   margin-bottom: 20px;
   display: none;
-}
-
-.casepage_image-background {
-  z-index: 1;
-  object-fit: cover;
-  width: 100%;
-  max-width: none;
-  position: static;
-  left: 3px;
 }
 
 .clients-section.rotated {
@@ -251,25 +206,10 @@
       padding: 20px;
     }
 
-  .case-box {
-      flex-flow: column;
-      justify-content: flex-start;
-      align-items: center;
-      display: flex;
-    }
-
   .smallerscreens {
       justify-content: center;
       width: 100%;
       display: none;
-    }
-
-  .casepage_image-background {
-      object-fit: cover;
-      max-width: none;
-      display: inline-block;
-      position: static;
-      left: auto;
     }
 
   .image {
@@ -290,11 +230,6 @@
 @media screen and (max-width: 767px) {
   .thumbnail-image_parent-small {
       height: 220px;
-    }
-
-  .case-box {
-      padding-left: 20px;
-      padding-right: 20px;
     }
 
   .image {
@@ -349,26 +284,11 @@
       display: none;
     }
 
-  .case-box {
-      padding-bottom: 25px;
-      padding-left: 25px;
-      padding-right: 25px;
-    }
-
-  .case-small {
-      padding-left: 24px;
-      padding-right: 24px;
-    }
-
   .smallerscreens {
       flex-wrap: wrap;
       justify-content: center;
       width: 100%;
       transform: none;
-    }
-
-  .casepage_image-background {
-      position: static;
     }
 
   .clients-section.rotated {

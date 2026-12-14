@@ -2,7 +2,7 @@ import type { Person, Post } from '../lib/content';
 import { byIds } from '../lib/content';
 import { dmy } from '../lib/format';
 import Button, { type Platform } from './Button';
-import ContentCard, { CardThumbnail } from './ContentCard';
+import ContentCard, { CardColumn, CardThumbnail } from './ContentCard';
 import Img from './Img';
 
 function AuthorHeads({ authors, people, className = '', centered }: { authors: string[]; people: Person[]; className?: string; centered?: boolean }) {
@@ -29,7 +29,7 @@ const ReadMore = ({ post, platforms }: { post: Post; platforms: Platform[] }) =>
 export function PostCard({ post, people }: { post: Post; people: Person[] }) {
   const p = post.data;
   return (
-    <div role="listitem" className="flex w-[33%] flex-none flex-col items-start p-3 max-lg:w-full max-lg:grow max-md:p-0">
+    <CardColumn spaced>
       <ContentCard as="article" tag={dmy(p.date)} footer={<ReadMore post={post} platforms={p.platforms} />}>
         <div className="flex w-full flex-wrap justify-center">
           <h3 className="mx-auto text-center">{p.title}</h3>
@@ -39,7 +39,7 @@ export function PostCard({ post, people }: { post: Post; people: Person[] }) {
           <AuthorHeads authors={p.authors} people={people} />
         </div>
       </ContentCard>
-    </div>
+    </CardColumn>
   );
 }
 
@@ -47,7 +47,7 @@ export function PostCard({ post, people }: { post: Post; people: Person[] }) {
 export function PostCardFiltered({ post, people, withSummary }: { post: Post; people: Person[]; withSummary: boolean }) {
   const p = post.data;
   return (
-    <div role="listitem" className="flex w-[33%] flex-none flex-col items-start max-lg:w-full">
+    <CardColumn>
       <ContentCard as="article" tag={dmy(p.date)} footer={<ReadMore post={post} platforms={['medium']} />}>
         <div className="flex w-full items-start justify-center">
           <h3 className="mx-auto text-center">{p.title}</h3>
@@ -56,6 +56,6 @@ export function PostCardFiltered({ post, people, withSummary }: { post: Post; pe
         {withSummary && p.summary && <p className="relative text-left text-body">{p.summary}</p>}
         <AuthorHeads authors={p.authors} people={people} className={withSummary ? 'mt-4' : ''} centered />
       </ContentCard>
-    </div>
+    </CardColumn>
   );
 }

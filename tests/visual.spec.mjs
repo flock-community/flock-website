@@ -20,9 +20,11 @@ const MASK = ['iframe', 'video', '[data-youtube]'];
 // Empty this list when the change is published (the new baseline then includes them).
 const INTENDED = {
   '/events @ mobile': 'the checkmark row uses the compact phone style, as on /cases',
-  '/blog @ mobile': 'scaled photos anti-alias a few hundred pixels differently',
-  '/blog-technisch @ mobile': 'scaled photos anti-alias a few pixels differently',
 };
+// Pages whose scaled photos anti-alias a few hundred pixels differently at the same size and
+// position (one row at a photo's edge): a higher limit, by the start of the test id.
+const TOLERANCE = { '/blog @ mobile': 400, '/blog-technisch @ mobile': 400, '/cases/': 400 };
+const maxDiff = (id) => Object.entries(TOLERANCE).find(([start]) => id.startsWith(start))?.[1] ?? MAX_DIFF_PIXELS;
 
 test.skip(!existsSync(BASELINE_DIR), 'no baseline: run `npm run baseline` first');
 
@@ -101,7 +103,7 @@ for (const path of SELECTED_PAGES) {
       }
       expect.soft(b.height, 'page height').toBe(a.height);
       expect.soft(b.videoBoxes, 'video containers (x,y,w,h)').toEqual(a.videoBoxes);
-      expect(changed, `${changed} pixels (${(ratio * 100).toFixed(3)}%) differ${where}`).toBeLessThanOrEqual(MAX_DIFF_PIXELS);
+      expect(changed, `${changed} pixels (${(ratio * 100).toFixed(3)}%) differ${where}`).toBeLessThanOrEqual(maxDiff(id));
     });
   }
 }

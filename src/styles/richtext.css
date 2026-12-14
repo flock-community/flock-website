@@ -1,40 +1,38 @@
-/* richtext: CMS rich text content (cases) */
+/* Rich text: content written in Markdown (case pages). Its elements have no classes, so
+   they are styled here; everything else is styled with utilities in the markup. */
+@layer components {
+  .richtext {
+    display: flow-root; /* contains floated figures */
 
-/* Formerly Webflow's .w-richtext: clearfix around floated figures */
-.richtext::before,
-.richtext::after {
-  content: " ";
-  grid-area: 1 / 1 / 2 / 2;
-  display: table;
-}
+    & p {
+      position: relative;
+      text-align: left;
+      @apply text-body;
+    }
 
-.richtext::after {
-  clear: both;
-}
+    & :is(ol, ul) {
+      overflow: hidden;
+    }
 
-.richtext ol,
-.richtext ul {
-  overflow: hidden;
-}
+    & figure {
+      position: relative;
+      display: table;
+      max-width: 60%;
+    }
 
-.richtext figure {
-  max-width: 60%;
-  position: relative;
-  display: table;
-}
+    & figure > div {
+      display: inline-block;
+      color: transparent;
+      font-size: 0;
+    }
 
-.richtext figure > div {
-  display: inline-block;
-  color: transparent;
-  font-size: 0;
-}
+    & figure img {
+      width: 100%;
+    }
 
-.richtext figure img {
-  width: 100%;
-}
-
-.richtext figure.align-floatleft {
-  float: left;
-  clear: none;
-  margin-right: 15px;
+    & figure.align-floatleft {
+      float: left;
+      margin-right: 15px;
+    }
+  }
 }

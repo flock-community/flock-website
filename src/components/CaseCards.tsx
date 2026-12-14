@@ -1,53 +1,27 @@
 import type { Case } from '../lib/content';
 import { caseUrl } from '../lib/content';
 import Button from './Button';
+import ContentCard, { CardColumn, CardThumbnail } from './ContentCard';
 import Img from './Img';
 import TechIcons from './TechIcons';
 import { Tag, TagStrip } from './BoxTag';
 
-/** Compact case card ("Andere cases" under a case page) */
-export function CaseCard({ item }: { item: Case }) {
+/** Case card with its technologies on the top edge ("Andere cases" under a case page,
+    featured cases on /werken-bij) */
+export function CaseCard({ item, spaced }: { item: Case; spaced?: boolean }) {
   const { title, technologies, thumbnail, color } = item.data;
   return (
-    <div role="listitem" className="flexbox-child _33">
-      <div className="content animate-in">
-        <div className="div-block-3">
-          <div className="_100-width wf-justify-center">
-            <TechIcons ids={technologies} className="techno-case-top-icons" named={false} />
-          </div>
-        </div>
-        <div className="case-small">
-          <h3 className="text-centered">{title}</h3>
-          <div className="thumbnail-image_parent-small">
-            <Img src={thumbnail} alt={title} className="image_cover" sizes="(max-width: 479px) 80vw, (max-width: 767px) 78vw, (max-width: 991px) 79vw, 24vw" />
-          </div>
-        </div>
-        <div className="box_button-footer"><Button href={caseUrl(item)} color={color} className="min-h-[45px] self-auto" label="Bekijk deze case" /></div>
-      </div>
-    </div>
-  );
-}
-
-/** Featured case card (/werken-bij) */
-export function FeaturedCase({ item }: { item: Case }) {
-  const { title, technologies, thumbnail, color } = item.data;
-  return (
-    <div role="listitem" className="flexbox-child _33 more-padding">
-      <article className="content animate-in">
-        <div className="div-block-3">
-          <div className="_100-width wf-justify-center">
-            <TechIcons ids={technologies} className="techno-case-top-icons" />
-          </div>
-        </div>
-        <div className="case-small">
-          <h3 className="text-centered">{title}</h3>
-          <div className="thumbnail-image_parent-small">
-            <Img src={thumbnail} alt={title} className="image_cover" sizes="(max-width: 479px) 80vw, (max-width: 767px) 78vw, (max-width: 991px) 77vw, 22vw" />
-          </div>
-        </div>
-        <div className="box_button-footer"><Button href={caseUrl(item)} color={color} className="min-h-[45px] self-auto" label="Bekijk deze case" /></div>
-      </article>
-    </div>
+    <CardColumn spaced={spaced}>
+      <ContentCard
+        as="article"
+        top={<div className="flex w-full flex-wrap justify-center"><TechIcons ids={technologies} onEdge /></div>}
+        footer={<Button href={caseUrl(item)} color={color} className="min-h-[45px] self-auto" label="Bekijk deze case" />}
+        className="px-8 py-5 max-sm:px-6"
+      >
+        <h3 className="mx-auto text-center">{title}</h3>
+        <CardThumbnail src={thumbnail} alt={title} sizes={`(max-width: 479px) 80vw, (max-width: 767px) 78vw, (max-width: 991px) ${spaced ? '77vw, 22vw' : '79vw, 24vw'}`} />
+      </ContentCard>
+    </CardColumn>
   );
 }
 
