@@ -43,7 +43,7 @@ test.describe('behaviour', () => {
     await routeOffline(page);
     await page.setViewportSize(VIEWPORTS.desktop);
     await page.goto(`${base}/contact`, { waitUntil: 'commit' });
-    const title = page.locator('.hero-title');
+    const title = page.locator('main h1');
     await title.waitFor({ state: 'attached' });
     await page.waitForTimeout(300);
     expect(Number(await title.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(0.9);

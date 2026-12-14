@@ -84,21 +84,11 @@
   margin-top: 400px;
 }
 
-.button.allign-left {
-  align-self: flex-start;
-  margin-top: 20px;
-}
-
 .button.no-margin {
   flex: 0 auto;
   align-self: auto;
   min-height: 45px;
   margin-top: 0;
-}
-
-.button.partners-case {
-  align-self: auto;
-  margin-top: 12px;
 }
 
 .button.speakers-pagination {
@@ -147,19 +137,6 @@
 .button-block.minus.animate-in {
   margin-top: -116px;
   padding-bottom: 0;
-}
-
-.icon-button {
-  width: 16px;
-  height: 16px;
-  margin-right: 7px;
-  transform: skew(9deg);
-}
-
-.icon-button.phone {
-  width: 18px;
-  height: 18px;
-  margin-right: 3px;
 }
 
 .arrow-icon {
@@ -290,15 +267,9 @@
       margin-right: 0;
     }
 
-  .button.margin.no-margin,
-  .button.allign-left {
+  .button.margin.no-margin {
       margin-left: 0;
       margin-right: 0;
-    }
-
-  .button.partners-case {
-      margin-left: 0;
-      margin-right: 40px;
     }
 
   .button.speakers-pagination,

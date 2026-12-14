@@ -90,7 +90,7 @@ export function Editions({ editions }: { editions: Edition[] }) {
 export function DaysHeader({ className, title, intro, article }: { className: string; title: ReactNode; intro: string; article: ReactNode }) {
   return (
     <header className={className}>
-      <HeroVideo src={SLOMO_REVERSE} className="com-days-hero" />
+      <HeroVideo src={SLOMO_REVERSE} contained />
       <div className="wf-container flex-centered">
         <h1 className="hero-title">{title}</h1>
         <div className="com_days-wrapper">

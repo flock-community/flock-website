@@ -12,8 +12,10 @@ type Props = {
   /** darker card on a light section */
   dark?: boolean;
   as?: ElementType;
+  /** more labels next to the first (<CardTag>) */
+  moreTags?: ReactNode;
   /** content on the bottom edge (a button) */
-  footer: ReactNode;
+  footer?: ReactNode;
   /** content area: extra classes */
   className?: string;
   children: ReactNode;
@@ -21,18 +23,24 @@ type Props = {
 
 /** Card with a label on its top edge and a button on its bottom edge (blog posts, cases, the
     home page pillars). Fills its column; give the column its width. */
-export default function ContentCard({ tag, tagColor = 'cyan', dark, as: Tag = 'div', footer, className, children }: Props) {
+export default function ContentCard({ tag, tagColor = 'cyan', dark, as: Tag = 'div', moreTags, footer, className, children }: Props) {
   return (
     <Tag className="mt-5 flex h-full w-full flex-col flex-wrap items-start p-2.5 text-center max-lg:justify-center max-sm:p-0" data-reveal="">
       <div className="flex w-full justify-center">
-        <div className={cn(LABEL, 'border-line max-sm:pr-[19px] max-sm:pl-4.5', TAG_COLORS[tagColor], dark ? 'bg-page' : 'bg-surface')}>{tag}</div>
+        <CardTag color={tagColor} dark={dark}>{tag}</CardTag>
+        {moreTags}
       </div>
       <div className={cn('flex h-full w-full flex-1 flex-col items-start justify-between border border-line bg-surface px-10 pt-6 pb-12 max-sm:px-[25px]', dark && 'bg-page max-sm:px-6 max-sm:pb-10', className)}>
         {children}
       </div>
-      <div className="relative -top-5 flex w-full justify-center">{footer}</div>
+      {footer && <div className="relative -top-5 flex w-full justify-center">{footer}</div>}
     </Tag>
   );
+}
+
+/** Label on the top edge of a content card */
+export function CardTag({ color = 'cyan', dark, className, children }: { color?: keyof typeof TAG_COLORS; dark?: boolean; className?: string; children: ReactNode }) {
+  return <div className={cn(LABEL, 'border-line max-sm:pr-[19px] max-sm:pl-4.5', TAG_COLORS[color], dark ? 'bg-page' : 'bg-surface', className)}>{children}</div>;
 }
 
 /** Photo in a content card: fixed height per breakpoint, cropped */

@@ -87,10 +87,6 @@
   text-align: center;
 }
 
-.intro-wrapper.header-hero-bg-video {
-  inset: 0%;
-}
-
 .sub_wrapper {
   flex-direction: column;
   align-items: center;
@@ -150,13 +146,6 @@
   text-align: left;
 }
 
-.title-min-height {
-  justify-content: center;
-  align-items: flex-start;
-  width: 100%;
-  display: flex;
-}
-
 .name {
   z-index: 2;
   background-color: var(--color-black);
@@ -209,40 +198,6 @@
   display: flex;
   position: relative;
   bottom: -50px;
-}
-
-.header-hero-bg-video {
-  float: none;
-  clear: none;
-  opacity: .47;
-  text-align: center;
-  mix-blend-mode: normal;
-  object-fit: fill;
-  flex-flow: wrap;
-  flex: 0 auto;
-  order: -1;
-  place-content: flex-start center;
-  align-self: center;
-  align-items: center;
-  width: 100%;
-  min-width: 0%;
-  height: auto;
-  min-height: 0%;
-  margin-top: 0;
-  margin-bottom: -78px;
-  margin-left: 0;
-  padding-bottom: 0;
-  padding-right: 0;
-  display: flex;
-  position: absolute;
-  inset: 0%;
-  overflow: hidden;
-}
-
-.header-hero-bg-video.com-days-hero {
-  z-index: 1;
-  height: 100%;
-  margin-bottom: 0;
 }
 
 .team_wrapper-werken-bij {
@@ -358,23 +313,6 @@
       bottom: -25px;
     }
 
-  .header-hero-bg-video {
-      flex: 1;
-      height: 100%;
-      margin-bottom: 0;
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 0;
-      overflow: hidden;
-    }
-
-  .header-hero-bg-video.com-days-hero {
-      width: 100%;
-      padding-bottom: 0;
-      inset: 0%;
-    }
-
   .mouse-left,
   .mouse-right {
       display: none;
@@ -393,11 +331,6 @@
 
   .titles.animate-in {
       padding-left: 0;
-    }
-
-  .header-hero-bg-video {
-      margin-bottom: 437px;
-      padding-bottom: 694px;
     }
 
   .team_wrapper-werken-bij {
@@ -446,11 +379,6 @@
   .team {
       z-index: 3;
       padding-top: 0;
-    }
-
-  .header-hero-bg-video {
-      flex: 0 auto;
-      padding-bottom: 749px;
     }
 
   .team_wrapper-werken-bij {

@@ -167,20 +167,6 @@
   color: var(--color-cyan);
 }
 
-.slide-popup-right-tag-self.margin-right-m {
-  border-color: #555;
-  margin-right: 10px;
-}
-
-.slide-popup-right-tag-self.margin-right-m.page {
-  z-index: 1000;
-  white-space: nowrap;
-  -webkit-text-fill-color: inherit;
-  background-color: #19201f;
-  background-clip: border-box;
-  text-decoration: none;
-}
-
 .slide-popup-right-tag-self.page {
   background-color: #19201f;
 }
@@ -383,19 +369,6 @@
       margin-top: -31px;
       padding-left: 18px;
       padding-right: 19px;
-    }
-
-  .slide-popup-right-tag-self.margin-right-m {
-      text-align: center;
-      margin-left: 5px;
-      margin-right: 5px;
-      padding: 3px 8px;
-      line-height: 14px;
-    }
-
-  .slide-popup-right-tag-self.margin-right-m.page {
-      margin-left: 5px;
-      margin-right: 5px;
     }
 }
 

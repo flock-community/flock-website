@@ -30,11 +30,6 @@
   transform: scale(1.05)rotate(4.7deg);
 }
 
-.no-margins {
-  margin-top: -23px;
-  margin-bottom: 0;
-}
-
 .hide {
   display: none;
 }
@@ -54,13 +49,6 @@
   margin-top: 28px;
   font-family: Roboto, sans-serif;
   display: flex;
-}
-
-.y-small {
-  width: 23px;
-  margin-left: 40px;
-  position: relative;
-  bottom: -2px;
 }
 
 .wf-text-left {
@@ -85,10 +73,6 @@
 .no-margin {
   margin-top: 0;
   margin-bottom: 0;
-}
-
-.text-style-left {
-  text-align: left;
 }
 
 .hide-empty-state {

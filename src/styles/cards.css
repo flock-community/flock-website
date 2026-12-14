@@ -98,72 +98,11 @@
   display: flex;
 }
 
-.techno-icon {
-  z-index: 2;
-  object-fit: cover;
-  flex: none;
-  align-self: center;
-  width: 30px;
-  height: 30px;
-  padding-top: 0;
-  display: block;
-  position: relative;
-  transform: skew(9deg);
-}
-
-.technologie-icon_wrapper {
-  flex-wrap: wrap;
-  display: flex;
-}
-
 .case-image_home {
   object-fit: cover;
   width: 100%;
   margin-top: 20px;
   margin-bottom: 30px;
-}
-
-.technologie-icon_box {
-  width: auto;
-  height: auto;
-  color: var(--color-green);
-  object-fit: fill;
-  background-color: #1f2828;
-  border: 1px solid #373737;
-  flex-direction: row;
-  flex: 0 auto;
-  justify-content: center;
-  align-self: center;
-  align-items: center;
-  margin-bottom: 10px;
-  margin-right: 10px;
-  padding: 9px 16px 9px 18px;
-  transition: border-color .2s, color .2s;
-  display: flex;
-  position: relative;
-  overflow: visible;
-  transform: skew(-9deg);
-}
-
-.image_full-width--contain {
-  object-fit: contain;
-  width: 100%;
-}
-
-.image_full-width--contain.cases-page {
-  object-fit: cover;
-  width: 100%;
-  max-width: 740px;
-  height: 100%;
-}
-
-.case-intro {
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  width: 40%;
-  padding-left: 0;
-  display: flex;
 }
 
 .case-small {
@@ -188,16 +127,6 @@
   bottom: -31px;
 }
 
-.small-head {
-  border: 1px solid #555;
-  border-radius: 999px;
-  flex: none;
-  width: 45px;
-  height: 45px;
-  margin-right: 5px;
-  padding: 1px;
-}
-
 .counter {
   z-index: 2;
   justify-content: center;
@@ -214,22 +143,6 @@
   display: none;
 }
 
-.dark-bg {
-  background-color: #070908;
-}
-
-.case-item {
-  margin-bottom: 40px;
-}
-
-.technologien {
-  flex-direction: column;
-  justify-content: flex-end;
-  height: 100%;
-  margin-bottom: 24px;
-  display: flex;
-}
-
 .casepage_image-background {
   z-index: 1;
   object-fit: cover;
@@ -237,25 +150,6 @@
   max-width: none;
   position: static;
   left: 3px;
-}
-
-.case_image {
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.case_image.animate-in {
-  justify-content: flex-start;
-  align-items: flex-start;
-  display: flex;
-}
-
-.case_image.cases-page {
-  width: auto;
-  margin-left: 0;
-  margin-right: 0;
-  position: relative;
 }
 
 .clients-section.rotated {
@@ -364,32 +258,10 @@
       display: flex;
     }
 
-  .techno-icon {
-      display: flex;
-    }
-
-  .technologie-icon_box {
-      justify-content: flex-start;
-    }
-
-  .image_full-width--contain.cases-page {
-      object-fit: cover;
-    }
-
-  .case-intro {
-      width: 100%;
-      padding-left: 0;
-      padding-right: 0;
-    }
-
   .smallerscreens {
       justify-content: center;
       width: 100%;
       display: none;
-    }
-
-  .technologien {
-      margin-bottom: 0;
     }
 
   .casepage_image-background {
@@ -483,28 +355,9 @@
       padding-right: 25px;
     }
 
-  .technologie-icon_wrapper {
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-  .technologie-icon_box {
-      padding: 8px 8px 7px;
-    }
-
-  .case-intro {
-      width: 100%;
-      padding-left: 0;
-      padding-right: 0;
-    }
-
   .case-small {
       padding-left: 24px;
       padding-right: 24px;
-    }
-
-  .small-head {
-      margin-bottom: 10px;
     }
 
   .smallerscreens {

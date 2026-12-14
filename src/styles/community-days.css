@@ -105,29 +105,6 @@
   padding-right: 35px;
 }
 
-.plateau {
-  grid-column-gap: 54px;
-  grid-row-gap: 54px;
-  border: 1px solid var(--color-grey-800);
-  background-color: #1f2828;
-  flex-direction: row;
-  flex: 1;
-  justify-content: flex-start;
-  align-items: stretch;
-  padding: 54px;
-  display: flex;
-}
-
-.plateau.animate-in {
-  background-image: url("/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg");
-  background-position: 0 0;
-  background-size: auto;
-  flex-direction: row;
-  padding-top: 54px;
-  padding-bottom: 54px;
-  display: flex;
-}
-
 .quote-max-width {
   max-width: 380px;
 }
@@ -281,13 +258,6 @@
       padding-right: 0;
     }
 
-  .plateau {
-      grid-column-gap: 10px;
-      grid-row-gap: 10px;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
   .vacatures {
       padding-bottom: 40px;
     }
@@ -316,14 +286,6 @@
       padding-right: 0;
     }
 
-  .plateau {
-      padding: 24px;
-    }
-
-  .plateau.animate-in {
-      padding-bottom: 24px;
-    }
-
   .edition_hosted-wrap.no-marg {
       grid-column-gap: 8px;
       grid-row-gap: 8px;
@@ -350,13 +312,6 @@
 
   .quote {
       text-align: center;
-    }
-
-  .plateau {
-      grid-column-gap: 20px;
-      grid-row-gap: 20px;
-      flex-direction: column;
-      padding: 24px;
     }
 
   .quote-div {

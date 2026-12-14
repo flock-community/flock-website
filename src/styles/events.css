@@ -26,81 +26,6 @@
   display: flex;
 }
 
-.checkbox {
-  align-items: flex-start;
-  display: flex;
-}
-
-.checkbox.animate-in {
-  margin-left: 8px;
-  margin-right: 8px;
-}
-
-.checkmark {
-  margin-top: 13px;
-  margin-right: 12px;
-  padding-right: 0;
-}
-
-.checkbox-wrapper {
-  align-items: center;
-  margin-top: 27px;
-  margin-bottom: 125px;
-  padding-top: 59px;
-  display: flex;
-}
-
-.wf-filter {
-  border: 1px solid var(--color-cyan);
-  color: var(--color-cyan);
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-  margin-left: 5px;
-  margin-right: 5px;
-  padding: 5px 45px 7px 46px;
-  font-size: 15px;
-  text-decoration: none;
-  transform: skew(-9deg);
-}
-
-.wf-filter[aria-current="page"] {
-  background-color: var(--color-cyan);
-  color: #000;
-}
-
-.tabs {
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 20px;
-  display: flex;
-}
-
-.filter-text {
-  color: var(--color-text);
-  text-transform: uppercase;
-  justify-content: center;
-  font-size: 15px;
-  font-style: italic;
-  display: flex;
-  position: relative;
-  top: 26px;
-  left: -225px;
-}
-
-.filter-text.animate-in {
-  top: 0;
-  left: 0;
-}
-
-.event-item {
-  margin-bottom: 40px;
-}
-
-.checkbox-text {
-  text-align: left;
-}
-
 .event-homepage-2 {
   background-color: #1f2828;
   background-image: url("/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg");
@@ -149,41 +74,12 @@
   .event-homepage {
       width: 700px;
     }
-
-  .checkbox {
-      padding-right: 25px;
-    }
-
-  .checkbox.animate-in {
-      padding-right: 5px;
-    }
-
-  .checkbox-wrapper {
-      margin-top: 0;
-      margin-bottom: 80px;
-      padding-top: 0;
-    }
 }
 
 @media screen and (max-width: 767px) {
   .event-homepage {
       width: 500px;
       padding: 24px 24px 0;
-    }
-
-  .checkbox.animate-in {
-      justify-content: flex-start;
-      align-items: center;
-    }
-
-  .checkmark {
-      margin-top: 0;
-    }
-
-  .checkbox-wrapper {
-      flex-direction: column;
-      align-items: flex-start;
-      margin-bottom: 40px;
     }
 
   .event-homepage-2 {
@@ -208,35 +104,6 @@
       width: 100%;
       height: auto;
       padding: 16px 24px 24px;
-    }
-
-  .checkbox.animate-in {
-      align-items: center;
-    }
-
-  .checkmark {
-      width: 24px;
-      height: 24px;
-      margin-top: 0;
-    }
-
-  .checkbox-wrapper {
-      margin-bottom: 50px;
-    }
-
-  .filter-text {
-      margin-bottom: 12px;
-      position: static;
-    }
-
-  .checkbox-text {
-      text-align: left;
-      justify-content: center;
-      align-items: center;
-      margin-top: 0;
-      margin-bottom: 0;
-      font-size: 15px;
-      display: block;
     }
 
   .event-homepage-2 {
