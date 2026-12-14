@@ -3,6 +3,7 @@
 import { test, expect } from '@playwright/test';
 import { CANDIDATE, SELECTED_PAGES, VIEWPORTS } from './support/pages.mjs';
 import { routeOffline } from './support/routes.mjs';
+import { preparePage } from './support/snapshot.mjs';
 
 for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
   test.describe(`a11y ${path}`, () => {
@@ -57,4 +58,27 @@ for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
       expect(report.unsizedVideos).toEqual([]);
     });
   });
+}
+
+// Images: optimized by Astro (src/lib/images.ts) and no larger than needed.
+for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
+  for (const viewport of ['desktop', 'mobile']) {
+    test(`images ${path} @ ${viewport} are optimized and sized for their display`, async ({ page }) => {
+      await preparePage(page, CANDIDATE + path, VIEWPORTS[viewport]);
+      const images = await page.evaluate(() => [...document.images]
+        .filter((i) => new URL(i.currentSrc || i.src).origin === location.origin)
+        .map((i) => ({
+          src: decodeURI(new URL(i.currentSrc || i.src).pathname),
+          natural: i.naturalWidth,
+          shown: i.getBoundingClientRect().width,
+          smallest: Math.min(...(i.srcset ? i.srcset.split(',').map((c) => parseInt(c.trim().split(/\s+/)[1], 10)) : [i.naturalWidth])),
+        })));
+      // local raster images are served as WebP from /_astro/ (SVGs as they are)
+      expect(images.filter((i) => !/\.svg$|^\/_astro\/.+\.webp$/.test(i.src)).map((i) => i.src)).toEqual([]);
+      // the chosen file is at most twice as wide as shown (unless it is the smallest available)
+      expect(images
+        .filter((i) => i.shown > 0 && !i.src.endsWith('.svg') && i.natural > i.shown * 2 && i.natural > i.smallest)
+        .map((i) => `${i.src}: ${i.natural}px shown at ${Math.round(i.shown)}px`)).toEqual([]);
+    });
+  }
 }

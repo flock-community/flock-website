@@ -24,7 +24,7 @@ const SUMMARY: SummaryItem[] = [
   },
 ];
 
-type Quote = { photo: string; photoSizes?: string; youtube?: string; text: string; name: string; role: string };
+type Quote = { photo: string; youtube?: string; text: string; name: string; role: string };
 
 const QUOTES: Quote[] = [
   {
@@ -36,7 +36,6 @@ const QUOTES: Quote[] = [
   },
   {
     photo: '/assets/images/66b39b393754be88bead7aec_1683131559028.jpeg',
-    photoSizes: '82px',
     text: 'Ik vind het heel prettig om weer even te connecten, problemen te overleggen en soms komt er dan heel snel een oplossing bij waar je zelf als team niet aan had gedacht.',
     name: 'CHIARA VAN VLIET',
     role: 'Data Support bij Wagenparkbeheerders.',
@@ -53,7 +52,7 @@ function QuoteItem({ quote: q }: { quote: Quote }) {
   return (
     <div className="comdays_faces-item">
       <div className="comdays_faces-img-wrap animate-in">
-        <Img src={q.photo} className="head-img" sizes={q.photoSizes} />
+        <Img src={q.photo} className="head-img" sizes="82px" />
         {q.youtube && (
           // opens the video in a lightbox (src/scripts/modules/lightbox.js)
           <a href="#" className="comdays_faces-ply-wrap" data-lightbox-youtube={q.youtube} aria-label="Bekijk de video">

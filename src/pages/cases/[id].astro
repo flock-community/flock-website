@@ -3,6 +3,7 @@
 import Page from '../../layouts/Page.astro';
 import CasePage from '../../views/CasePage';
 import { getCases, type Case } from '../../lib/content';
+import { optimizeHtml } from '../../lib/images';
 
 export async function getStaticPaths() {
   const cases = await getCases();
@@ -12,6 +13,8 @@ export async function getStaticPaths() {
 const { item, cases } = Astro.props as { item: Case; cases: Case[] };
 const c = item.data;
 const description = c.metaDescription || c.intro;
+// images in the case story are shown at most at the text column's width (740px)
+const body = await optimizeHtml(item.rendered?.html ?? '', (f) => `(max-width: 767px) ${Math.round(90 * f)}vw, ${Math.round(740 * f)}px`);
 const others = cases.filter((other) => other.id !== item.id).slice(0, 3);
 ---
 <Page
@@ -21,5 +24,5 @@ const others = cases.filter((other) => other.id !== item.id).slice(0, 3);
   og={{ title: c.title.trim(), description, image: c.ogImage || '' }}
   pageTag={{ label: 'Case', class: 'page' }}
 >
-  <CasePage item={item} body={item.rendered?.html ?? ''} others={others} />
+  <CasePage item={item} body={body} others={others} />
 </Page>

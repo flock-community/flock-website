@@ -2,6 +2,7 @@ import type { Case, Post } from '../lib/content';
 import { caseUrl } from '../lib/content';
 import Button, { type Platform } from './Button';
 import Img from './Img';
+import { eventLogoSizes } from '../lib/images';
 import TechIcons from './TechIcons';
 
 const SIZES = '(max-width: 479px) 96vw, (max-width: 767px) 97vw, (max-width: 991px) 98vw, 33vw';
@@ -22,7 +23,7 @@ export function FeaturedEventCard({ event: e }: { event: FeaturedEvent }) {
         <Img src={e.image} className="case-image_home" sizes={SIZES} />
         <div className="flex-wrapper">
           <p>Hosted by</p>
-          <Img src={e.host} className="event-logo" sizes={SIZES} />
+          <Img src={e.host} className="event-logo" sizes={eventLogoSizes} />
         </div>
         <p className="paragraph-7">{e.text}</p>
         <Button href={e.link} external className="button no-margin" label="Meer info" platforms={e.platforms} arrow />

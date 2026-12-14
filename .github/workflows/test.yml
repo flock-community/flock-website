@@ -16,6 +16,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Astro's optimized images (src/assets/images → WebP in several widths), kept between runs
+      - uses: actions/cache@v4
+        with:
+          path: .cache/astro
+          key: astro-images-${{ hashFiles('src/assets/images/**', 'src/lib/images.ts') }}
+          restore-keys: astro-images-
       - run: npx playwright install --with-deps chromium
       # Visual parity (screenshots) is not run in CI: slow and sensitive to the runner's
       # rendering. Run it locally with `npm run test:visual`.

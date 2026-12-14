@@ -11,19 +11,19 @@ const SUMMARY: SummaryItem[] = [
   {
     title: 'Samenwerken',
     image: '/assets/images/63dd234cc2e60b07132007c6_FLOCK-kleurensessie-2023-27.jpg',
-    sizes: '(max-width: 2048px) 100vw, 2048px',
+    sizes: '(max-width: 991px) 80vw, 18vw',
     text: ' Kennis is een van de weinige dingen die groeit wanneer je het deelt - daarom staat samenwerken bij ons centraal. We brengen problemen in waar onze klanten mee worstelen. We brainstormen over de oplossingen. We proberen de nieuwste AI uit of bedenken een andere aanpak. ',
   },
   {
     title: 'Persoonlijke ontwikkeling',
     image: '/assets/images/66b51ace08afa1e90a7e1d09_Beach.png',
-    sizes: '(max-width: 817px) 100vw, 817px',
+    sizes: '(max-width: 991px) 80vw, 18vw',
     text: 'We houden er niet van om stil te zitten. In ons vakgebied is dat geen goed idee - als je je vaardigheden niet ontwikkelt, zal de technologie je vroeg of laat te slim af zijn. Daarom zijn alle engineers bij Flock. altijd enthousiast om te leren en nieuwe dingen te ontdekken.',
   },
   {
     title: 'Focus',
     image: '/assets/images/66b0ba723dcc2fdb453b0378_13.jpg',
-    sizes: '(max-width: 3840px) 100vw, 3840px',
+    sizes: '(max-width: 991px) 80vw, 18vw',
     text: 'Eén Flock.er en een laptop kunnen wonderen verrichten. Maar wat dacht je van een paar? Onze aanpak is maximale focus - daarom komen we twee dagen achter elkaar samen en zetten al onze inspanningen in om echte problemen op te lossen.',
   },
 ];
@@ -63,7 +63,7 @@ export default function HackDaysPage({ slides, editions }: { slides: DaySlide[];
               className="flexbox-child"
               tag="Blog"
               title="Separating IAM from Business Logic with Ory"
-              media={<Img src="/assets/images/66b4f0825b65ffede7b47239_Ory.png" alt="Alt Text" className="image_cover" />}
+              media={<Img src="/assets/images/66b4f0825b65ffede7b47239_Ory.png" alt="Alt Text" className="image_cover" sizes="(max-width: 991px) 80vw, 22vw" />}
               button={
                 <Button href="https://medium.com/flock-community/a-case-study-on-separating-iam-from-business-logic-with-ory-6ecbe3626069" external className="button no-margin" label="Lees verder" arrow>
                   <img src={LINKEDIN_ICON} loading="lazy" alt="" className="m-small" />
@@ -74,7 +74,7 @@ export default function HackDaysPage({ slides, editions }: { slides: DaySlide[];
               className="flexbox-child _33"
               tag="Case"
               title="WIRESPEC - THE ALTERNATIVE TO OPEN API SPECS"
-              media={<Img src="/assets/images/66b4eef6e38f1db9587e14d2_WIRESPEC.png" alt="Alt Text" className="image_cover" sizes="(max-width: 1115px) 100vw, 1115px" />}
+              media={<Img src="/assets/images/66b4eef6e38f1db9587e14d2_WIRESPEC.png" alt="Alt Text" className="image_cover" sizes="(max-width: 991px) 80vw, 22vw" />}
               button={
                 <Button href="/cases/wirespec" external className="button no-margin" label="Lees verder" arrow>
                   <img src={LINKEDIN_ICON} loading="lazy" alt="" className="m-small" />

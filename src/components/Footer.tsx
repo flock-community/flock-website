@@ -1,5 +1,6 @@
 import navigation from '../data/navigation.json';
 import SocialIcons from './SocialIcons';
+import Img from './Img';
 
 const MARQUEE_REPEAT = 29;
 
@@ -31,14 +32,7 @@ export default function Footer({ path }: { path: string }) {
           <div className="footer-column _1 animate-in">
             <div className="footer-content_1">
               <div className="head-wrapper_onpage">
-                <img
-                  src="/assets/images/60e6b1f72ced6d57182ae332_60e5bd8fd2822a5c6f9735a2_flock-brandshoot-20210702_206.jpeg"
-                  loading="lazy"
-                  sizes="(max-width: 1500px) 100vw, 1500px"
-                  srcSet="/assets/images/60e6b1f72ced6d57182ae332_60e5bd8fd2822a5c6f9735a2_flock-brandshoot-20210702_206-p-500.jpeg 500w, /assets/images/60e6b1f72ced6d57182ae332_60e5bd8fd2822a5c6f9735a2_flock-brandshoot-20210702_206.jpeg 1500w"
-                  alt=""
-                  className="head-img"
-                />
+                <Img src="/assets/images/60e6b1f72ced6d57182ae332_60e5bd8fd2822a5c6f9735a2_flock-brandshoot-20210702_206.jpeg" className="head-img" sizes="152px" />
               </div>
               <div className="flex-vertical_align-left">
                 <div className="footer-title">Meer weten?<br />Ik sta voor je klaar!</div>

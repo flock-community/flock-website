@@ -39,7 +39,7 @@ export function GalleryCountSlide({ slide, n, total }: { slide: Slide; n: number
             <div className="justify-center">
               <div className="boxtag-long count"><Counter n={n} total={total} /></div>
             </div>
-            <div className="gallery-pic"><Img src={s.image} className="image_cover" sizes="100vw" /></div>
+            <div className="gallery-pic"><Img src={s.image} className="image_cover" sizes="(max-width: 479px) 87vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 32vw" /></div>
             <div>
               <h3 className="heading">{s.title}</h3>
               <p className="larger">{s.text}</p>

@@ -27,10 +27,10 @@ npm run check    # type-check (.astro, .ts, .tsx)
 | Layouts (`<head>`, nav, footer) | `src/layouts/Base.astro`, `src/layouts/Page.astro` |
 | Content (cases, people, posts, videos, events, speakers, …) | `src/content/<collection>/*.md`, schemas in `src/content.config.ts` |
 | Content queries (sorted lists, lookups by id) | `src/lib/content.ts` |
-| Lookup tables | `src/data/*.json` (navigation, technologies, image widths, …), shared meta texts in `src/data/meta.ts` |
+| Lookup tables | `src/data/*.json` (navigation, technologies, …), shared meta texts in `src/data/meta.ts` |
 | CSS | `src/styles/*.css`, imported in order by `src/styles/site.css`; Astro bundles and minifies them into `/_astro/` |
 | JS | `src/scripts/main.js` + `modules/` (nav, carousel, team shuffle, lightbox, pop-ups, load more, scroll reveal) |
-| Images, fonts | `public/assets/images`, `public/assets/fonts` |
+| Images, fonts | photos and logos (png/jpg/webp) in `src/assets/images`; SVGs, favicons, og:images and CSS backgrounds in `public/assets/images`; fonts in `public/assets/fonts` |
 | robots.txt, sitemap.xml, CNAME | `src/pages/robots.txt.ts`, `src/pages/[file].ts` |
 
 ### Content
@@ -43,11 +43,18 @@ npm run check    # type-check (.astro, .ts, .tsx)
   the case story in Markdown. Set `order` to position it on /cases.
 - **Refer to an entry** (featured cases, authors, team lists): use its id, the file name without
   `.md`.
-- **Images**: put them in `public/assets/images`. `<Img sizes="…">` adds a `srcset` with the
-  responsive variants (`name-p-500.jpg`, …) when the original's width is listed in
-  `src/data/imageWidths.json`. Every local `<img>` gets `width`/`height` attributes from the image
-  file after the build (`src/integrations/image-dimensions.ts`), so its space is reserved while it
-  loads; the CSS (`img { height: auto }`) keeps the rendered size the same.
+- **Images**: put photos and logos (png/jpg/webp) in `src/assets/images` and refer to them by
+  their site path, `/assets/images/<file>`, in content and components alike. Astro's image
+  pipeline (`src/lib/images.ts`) serves them as WebP in several widths (64–1920px) with a
+  `srcset`; give every `<Img>` a `sizes` that says how wide it is shown, e.g.
+  `sizes="(max-width: 991px) 80vw, 24vw"` or `sizes="152px"` (the a11y tests fail when a file
+  is more than twice as wide as shown). Images in Markdown bodies are handled by
+  `optimizeHtml()` in the page. Files that need a fixed public URL (SVGs, favicons, og:images,
+  CSS backgrounds) stay in `public/assets/images`; convert large CSS backgrounds to WebP.
+  Optimized images are cached in `.cache/astro` (also in CI).
+- **Image sizes**: every local `<img>` has `width`/`height` attributes (from the pipeline, or for
+  other images from the file, `src/integrations/image-dimensions.ts`), so its space is reserved
+  while it loads; the CSS (`img { height: auto }`) keeps the rendered size the same.
 - **Image alt text**: give images that are the only content of a link an `alt` (it is the link's
   name); decorative images get `alt=""`.
 
@@ -56,7 +63,10 @@ npm run check    # type-check (.astro, .ts, .tsx)
 - Write components as React function components (`.tsx`) with `className`. They are rendered to
   static HTML; hooks and event handlers don't run in the browser.
 - Use `<Img>` for content images, `<Button>` for the standard button link, `<Icon>` for the inline
-  SVG icons in `src/icons`.
+  SVG icons in `src/icons`, `<YouTube>` for videos: it shows the thumbnail with a play button and
+  loads YouTube's player only when clicked (`src/scripts/modules/youtube.js`).
+- Google Analytics and Userback are set up in `src/layouts/Base.astro`; their scripts load on the
+  visitor's first interaction (scroll, pointer, key, touch), not with the page.
 - Markdown bodies are rendered by Astro (`entry.rendered.html`, smart quotes off in
   `astro.config.mjs`) and passed to components as an HTML string.
 - React adds a `<link rel="preload">` for every image without `loading="lazy"`. The few eager
@@ -81,9 +91,15 @@ The rebuild was developed test-first against a scrape of the original Webflow si
 Playwright compares the built site (`_site`, port 8080) with the scrape (port 8081) for every page:
 
 - **content**: headings, text, links, images and embeds must match
-- **visual**: full-page screenshots at 1440/991/767/479px must differ by less than 0.5% of pixels
+- **visual**: full-page screenshots at 1440/991/767/479px must differ by less than 0.5% of pixels.
+  Photos are re-encoded (WebP, other sizes), so pixels inside a photo on both sites are not
+  compared and photo heights are rounded the same way on both sites; videos, YouTube embeds and
+  marquees are masked
 - **behaviour**: menu, carousels, lightbox, pop-ups, load more, animations. Each test also runs
   against the original, so the test itself is checked.
+- **a11y** (rebuild only): main landmark, heading order, link names, alt texts, image/video
+  sizes, optimized and not oversized images. The intended differences from the original
+  (accessibility fixes) are listed in `tests/support/a11y-fixes.mjs`.
 
 ```sh
 npm test                           # everything (builds the production site first)

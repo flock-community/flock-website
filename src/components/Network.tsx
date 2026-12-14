@@ -11,13 +11,13 @@ export function ClientCaseCard({ client, caseItem, description }: { client: Clie
   return (
     <div role="listitem" className="partners-case-item">
       <div className="partners-case-item-logo-wrap">
-        <Img src={c.logo} className="partners-case-item-logo" sizes="100vw" />
+        <Img src={c.logo} className="partners-case-item-logo" sizes="211px" />
         <div className="partners-case-item-bg" />
       </div>
       <div className="partners-case-item_wrap">
         <div className="partners-case-item_top" dangerouslySetInnerHTML={{ __html: `<h3>${escapeHtml(c.name)}</h3>${description}` }} />
         <div className="partners-case-item_bottom">
-          <div className="partners-case-item_image"><Img src={c.caseImage} className="partners-case-item_image-full" sizes="100vw" /></div>
+          <div className="partners-case-item_image"><Img src={c.caseImage} className="partners-case-item_image-full" sizes="(max-width: 767px) 90vw, 50vw" /></div>
           <div className="partners-case-item_intro">
             <p>Case</p>
             <a href={url} className="full-height">

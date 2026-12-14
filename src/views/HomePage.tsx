@@ -24,19 +24,19 @@ type Pillar = { tag: string; tagClass: string; title: string; image: string; siz
 const PILLARS: Pillar[] = [
   {
     tag: 'Software engineering', tagClass: 'tag green page', title: 'de beste consultants',
-    image: '/assets/images/67054efed4a642937dfa8bcd_22.png', sizes: '(max-width: 1200px) 100vw, 1200px',
+    image: '/assets/images/67054efed4a642937dfa8bcd_22.png', sizes: '(max-width: 991px) 80vw, 24vw',
     text: 'Onze consultants zijn ook ervaren engineers. Super slim, enthousiast en uitstekend in communicatie - en wie zegt dat perfectie niet bestaat?',
     href: '/over-ons', button: 'Over Flock.', buttonClass: 'button green no-margin', childClass: 'flexbox-child',
   },
   {
     tag: 'Community', tagClass: 'tag yellow page', title: 'unieke community ',
-    image: '/assets/images/670550ab9ff0f3caaf3a44e9_Elisabeth Van Lent Photography - Flock Community-36.jpg', sizes: '(max-width: 1600px) 100vw, 1600px',
+    image: '/assets/images/670550ab9ff0f3caaf3a44e9_Elisabeth Van Lent Photography - Flock Community-36.jpg', sizes: '(max-width: 991px) 80vw, 24vw',
     text: 'Flock. software engineering consultants, klanten en partners vormen samen de Flock. Community: een ecosysteem waar de wildste ideeën werkelijkheid worden.',
     href: '/events', button: 'Onze events', buttonClass: 'button yellow no-margin', childClass: 'flexbox-child _33',
   },
   {
     tag: 'Klanten', tagClass: 'tag page', title: 'echt betrokken ',
-    image: '/assets/images/670550e1b4d36ab8f4b11b6f_Elisabeth Van Lent Photography - Flock Community-27.jpg', sizes: '(max-width: 1600px) 100vw, 1600px',
+    image: '/assets/images/670550e1b4d36ab8f4b11b6f_Elisabeth Van Lent Photography - Flock Community-27.jpg', sizes: '(max-width: 991px) 80vw, 24vw',
     text: <>Ons doel is niet <em>meer</em>, maar <em>beter</em>: in nauwe samenwerking met onze klanten bedenken wij altijd de optimale oplossingen. We gaan samen voor het beste resultaat.</>,
     href: '/cases', button: 'Onze cases', buttonClass: 'button no-margin', childClass: 'flexbox-child _33',
   },
@@ -48,7 +48,7 @@ const LINE = <img src="/assets/images/60e2a666df8a0c1bfc443430_line.svg" loading
 function ClientLogos({ clients }: { clients: Organisation[] }) {
   return (
     <div role="list" className="collection-list">
-      {clients.map((org) => <div key={org.id} role="listitem" className="collection-item"><Img src={org.data.logo} className="image" sizes="100vw" /></div>)}
+      {clients.map((org) => <div key={org.id} role="listitem" className="collection-item"><Img src={org.data.logo} className="image" sizes="(max-width: 991px) 110px, 12vw" /></div>)}
     </div>
   );
 }
@@ -133,7 +133,7 @@ export default function HomePage({ team, mobileTeam, clients, video, quote, even
           <div className="collection-list-wrapper-3">
             <div role="list">
               <div role="listitem" className="quote-wrapper animate-in">
-                <div className="head-wrapper_onpage animate-in"><Img src={quote.author.data.photo} className="head-img" sizes="100vw" /></div>
+                <div className="head-wrapper_onpage animate-in"><Img src={quote.author.data.photo} className="head-img" sizes="152px" /></div>
                 <div className="quote-div animate-in">
                   <div className="quote-max-width">
                     <p className="quote">{quote.text}</p>

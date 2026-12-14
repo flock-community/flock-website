@@ -1,6 +1,7 @@
 import type { Event } from '../lib/content';
 import { dmy } from '../lib/format';
-import { encodePath } from '../lib/images';
+import Img from './Img';
+import { eventLogoSizes } from '../lib/images';
 import Button from './Button';
 
 /** Event card on /events */
@@ -14,10 +15,10 @@ export default function EventCard({ item }: { item: Event }) {
       </div>
       <div className="event-homepage">
         <h3>{e.title}</h3>
-        {e.image && <img src={encodePath(e.image)} loading="lazy" alt="" className="case-image_home" />}
+        <Img src={e.image} className="case-image_home" sizes="(max-width: 767px) 90vw, 740px" />
         <div className="flex-wrapper">
           <p>Hosted by</p>
-          {e.host && <img src={encodePath(e.host)} loading="lazy" alt="" className="event-logo" />}
+          <Img src={e.host} className="event-logo" sizes={eventLogoSizes} />
         </div>
         {e.summary && <p className="margin-bottom_m">{e.summary}</p>}
         {e.link && <Button href={e.link} external label="Meer info" platforms={e.platforms} arrow />}

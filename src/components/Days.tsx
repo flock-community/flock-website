@@ -20,7 +20,7 @@ export function DaySlide({ slide, n }: { slide: Slide; n: number }) {
               {s.youtube && <YouTube id={s.youtube} title={s.title} ratio={0.5620608899297424} className="video-com-days" />}
               {s.image && (
                 <Img src={s.image} alt={s.imageAlt || s.title} className="image_cover"
-                  sizes={community ? '(max-width: 479px) 81vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 33vw' : '100vw'} />
+                  sizes={community ? '(max-width: 479px) 81vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 33vw' : '(max-width: 991px) 85vw, 42vw'} />
               )}
             </div>
             <div className={community ? 'div-block-11' : undefined}>

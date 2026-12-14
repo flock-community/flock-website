@@ -5,7 +5,7 @@ import Img from './Img';
 export function TeamMember({ person }: { person: Person }) {
   return (
     <div className="hero-team_member" data-hover-face="">
-      <Img src={person.data.photo} alt={person.data.name} className="head-img" sizes="100vw" />
+      <Img src={person.data.photo} alt={person.data.name} className="head-img" sizes="(min-width: 1920px) 180px, 152px" />
       <div className="name-overlay">
         <div className="name">{person.data.name}</div>
       </div>

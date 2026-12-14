@@ -58,9 +58,17 @@ export async function contentSnapshot(page) {
       return copy.textContent;
     };
     const SITE_HOSTS = new Set([location.host, 'www.flock.community', 'flock.community']);
+    // Raster images are compared by name only: the rebuild serves them as WebP from /_astro/
+    // ("name.<hash>_<hash>.webp", src/lib/images.ts), the original as "name.png" / ".jpg".
+    // Webflow's id prefixes ("60e5…_") are left out (identical files under different ids
+    // are emitted once, with one of the names) and commas and asterisks compare as "_" (Vite's file names).
     const asset = (u) => {
       if (!u) return '';
-      try { return decodeURIComponent(new URL(u, location.href).pathname.split('/').pop()); } catch { return u; }
+      try {
+        const name = decodeURIComponent(new URL(u, location.href).pathname.split('/').pop());
+        return name.replace(/\.[\w-]{8}_[\w-]+\.webp$/, '').replace(/\.(png|jpe?g|webp)$/i, '')
+          .replace(/^([0-9a-f]{24}_)+/, '').replace(/[,*]/g, '_');
+      } catch { return u; }
     };
     const link = (h) => {
       if (!h) return '';

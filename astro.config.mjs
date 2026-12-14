@@ -8,6 +8,8 @@ import pathPrefix from './src/integrations/path-prefix.ts';
 export default defineConfig({
   site: 'https://www.flock.community',
   outDir: '_site',
+  // outside node_modules, so CI can keep the optimized images between runs (npm ci clears node_modules)
+  cacheDir: '.cache/astro',
   // GitHub Pages serves /foo from foo.html
   build: { format: 'file' },
   trailingSlash: 'never',

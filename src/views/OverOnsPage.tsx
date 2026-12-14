@@ -64,7 +64,7 @@ export default function OverOnsPage({ gallery }: { gallery: Slide[] }) {
             <div className="section_box">
               <div className="flexbox-content_parent justify-center">
                 <div className="flexbox-child _50 mobile-margin-bottom_m">
-                  <div className="wrapper-img animate-in"><Img src="/assets/images/6706c77362dcd2f8195b2723_Elisabeth Van Lent Photography - Flock Community-98.jpg" className="image_cover" sizes="(max-width: 1600px) 100vw, 1600px" /></div>
+                  <div className="wrapper-img animate-in"><Img src="/assets/images/6706c77362dcd2f8195b2723_Elisabeth Van Lent Photography - Flock Community-98.jpg" className="image_cover" sizes="(max-width: 991px) 85vw, 42vw" /></div>
                 </div>
                 <div className="flexbox-child _50 text-right">
                   <h2 className="titles animate-in">Superslimme<br /><span className="span_color">engineers</span></h2>
@@ -90,7 +90,7 @@ export default function OverOnsPage({ gallery }: { gallery: Slide[] }) {
                   </div>
                 </div>
                 <div className="flexbox-child _50 mobile-margin-bottom_m animate-in">
-                  <div className="wrapper-img animate-in"><Img src="/assets/images/6706c7d326e229534b55db53_Elisabeth Van Lent Photography - Flock Community-79.jpg" className="image_cover" sizes="(max-width: 1600px) 100vw, 1600px" /></div>
+                  <div className="wrapper-img animate-in"><Img src="/assets/images/6706c7d326e229534b55db53_Elisabeth Van Lent Photography - Flock Community-79.jpg" className="image_cover" sizes="(max-width: 991px) 85vw, 42vw" /></div>
                 </div>
               </div>
             </div>
@@ -101,7 +101,7 @@ export default function OverOnsPage({ gallery }: { gallery: Slide[] }) {
             <div className="section_box">
               <div className="flexbox-content_parent justify-center">
                 <div className="flexbox-child _50 mobile-margin-bottom_m">
-                  <div className="wrapper-img"><Img src="/assets/images/6706c8a4ec248d88d2959464_CommunityDay-feb-57.jpg" className="image_cover" sizes="100vw" /></div>
+                  <div className="wrapper-img"><Img src="/assets/images/6706c8a4ec248d88d2959464_CommunityDay-feb-57.jpg" className="image_cover" sizes="(max-width: 991px) 85vw, 42vw" /></div>
                 </div>
                 <div className="flexbox-child _50 text-right">
                   <h2 className="titles animate-in">Innovatieve <span className="span_color">projecten</span></h2>

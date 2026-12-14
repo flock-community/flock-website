@@ -31,14 +31,14 @@ export default function SpeakerCard({ speaker, bio }: { speaker: Speaker; bio: s
           <div className="partners-slide_pop-up" role="dialog" aria-modal="true" aria-label={s.name}>
             <div className="partners-slide_pop-up-wrap">
               <div className="partners-slide_pop-up-left">
-                <Img src={s.popupPhoto} className="partners-slide_pop-up-left-img" sizes="100vw" />
+                <Img src={s.popupPhoto} className="partners-slide_pop-up-left-img" sizes="(max-width: 767px) 90vw, 230px" />
                 <div className="partners-slide_pop-up-left-txt" dangerouslySetInnerHTML={{ __html: text }} />
                 <CloseButton className="hide-desktop" />
               </div>
               <div className="partners-slide_pop-up-right">
                 <div className="slide-popup-right-tag-self">Latest talk</div>
                 <h3 className="pop-up-heading _2">{s.talk}</h3>
-                {s.talkImage && <Img src={s.talkImage} className="partners-slide_pop-up-right-img" sizes="100vw" />}
+                {s.talkImage && <Img src={s.talkImage} className="partners-slide_pop-up-right-img" sizes="(max-width: 767px) 90vw, (max-width: 991px) 75vw, 27vw" />}
                 <div className="box_tag-bottom popup-morebutton">
                   <Button href={s.talkUrl} external className="button no-margin" label="Bekijk talk" arrow>
                     <img src={YOUTUBE_ICON} loading="lazy" alt="" className="m-small" />
