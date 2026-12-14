@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { cn } from '../lib/cn';
+import { PATTERN_LINES } from './Card';
 import Icon from './Icon';
 import Img from './Img';
 
-const PATTERN_IMG = '/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg';
 
 /** Section with a title and a looping carousel of <CarouselSlide>s, with prev/next arrows
     (src/scripts/modules/carousel.js) */
@@ -63,7 +63,7 @@ export function CarouselSlide({ n, total, tag, pattern, media, children }: Slide
             {tag === 'centered' ? <div className="flex w-full justify-center">{label}</div> : label}
             <div className="relative z-1 aspect-video h-auto w-full overflow-hidden max-lg:flex max-lg:h-55 max-lg:items-center max-lg:justify-center max-md:h-[270px] max-sm:h-55 max-sm:min-h-50">{media}</div>
             <div className={pattern === 'lines' ? 'relative z-1' : undefined}>{children}</div>
-            {pattern === 'lines' && <img src={PATTERN_IMG} loading="lazy" alt="" className="pointer-events-none absolute inset-0 z-0 size-full object-cover" />}
+            {pattern === 'lines' && PATTERN_LINES}
           </div>
         </div>
       </div>

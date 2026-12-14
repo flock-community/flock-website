@@ -40,6 +40,9 @@ export default function ContentCard({ tag, top, tagColor = 'cyan', dark, as: Tag
   );
 }
 
+/** Row of three content cards; one column on tablets and phones */
+export const CARD_ROW = 'relative z-4 flex w-full flex-wrap max-lg:static max-lg:grid max-lg:grid-cols-1 max-lg:gap-4 max-md:gap-0';
+
 /** One of three columns of content cards; `spaced` adds room around the card */
 export function CardColumn({ spaced, children }: { spaced?: boolean; children: ReactNode }) {
   return (

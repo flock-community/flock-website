@@ -145,7 +145,7 @@ test.describe('behaviour', () => {
     // the page embeds the same video elsewhere, so count visible instances
     const video = page.locator('iframe[src*="_x3TibVmAHY"]:visible');
     const before = await video.count();
-    await page.locator('.comdays_faces-ply-wrap').click();
+    await page.locator('[data-lightbox-youtube]').click();
     await expect(video).toHaveCount(before + 1);
     await page.keyboard.press('Escape');
     await expect(video).toHaveCount(before);

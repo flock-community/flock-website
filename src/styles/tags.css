@@ -1,11 +1,5 @@
 /* tags */
 
-.box_tag-top {
-  justify-content: center;
-  width: 100%;
-  display: flex;
-}
-
 .tag {
   color: var(--color-cyan);
   letter-spacing: .6px;
@@ -91,10 +85,6 @@
   top: -18px;
 }
 
-.boxtag-long.boxtag-slider.com-days {
-  z-index: 1;
-}
-
 .box_tag-bottom {
   justify-content: center;
   width: 100%;
@@ -134,10 +124,6 @@
   .boxtag-long.boxtag-slider {
       z-index: 0;
       width: auto;
-      top: -16px;
-    }
-
-  .boxtag-long.boxtag-slider.com-days {
       top: -16px;
     }
 }

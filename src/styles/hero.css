@@ -14,50 +14,6 @@
   padding-bottom: 55px;
 }
 
-.header.com-days {
-  z-index: 1;
-  flex-flow: column;
-  padding-top: 280px;
-  padding-bottom: 0;
-  overflow: visible;
-}
-
-.header.com-days._2 {
-  z-index: 10;
-}
-
-.hero-title {
-  color: #fff;
-  text-align: center;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  margin-left: auto;
-  margin-right: auto;
-  font-family: Technasans, sans-serif;
-  font-size: 5vw;
-  font-weight: 400;
-  line-height: 90%;
-}
-
-.hero-paragraph {
-  text-align: center;
-  max-width: 500px;
-  margin-bottom: 20px;
-  font-size: 17px;
-}
-
-.hero-paragraph.home {
-  margin-top: 20px;
-  margin-bottom: 30px;
-}
-
-.head-img {
-  object-fit: cover;
-  border-radius: 999px;
-  width: 100%;
-  height: 100%;
-}
-
 .name {
   z-index: 2;
   background-color: var(--color-black);
@@ -97,18 +53,6 @@
       display: flex;
     }
 
-  .header.com-days {
-      z-index: 0;
-    }
-
-  .hero-title {
-      font-size: 9vw;
-    }
-
-  .hero-paragraph.home {
-      margin-bottom: 10px;
-    }
-
   .name {
       padding: 3px 7px;
       font-size: 11px;
@@ -127,20 +71,12 @@
       padding-top: 200px;
       padding-bottom: 100px;
     }
-
-  .header.com-days {
-      padding-top: 240px;
-    }
 }
 
 @media screen and (max-width: 479px) {
   .header {
       padding-top: 226px;
       padding-bottom: 64px;
-    }
-
-  .hero-title {
-      font-size: 11vw;
     }
 
   .team {

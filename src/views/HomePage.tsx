@@ -1,7 +1,7 @@
 import type { Case, Organisation, Person, Post, Video } from '../lib/content';
 import Button, { type ButtonVariant } from '../components/Button';
 import Container, { containerClass } from '../components/Container';
-import ContentCard, { CardThumbnail } from '../components/ContentCard';
+import ContentCard, { CARD_ROW, CardThumbnail } from '../components/ContentCard';
 import { HeroTitle } from '../components/Hero';
 import HeroVideo, { SLOMO_REVERSE } from '../components/HeroVideo';
 import { FeaturedCaseCard, FeaturedEventCard, HomeCards, LatestPostCard, type FeaturedEvent } from '../components/HomeCards';
@@ -79,7 +79,7 @@ export default function HomePage({ team, clients, video, quote, event, featuredC
       <Section variant="light" className="block bg-pattern bg-auto max-lg:block">
         <Container>
           <SectionTitle>Dit is Flock.</SectionTitle>
-          <div role="list" className="relative z-4 flex w-full flex-wrap max-lg:static max-lg:grid max-lg:grid-cols-1 max-lg:gap-4 max-md:gap-0">
+          <div role="list" className={CARD_ROW}>
             {PILLARS.map((p, i) => (
               <div key={p.tag} role="listitem" className={`flex flex-col items-start ${PILLAR_COLUMN[i]}`}>
                 <ContentCard

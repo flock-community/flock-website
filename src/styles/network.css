@@ -500,8 +500,7 @@
       grid-row-gap: 20px;
     }
 
-  .speaker-item,
-  .event-half {
+  .speaker-item {
       width: 100%;
     }
 

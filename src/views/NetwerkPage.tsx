@@ -1,5 +1,6 @@
 import type { Case, ClientCase, Organisation, Speaker } from '../lib/content';
-import { DaysHeader, PATTERN } from '../components/DaysSections';
+import { PATTERN_LINES as PATTERN } from '../components/Card';
+import { DaysHeader } from '../components/DaysSections';
 import { ClientCaseCard, LogoItem } from '../components/Network';
 import SpeakerCard from '../components/Speaker';
 
@@ -20,10 +21,8 @@ export default function NetwerkPage({ speakers, clientCases, clients, partners }
   return (
     <>
       <DaysHeader
-        className="header com-days"
         title="Netwerk"
         intro="Ons netwerk bestaat uit klanten, partners en sprekers die bijeenkomen om kennis te delen, relaties te versterken en samen betere resultaten te behalen."
-        article={<article className="content-com-days_header animate-in" />}
       />
       <section className="section-com-days_sum light">
         <div className="wf-container">

@@ -41,9 +41,6 @@
   }
 
   /* "hero_page-load" */
-  [data-page-load="hero"] .hero-title {
-    animation: fade-in 2s ease-out backwards, grow-in 2s ease-out backwards;
-  }
 
   /* "Endless loop" marquees */
 }

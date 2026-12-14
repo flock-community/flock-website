@@ -145,10 +145,6 @@ blockquote {
   text-decoration: underline;
 }
 
-.wf-p-50 {
-  opacity: .5;
-}
-
 @media screen and (max-width: 991px) {
   h2,
   .h2 {

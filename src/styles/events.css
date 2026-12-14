@@ -9,28 +9,6 @@
   margin-left: 10px;
 }
 
-.hosted-by_img {
-  width: 38px;
-  height: 38px;
-}
-
-.hosted-by-txt {
-  margin-bottom: 0;
-}
-
-.event-half {
-  width: 50%;
-  position: relative;
-}
-
-@media screen and (max-width: 767px) {
-
-  .hosted-by_img {
-      width: 28px;
-      height: 28px;
-    }
-}
-
 /* Homepage: the three cards (event, case, blog) side by side are equally tall.
    The columns already share one height; every wrapper inside a column stretches
    to fill it, and each card fills what is left below its tag. */

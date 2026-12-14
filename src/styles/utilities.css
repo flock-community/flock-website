@@ -7,46 +7,8 @@
   margin-right: auto;
 }
 
-.text-centered.margin-bottom {
-  margin-bottom: 42px;
-}
-
 .text-centered.larger {
   text-align: left;
-}
-
-.text-centered.larger-center {
-  text-align: center;
-}
-
-.no-events {
-  padding: 10px; /* was Webflow's .w-dyn-empty */
-  background-color: var(--color-cyan);
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin-top: 28px;
-  font-family: Roboto, sans-serif;
-  display: flex;
-}
-
-.wf-text-left {
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.wf-text-left.margin-bottom {
-  margin-bottom: 42px;
-}
-
-.wf-text-left.margin-bottom.animate-in,
-.wf-text-left.larger {
-  text-align: left;
-}
-
-.wf-text-left.larger-center {
-  text-align: center;
 }
 
 .no-margin {
@@ -54,26 +16,9 @@
   margin-bottom: 0;
 }
 
-.hide-empty-state {
-  display: none;
-}
-
 @media screen and (max-width: 479px) {
 
-  .text-centered.margin-bottom.animate-in {
-      font-size: 35px;
-    }
-
   .text-centered.animate-in {
-      line-height: 31px;
-    }
-
-  .wf-text-left.margin-bottom.animate-in {
-      font-size: 35px;
-    }
-
-  .wf-text-left.animate-in {
-      font-size: 24px;
       line-height: 31px;
     }
 }
