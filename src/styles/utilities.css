@@ -19,12 +19,6 @@
   text-align: center;
 }
 
-.wf-justify-center {
-  justify-content: center;
-  width: 100%;
-  display: flex;
-}
-
 .no-events {
   padding: 10px; /* was Webflow's .w-dyn-empty */
   background-color: var(--color-cyan);
@@ -72,11 +66,6 @@
 
   .text-centered.animate-in {
       line-height: 31px;
-    }
-
-  .wf-justify-center {
-      text-align: left;
-      align-self: center;
     }
 
   .wf-text-left.margin-bottom.animate-in {

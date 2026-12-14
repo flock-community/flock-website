@@ -1,8 +1,8 @@
 // Looping carousel (replaces Swiper 8 with loop + slidesPerView 'auto').
 //
-// Markup: <div class="swiper" data-carousel> <div class="swiper-wrapper"> <div class="swiper-slide">…
-// Prev/next controls: the nearest .slider-prev / .slider-next around the carousel.
-// Slide spacing comes from CSS (margin-right on .swiper-slide), so layout is right before JS runs.
+// Markup (src/components/Carousel.tsx): <div data-carousel> <div data-carousel-track> slides…
+// Prev/next controls: the nearest [data-carousel-prev] / [data-carousel-next] around the carousel.
+// Slide spacing comes from CSS (a right margin on each slide), so layout is right before JS runs.
 //
 // Loop: every slide is cloned once before and once after the real slides (clones get
 // data-clone + inert). After animating onto a clone we jump, without animation, to the
@@ -28,7 +28,7 @@ function makeClone(slide) {
 }
 
 export function initCarousel(root) {
-  const wrapper = root.querySelector('.swiper-wrapper');
+  const wrapper = root.querySelector('[data-carousel-track]');
   const real = [...wrapper.children];
   const count = real.length;
   if (count < 2) return;
@@ -68,7 +68,6 @@ export function initCarousel(root) {
 
   setTransition(false);
   render();
-  root.classList.add('is-ready');
 
   const bind = (el, step, label) => {
     if (!el) return;
@@ -80,8 +79,8 @@ export function initCarousel(root) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(step); }
     });
   };
-  bind(findControl(root, '.slider-prev'), -1, 'Vorige');
-  bind(findControl(root, '.slider-next'), 1, 'Volgende');
+  bind(findControl(root, '[data-carousel-prev]'), -1, 'Vorige');
+  bind(findControl(root, '[data-carousel-next]'), 1, 'Volgende');
 
   // drag / swipe
   let startX = null;

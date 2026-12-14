@@ -10,7 +10,7 @@ const base = CANDIDATE;
 async function leftmostSlideText(page, container) {
   return page.locator(container).first().evaluate((root) => {
     const left = root.getBoundingClientRect().left;
-    const slides = [...root.querySelectorAll('.swiper-slide')];
+    const slides = [...root.querySelectorAll('[data-carousel-track] > *')];
     const best = slides
       .map((s) => ({ s, d: Math.abs(s.getBoundingClientRect().left - left) }))
       .sort((a, b) => a.d - b.d)[0];
@@ -84,10 +84,10 @@ test.describe('behaviour', () => {
   });
 
   for (const [path, container] of [
-    ['/flock-hack-days', '.swiper'],
-    ['/flock-community-days', '.swiper'],
-    ['/werken-bij', '.swiper'],
-    ['/over-ons', '.swiper.behind'],
+    ['/flock-hack-days', '[data-carousel]'],
+    ['/flock-community-days', '[data-carousel]'],
+    ['/werken-bij', '[data-carousel]'],
+    ['/over-ons', '[data-carousel]'],
   ]) {
     test(`carousel on ${path} navigates with next/prev and loops`, async ({ page }) => {
       await preparePage(page, `${base}${path}`, VIEWPORTS.desktop);
@@ -95,17 +95,17 @@ test.describe('behaviour', () => {
       await section.scrollIntoViewIfNeeded();
       const first = await settledSlide(page, container, () => true);
       expect(first).toMatch(/^1\//);
-      await page.locator('.slider-next').first().click();
+      await page.locator('[data-carousel-next]').first().click();
       const second = await settledSlide(page, container, (t) => t !== first);
       expect(second).toMatch(/^2\//);
-      await page.locator('.slider-prev').first().click();
+      await page.locator('[data-carousel-prev]').first().click();
       await settledSlide(page, container, (t) => t === first);
       // looping: going back from the first slide wraps around to the last one
-      await page.locator('.slider-prev').first().click();
+      await page.locator('[data-carousel-prev]').first().click();
       const last = await settledSlide(page, container, (t) => t !== first);
       // (slide counters are hard-coded text like "4/6", so compare with the last real slide)
       const lastReal = await page.locator(container).first().evaluate((root) => {
-        const real = [...root.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate):not([data-clone])')];
+        const real = [...root.querySelectorAll('[data-carousel-track] > :not([data-clone])')];
         return real.at(-1).textContent.replace(/\s+/g, ' ').trim();
       });
       expect(last).toBe(lastReal);

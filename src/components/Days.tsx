@@ -1,6 +1,7 @@
 import type { DaySlide as Slide, Edition } from '../lib/content';
 import { longDate } from '../lib/format';
 import Button from './Button';
+import { CarouselSlide, SlidePhoto } from './Carousel';
 import Img from './Img';
 import YouTube from './YouTube';
 
@@ -8,30 +9,14 @@ import YouTube from './YouTube';
 export function DaySlide({ slide, n }: { slide: Slide; n: number }) {
   const s = slide.data;
   const community = s.series === 'community-days';
+  const media = s.youtube
+    ? <YouTube id={s.youtube} title={s.title} ratio={0.5620608899297424} />
+    : s.image && <SlidePhoto src={s.image} alt={s.imageAlt || s.title} sizes={community ? '(max-width: 479px) 81vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 33vw' : '(max-width: 991px) 85vw, 42vw'} />;
   return (
-    <div role="listitem" className="swiper-slide">
-      <div className={community ? 'slide' : 'com-days-slide'}>
-        <div className="slider-content swip-slid">
-          <div className="gallery-box com-days">
-            <div className="boxtag-long boxtag-slider com-days">
-              <div className="flex-wrapper"><div>{n}</div><div>/6</div></div>
-            </div>
-            <div className="gallery-pic">
-              {s.youtube && <YouTube id={s.youtube} title={s.title} ratio={0.5620608899297424} className="video-com-days" />}
-              {s.image && (
-                <Img src={s.image} alt={s.imageAlt || s.title} className="image_cover"
-                  sizes={community ? '(max-width: 479px) 81vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 33vw' : '(max-width: 991px) 85vw, 42vw'} />
-              )}
-            </div>
-            <div className={community ? 'div-block-11' : undefined}>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-            {community && <img src="/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg" loading="lazy" alt="" className="pattern-dark-lines" />}
-          </div>
-        </div>
-      </div>
-    </div>
+    <CarouselSlide n={n} total={6} tag="edge" pattern={community ? 'lines' : undefined} media={media}>
+      <h3>{s.title}</h3>
+      <p>{s.text}</p>
+    </CarouselSlide>
   );
 }
 

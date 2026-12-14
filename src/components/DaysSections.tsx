@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { DaySlide as Slide, Edition } from '../lib/content';
-import CarouselControls from './CarouselControls';
+import Carousel from './Carousel';
 import { DaySlide, EditionCard } from './Days';
 import HeroVideo, { SLOMO_REVERSE } from './HeroVideo';
 import Img from './Img';
@@ -43,17 +43,9 @@ export function Summary({ items, sectionClass }: { items: SummaryItem[]; section
 /** "Impressie vorige edities" carousel */
 export function Impressions({ slides }: { slides: Slide[] }) {
   return (
-    <div className="desktop-gallery-section comdays-page">
-      <h2 className="text-centered animate-in">iMPRESSIE <br />VORIGE EDITIES</h2>
-      <div className="gallery-wrapper">
-        <div className="swiper" data-carousel="">
-          <div role="list" className="swiper-wrapper">
-            {slides.map((slide, i) => <DaySlide key={slide.id} slide={slide} n={i + 1} />)}
-          </div>
-        </div>
-        <CarouselControls className="com-days" />
-      </div>
-    </div>
+    <Carousel title={<>iMPRESSIE <br />VORIGE EDITIES</>}>
+      {slides.map((slide, i) => <DaySlide key={slide.id} slide={slide} n={i + 1} />)}
+    </Carousel>
   );
 }
 

@@ -1,7 +1,7 @@
 import type { Case, GallerySlide as Slide, Person } from '../lib/content';
 import Button from '../components/Button';
 import CallToAction from '../components/CallToAction';
-import CarouselControls from '../components/CarouselControls';
+import Carousel from '../components/Carousel';
 import { CaseCard } from '../components/CaseCards';
 import Container from '../components/Container';
 import { GallerySlide } from '../components/Gallery';
@@ -51,19 +51,9 @@ export default function WerkenBijPage({ team, gallery, featuredCases }: Props) {
           </CallToAction>
         </Container>
       </section>
-      <div className="desktop-gallery-section comdays-page">
-        <div className="wf-container">
-          <h2 className="text-centered animate-in">Deel jij dezelfde passie?</h2>
-        </div>
-        <div className="gallery-wrapper">
-          <div className="swiper" data-carousel="">
-            <div role="list" className="swiper-wrapper">
-              {gallery.map((slide, i) => <GallerySlide key={slide.id} slide={slide} n={i + 1} total={gallery.length} />)}
-            </div>
-          </div>
-          <CarouselControls className="com-days werken-bij" />
-        </div>
-      </div>
+      <Carousel title="Deel jij dezelfde passie?">
+        {gallery.map((slide, i) => <GallerySlide key={slide.id} slide={slide} n={i + 1} total={gallery.length} />)}
+      </Carousel>
       <Section>
         <Container>
           <h2 className="mt-5" data-reveal="">Uitgelichte cases</h2>

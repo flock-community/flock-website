@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { GallerySlide as Slide } from '../lib/content';
 import { cn } from '../lib/cn';
-import CarouselControls from '../components/CarouselControls';
+import Carousel from '../components/Carousel';
 import Container, { containerClass } from '../components/Container';
 import { GalleryCountSlide } from '../components/Gallery';
 import { HeroTitle } from '../components/Hero';
@@ -129,17 +129,9 @@ export default function OverOnsPage({ gallery }: { gallery: Slide[] }) {
           </div>
         </Container>
       </Section>
-      <div className="desktop-gallery-section comdays-page">
-        <h2 className="text-centered animate-in">Achter de schermen</h2>
-        <div className="gallery-wrapper">
-          <div className="swiper behind" data-carousel="">
-            <div role="list" className="swiper-wrapper behind">
-              {gallery.map((slide, i) => <GalleryCountSlide key={slide.id} slide={slide} n={i + 1} total={gallery.length} />)}
-            </div>
-          </div>
-          <CarouselControls className="com-days" />
-        </div>
-      </div>
+      <Carousel title="Achter de schermen">
+        {gallery.map((slide, i) => <GalleryCountSlide key={slide.id} slide={slide} n={i + 1} total={gallery.length} />)}
+      </Carousel>
     </>
   );
 }

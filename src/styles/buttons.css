@@ -119,27 +119,6 @@
   bottom: -2px;
 }
 
-.arrow-icon {
-  flex: none;
-  justify-content: center;
-  align-items: center;
-  width: 20px;
-  display: flex;
-}
-
-.arrow-icon.reversed {
-  transform: rotate(180deg);
-}
-
-.arrow-icon_wrapper {
-  background-color: var(--color-cyan);
-  cursor: pointer;
-  justify-content: center;
-  align-items: center;
-  padding: 19px;
-  display: flex;
-}
-
 @media screen and (max-width: 991px) {
 
   .arrow-small {

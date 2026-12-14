@@ -1,44 +1,5 @@
 /* carousel */
 
-.gallery-pic {
-  z-index: 1;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  width: 100%;
-  height: auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.desktop-gallery-section {
-  padding-top: 25px;
-  padding-left: 25px;
-  padding-right: 25px;
-  position: relative;
-  overflow: hidden;
-}
-
-.desktop-gallery-section.comdays-page {
-  padding-top: 0;
-  padding-bottom: 64px;
-}
-
-.gallery-wrapper {
-  z-index: 3;
-  margin-top: 50px;
-  position: relative;
-}
-
-.prev_next {
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  display: flex;
-  position: absolute;
-  inset: 50% 0% auto;
-  transform: translate(0, -20px);
-}
-
 .slider-content {
   margin-left: 10px;
   margin-right: 10px;
@@ -56,43 +17,8 @@
   display: flex;
 }
 
-.gallery-box {
-  width: 100%;
-  height: 100%;
-  color: var(--color-grey-700);
-  background-color: #1f2828;
-  background-image: url("/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg");
-  background-position: 0 0;
-  background-size: auto;
-  border: 1px solid #373737;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  padding: 54px;
-  display: flex;
-}
-
-.gallery-box.com-days {
-  background-image: none;
-  position: relative;
-}
-
 .larger {
   font-size: 17px;
-}
-
-.swiper-wrapper {
-  flex-flow: row;
-  display: flex;
-}
-
-.swiper-slide {
-  min-width: 33%;
-}
-
-.slider-next {
-  justify-content: center;
-  align-items: center;
 }
 
 .slide-popup-right-tag-self {
@@ -139,35 +65,6 @@
 }
 
 @media screen and (max-width: 991px) {
-  .gallery-pic {
-      justify-content: center;
-      align-items: center;
-      height: 220px;
-      display: flex;
-    }
-
-  .desktop-gallery-section {
-      padding-top: 100px;
-      display: none;
-    }
-
-  .desktop-gallery-section.comdays-page {
-      flex-flow: column;
-      display: flex;
-    }
-
-  .desktop-gallery-section.over-ons {
-      flex-flow: column;
-      padding-top: 50px;
-      display: flex;
-    }
-
-  .prev_next {
-      width: 30%;
-      top: auto;
-      bottom: -40px;
-      left: 35%;
-    }
 
   .slider-content {
       padding: 25px;
@@ -183,69 +80,16 @@
   .slide {
       width: 100%;
     }
-
-  .gallery-box {
-      padding: 25px;
-    }
-
-  .swiper-slide {
-      min-width: 49%;
-    }
 }
 
 @media screen and (max-width: 767px) {
-  .gallery-pic {
-      justify-content: center;
-      align-items: center;
-      height: 270px;
-      display: flex;
-    }
-
-  .desktop-gallery-section {
-      padding-top: 80px;
-    }
-
-  .desktop-gallery-section.over-ons {
-      padding-bottom: 40px;
-    }
-
-  .prev_next.com-days.werken-bij {
-      bottom: -40px;
-    }
 
   .slide {
       max-width: 100%;
     }
-
-  .swiper-slide {
-      min-width: 100%;
-    }
 }
 
 @media screen and (max-width: 479px) {
-  .gallery-pic {
-      height: 220px;
-      min-height: 200px;
-    }
-
-  .desktop-gallery-section {
-      padding-left: 0;
-      padding-right: 0;
-    }
-
-  .prev_next {
-      bottom: -21px;
-    }
-
-  .prev_next.com-days {
-      width: 50%;
-      bottom: -25px;
-      left: 25%;
-    }
-
-  .prev_next.com-days.werken-bij {
-      bottom: -24px;
-    }
 
   .slider-content {
       margin-bottom: 60px;
@@ -264,31 +108,6 @@
       width: 100%;
     }
 
-  .gallery-box {
-      object-fit: fill;
-      background-image: url("/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg");
-      background-position: 0 0;
-      background-size: auto;
-      justify-content: center;
-      align-items: center;
-      margin-top: 0;
-      padding-bottom: 50px;
-      padding-right: 25px;
-    }
-
-  .gallery-box.com-days {
-      width: 94%;
-      margin-top: 0;
-      margin-bottom: 0;
-      margin-left: 3%;
-      padding-bottom: 45px;
-      padding-right: 25px;
-    }
-
-  .slider-prev {
-      justify-content: flex-start;
-    }
-
   .slide-popup-right-tag-self {
       margin-top: -31px;
       padding-left: 18px;
@@ -297,22 +116,8 @@
 }
 
 /* Vanilla carousel (was Swiper): spacing between slides */
-.swiper-slide {
-  margin-right: 10px;
-}
 
 [data-carousel] {
   cursor: grab;
   touch-action: pan-y;
-}
-
-[data-carousel].is-dragging {
-  cursor: grabbing;
-  user-select: none;
-}
-
-@media screen and (min-width: 768px) {
-  .swiper-slide {
-    margin-right: 32px;
-  }
 }

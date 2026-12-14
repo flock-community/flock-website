@@ -115,11 +115,6 @@
   overflow: visible;
 }
 
-.com-days-slide {
-  height: 100%;
-  display: flex;
-}
-
 @media screen and (max-width: 991px) {
 
   .com_days-wrapper {
@@ -132,10 +127,6 @@
 
   .hackdays-projecten-img-wrap {
       height: auto;
-    }
-
-  .com-days-slide {
-      width: 100%;
     }
 }
 
@@ -152,10 +143,6 @@
 
   .hackdays-projecten-img-wrap {
       height: 220px;
-    }
-
-  .com-days-slide {
-      max-width: 100%;
     }
 }
 
@@ -190,13 +177,5 @@
 
   .hackdays-projecten-img-wrap {
       height: auto;
-    }
-
-  .com-days-slide {
-      width: 100vw;
-    }
-
-  .com-days-slide.partners {
-      width: 100%;
     }
 }
