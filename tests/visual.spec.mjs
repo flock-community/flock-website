@@ -19,11 +19,12 @@ const MASK = ['iframe', 'video', '[data-youtube]'];
 // Pages that are meant to look different from the baseline in this change, with the reason.
 // Empty this list when the change is published (the new baseline then includes them).
 const HOME_CARDS = 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card';
-const VACANCY = 'the vacancy card is rebuilt as one centred card (its old layout relied on offsets cancelling each other); the yellow play icon is the video\'s play button';
+const CTA_GAP = 'the button below "Abonneer op ons kanaal" / "Fly Higher with us?" sits 40px below the text instead of 400px';
+const VACANCY = 'the vacancy card is rebuilt as one centred card (its old layout relied on offsets cancelling each other); the yellow play icon is the video\'s play button; ' + CTA_GAP;
 const INTENDED = {
   '/events @ mobile': 'the checkmark row uses the compact phone style, as on /cases',
   ...Object.fromEntries(['desktop', 'landscape', 'tablet'].map((v) => [`/over-ons @ ${v}`, 'the three photo blocks share one layout (the last photo gets the same 20px top margin as the others)'])),
-  ...Object.fromEntries(Object.keys(VIEWPORTS).flatMap((v) => [[`/ @ ${v}`, HOME_CARDS], [`/werken-bij @ ${v}`, VACANCY]])),
+  ...Object.fromEntries(Object.keys(VIEWPORTS).flatMap((v) => [[`/ @ ${v}`, HOME_CARDS], [`/werken-bij @ ${v}`, VACANCY], [`/flock-tv @ ${v}`, CTA_GAP]])),
 };
 // Pages whose scaled photos anti-alias a few hundred pixels differently at the same size and
 // position (one row at a photo's edge, or logos 0.01px apart): a higher limit, by the start of

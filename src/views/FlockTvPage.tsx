@@ -25,7 +25,7 @@ export default function FlockTvPage({ videos }: { videos: Video[] }) {
       <Section>
         <Container size="small">
           <CallToAction title="Abonneer op ons kanaal" text="om niks te missen!">
-            <Button href="https://www.youtube.com/channel/UCDYeplQF72BqZuPLD57o-3Q" external label="Naar Youtube" className="mt-100" arrow>
+            <Button href="https://www.youtube.com/channel/UCDYeplQF72BqZuPLD57o-3Q" external label="Naar Youtube" arrow>
               <img src={YOUTUBE_ICON} loading="lazy" alt="" className="relative -bottom-0.5 ml-10 w-[23px]" />
             </Button>
           </CallToAction>

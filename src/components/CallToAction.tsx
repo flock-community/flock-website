@@ -6,7 +6,7 @@ export default function CallToAction({ title, text, children }: { title: string;
     <div className="mx-auto -mt-10 mb-12.5 flex max-w-100 flex-col items-center text-center max-sm:mt-0">
       <h3 className="mt-5" data-reveal="">{title}</h3>
       <p className="my-0 max-w-125 text-[15px]" data-reveal=""><br />{text}</p>
-      {children}
+      <div className="mt-10">{children}</div>
     </div>
   );
 }

@@ -47,7 +47,7 @@ export default function WerkenBijPage({ team, gallery, featuredCases }: Props) {
         <Team team={team} className="z-2 mt-30 mb-[25px]" />
         <Container size="small">
           <CallToAction title="Fly Higher with us?" text="Ben jij toe aan de volgende stap in je carrière?">
-            <Button href="/contact" label="Neem contact op" className="mt-[429px] max-lg:mt-2.5" />
+            <Button href="/contact" label="Neem contact op" />
           </CallToAction>
         </Container>
       </section>
