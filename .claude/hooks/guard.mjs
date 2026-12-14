@@ -44,7 +44,23 @@ if (['Edit', 'Write', 'MultiEdit', 'NotebookEdit'].includes(tool)) {
 
 if (tool !== 'Bash') process.exit(0);
 
-const cmd = String(args.command || '');
+// Judge the command itself, not the text it carries: a commit message or PR description that
+// mentions "--no-verify" or "git push --force" must not trip the rules. Only text that is never
+// executed is removed; anything with command substitution ($(...), `...`) is kept.
+const MESSAGE_CMD = /\bcat\b|\bgit\s+(commit|tag|merge|notes)\b|\bgh\s+(pr|issue|release)\b/;
+const stripMessages = (text) =>
+  text
+    // Heredoc bodies fed to cat, git commit -F -, gh ... --body-file -, etc.
+    .replace(/^(.*?)<<-?\s*(['"]?)(\w+)\2([^\n]*\n)([\s\S]*?)^\s*\3\s*$/gm,
+      (all, before, quote, tag, rest, body) =>
+        MESSAGE_CMD.test(before) && (quote || !/\$\(|`/.test(body)) ? `${before}<<${tag}${rest}${tag}` : all)
+    // Values of message flags: -m, -am, --message, --title/-t, --body/-b, --notes/-n, --subject.
+    .replace(/(\s(?:-[a-zA-Z]*m|--message|--title|-t|--body|-b|--notes|-n|--subject))(=|\s+)('[^']*'|"(?:[^"\\]|\\.)*")/g,
+      (all, flag, sep, value) => (/\$\(|`/.test(value) && value[0] === '"' ? all : `${flag}${sep}''`))
+    // Quoted flags ("--force") are still flags.
+    .replace(/(['"])(-[\w-]+)\1/g, '$2');
+
+const cmd = stripMessages(String(args.command || ''));
 const branch = (() => {
   try {
     return execFileSync('git', ['branch', '--show-current'], { cwd, encoding: 'utf8' }).trim();
