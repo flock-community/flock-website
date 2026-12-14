@@ -145,40 +145,6 @@ blockquote {
   text-decoration: underline;
 }
 
-.paragraph-2 {
-  text-align: justify;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-
-.heading-8 {
-  margin-bottom: -17px;
-}
-
-.heading-10 {
-  text-align: center;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  padding-top: 94px;
-  padding-bottom: 64px;
-  font-size: 100px;
-  display: flex;
-}
-
-.heading-10.animate-in {
-  margin-top: 64px;
-  padding-top: 0;
-  padding-bottom: 0;
-  font-size: 70px;
-  font-weight: 400;
-  line-height: 100px;
-}
-
-.bold-text-7 {
-  font-weight: 400;
-}
-
 .wf-p-50 {
   opacity: .5;
 }
@@ -187,17 +153,6 @@ blockquote {
   h2,
   .h2 {
       font-size: 6vw;
-    }
-
-  .heading-10.animate-in {
-      font-size: 50px;
-      line-height: 100%;
-    }
-}
-
-@media screen and (max-width: 767px) {
-  .heading-8 {
-      padding-left: 0;
     }
 }
 
@@ -217,25 +172,6 @@ blockquote {
   h3 {
       font-size: 24px;
       line-height: 26px;
-    }
-
-  .heading-8 {
-      justify-content: flex-start;
-      align-self: flex-start;
-      align-items: center;
-      padding-left: 0;
-      padding-right: 17px;
-      display: flex;
-    }
-
-  .heading-10.animate-in {
-      font-size: 47px;
-    }
-
-  .bold-text-7 {
-      text-align: left;
-      display: flex;
-      position: relative;
     }
 }
 

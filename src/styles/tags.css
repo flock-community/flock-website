@@ -95,41 +95,6 @@
   z-index: 1;
 }
 
-.boxtag-long-blue {
-  color: var(--color-cyan);
-  text-align: center;
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  background-color: #191d1d;
-  border: 1px solid #373737;
-  flex-wrap: nowrap;
-  place-content: flex-start center;
-  align-items: center;
-  margin-left: 400px;
-  margin-right: 400px;
-  padding: 0 75px;
-  font-size: 25px;
-  display: flex;
-  position: relative;
-  top: -44px;
-  transform: skew(-9deg);
-}
-
-.boxtag-long-blue.yellow {
-  color: var(--color-yellow);
-}
-
-.boxtag-long-blue.dark {
-  border-color: var(--color-grey-500);
-  background-color: var(--color-bg-dark);
-}
-
-.boxtag-long-blue.count {
-  background-color: #1f2828;
-  border-color: #373737;
-  top: -37px;
-}
-
 .box_tag-bottom {
   justify-content: center;
   width: 100%;
@@ -148,25 +113,6 @@
 
   .boxtag-long.count {
       top: -59px;
-    }
-
-  .boxtag-long-blue {
-      margin-top: -31px;
-      padding-top: 0;
-    }
-}
-
-@media screen and (max-width: 767px) {
-
-  .boxtag-long-blue {
-      justify-content: center;
-      align-items: center;
-      margin-left: 50px;
-      margin-right: 50px;
-      padding-bottom: 0;
-      padding-left: 100px;
-      padding-right: 100px;
-      display: flex;
     }
 }
 
@@ -193,21 +139,5 @@
 
   .boxtag-long.boxtag-slider.com-days {
       top: -16px;
-    }
-
-  .boxtag-long-blue {
-      flex-direction: column;
-      flex: 1;
-      justify-content: center;
-      align-self: flex-start;
-      align-items: flex-start;
-      margin-top: 11px;
-      margin-left: 0;
-      margin-right: 0;
-      padding: 16px;
-      font-size: 18px;
-      line-height: 120%;
-      display: block;
-      top: -57px;
     }
 }

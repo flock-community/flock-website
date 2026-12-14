@@ -140,64 +140,7 @@
   display: flex;
 }
 
-.button-copy {
-  background-color: var(--color-cyan);
-  color: var(--color-black);
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  flex: 0 auto;
-  align-items: flex-start;
-  margin-top: 10px;
-  padding: 10px 21px 11px;
-  font-size: 15px;
-  line-height: 16px;
-  text-decoration: none;
-  transition: transform .2s, background-color .2s;
-  display: flex;
-  position: relative;
-  top: 20px;
-  transform: skew(-9deg);
-}
-
-.button-copy:hover {
-  background-color: var(--color-green);
-  color: var(--color-black);
-  transform: translate(0, -2px)skew(-9deg);
-}
-
-.button-copy.yellow {
-  background-color: var(--color-yellow);
-}
-
-.button-copy.yellow:hover,
-.button-copy.green {
-  background-color: var(--color-green);
-}
-
-.button-copy.green:hover {
-  background-color: var(--color-cyan);
-  color: var(--color-black);
-  transform: translate(0, -5px)skew(-9deg);
-}
-
-.button-copy.margin {
-  margin-bottom: 10px;
-  margin-right: 10px;
-}
-
-.button-copy.animate-in {
-  margin-top: 429px;
-}
-
-.button-copy.animate-in.custom,
-.button-copy.custom {
-  margin-top: 400px;
-}
-
 @media screen and (max-width: 991px) {
-  .button.animate-in.no-margin-tablet {
-      margin-top: 10px;
-    }
 
   .arrow-small {
       width: 8px;
@@ -211,11 +154,6 @@
 
   .button.speakers-pagination {
       margin-top: 20px;
-    }
-
-  .button-copy {
-      justify-content: center;
-      align-items: flex-start;
     }
 }
 
@@ -243,23 +181,11 @@
       margin-right: 0;
     }
 
-  .button.speakers-pagination,
-  .hero-paragraph.wider.animate-in {
+  .button.speakers-pagination {
       margin-top: 0;
     }
 
   .text-button {
       white-space: nowrap;
-    }
-
-  .button-copy {
-      text-align: center;
-      justify-content: center;
-      align-self: center;
-      align-items: center;
-      margin-left: -8px;
-      margin-right: 53px;
-      padding-left: 10px;
-      padding-right: 10px;
     }
 }

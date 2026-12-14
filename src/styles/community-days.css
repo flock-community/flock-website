@@ -81,22 +81,6 @@
   padding-right: 35px;
 }
 
-.vacatures {
-  grid-column-gap: 16px;
-  grid-row-gap: 16px;
-  text-align: left;
-  grid-template-rows: auto auto;
-  grid-template-columns: 1fr 1fr;
-  grid-auto-columns: 1fr;
-  justify-content: center;
-  padding-bottom: 228px;
-  padding-right: 0;
-  display: block;
-  position: relative;
-  left: 0;
-  overflow: visible;
-}
-
 .com_days-wrapper {
   flex-direction: column;
   align-items: center;
@@ -226,10 +210,6 @@
       padding-right: 0;
     }
 
-  .vacatures {
-      padding-bottom: 40px;
-    }
-
   .com_days-wrapper {
       padding-bottom: 40px;
     }
@@ -242,7 +222,6 @@
       height: auto;
     }
 
-  .werken-bij-wrap,
   .com-days-slide {
       width: 100%;
     }
@@ -276,12 +255,6 @@
 
   .quote {
       text-align: center;
-    }
-
-  .vacatures {
-      padding-bottom: 0;
-      padding-right: 0;
-      display: flex;
     }
 
   .com_days-wrapper {

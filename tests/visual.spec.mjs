@@ -18,12 +18,11 @@ const MASK = ['iframe', 'video', '[data-youtube]'];
 
 // Pages that are meant to look different from the baseline in this change, with the reason.
 // Empty this list when the change is published (the new baseline then includes them).
+const HOME_CARDS = 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card';
+const VACANCY = 'the vacancy card is rebuilt as one centred card (its old layout relied on offsets cancelling each other); the yellow play icon is the video\'s play button';
 const INTENDED = {
   '/events @ mobile': 'the checkmark row uses the compact phone style, as on /cases',
-  '/ @ desktop': 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card',
-  '/ @ landscape': 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card',
-  '/ @ tablet': 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card',
-  '/ @ mobile': 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card',
+  ...Object.fromEntries(Object.keys(VIEWPORTS).flatMap((v) => [[`/ @ ${v}`, HOME_CARDS], [`/werken-bij @ ${v}`, VACANCY]])),
 };
 // Pages whose scaled photos anti-alias a few hundred pixels differently at the same size and
 // position (one row at a photo's edge): a higher limit, by the start of the test id.

@@ -1,38 +1,5 @@
 /* video */
 
-.play-video-icon {
-  z-index: 2;
-  background-color: var(--color-yellow);
-  width: 40px;
-  height: 40px;
-  color: var(--color-black);
-  border-radius: 999px;
-  flex: none;
-  justify-content: center;
-  align-items: center;
-  padding-left: 3px;
-  display: flex;
-}
-
-.play-video-icon._100 {
-  width: 100px;
-  height: 100px;
-  padding: 32px 32px 32px 37px;
-}
-
-.play-video-icon._100.mobile {
-  display: none;
-}
-
-.play-icon {
-  border-radius: 999px;
-  justify-content: center;
-  align-items: center;
-  display: flex;
-  position: absolute;
-  inset: 0%;
-}
-
 .youtube {
   background-image: none;
   background-size: cover;
@@ -41,24 +8,6 @@
 @media screen and (max-width: 991px) {
   .video {
       padding: 25px;
-    }
-}
-
-@media screen and (max-width: 479px) {
-  .play-video-icon._100 {
-      display: none;
-    }
-
-  .play-video-icon._100.mobile {
-      width: 40px;
-      height: 40px;
-      padding: 0;
-      display: block;
-    }
-
-  .video-2 {
-      padding-bottom: 0;
-      padding-right: 0;
     }
 }
 
