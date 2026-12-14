@@ -19,7 +19,7 @@ export default function VideoCard({ video, alwaysDescription }: { video: Video; 
           <YouTube id={v.youtube} title={v.title} />
         </div>
         <div className="video-item-p">
-          {(alwaysDescription || v.description) && <p className="text-center text-centered">{v.description}</p>}
+          {(alwaysDescription || v.description) && <p className="text-centered">{v.description}</p>}
         </div>
       </div>
     </article>

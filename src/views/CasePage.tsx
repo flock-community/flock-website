@@ -10,14 +10,14 @@ export default function CasePage({ item, body, others }: { item: Case; body: str
   return (
     <>
       <section className="section padding-top-xl">
-        <div className="container small">
+        <div className="wf-container small">
           <h1 className="text-centered animate-in">{c.title}</h1>
           <div className="intro-wrapper">
             <p className="hero-paragraph wider animate-in">{c.intro}</p>
           </div>
         </div>
-        <div className="container cases-page">
-          <div className="_100-width justify-center">
+        <div className="wf-container cases-page">
+          <div className="_100-width wf-justify-center">
             <TechIcons ids={c.technologies} className="techno-case-top-icons animate-in" />
           </div>
           <article className="case-box">
@@ -28,7 +28,7 @@ export default function CasePage({ item, body, others }: { item: Case; body: str
         <HeroVideo src={c.video} />
       </section>
       <section className="section no-padding-top">
-        <div className="container">
+        <div className="wf-container">
           <h2 className="text-centered animate-in">Andere cases</h2>
           <div>
             <div role="list" className="flexbox-content_parent">

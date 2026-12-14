@@ -11,7 +11,7 @@ export function CaseCard({ item }: { item: Case }) {
     <div role="listitem" className="flexbox-child _33">
       <div className="content animate-in">
         <div className="div-block-3">
-          <div className="_100-width justify-center">
+          <div className="_100-width wf-justify-center">
             <TechIcons ids={technologies} className="techno-case-top-icons" named={false} />
           </div>
         </div>
@@ -34,7 +34,7 @@ export function FeaturedCase({ item }: { item: Case }) {
     <div role="listitem" className="flexbox-child _33 more-padding">
       <article className="content animate-in">
         <div className="div-block-3">
-          <div className="_100-width justify-center">
+          <div className="_100-width wf-justify-center">
             <TechIcons ids={technologies} className="techno-case-top-icons" />
           </div>
         </div>

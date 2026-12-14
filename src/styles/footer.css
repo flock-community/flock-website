@@ -1,13 +1,13 @@
 /* footer */
 
-/* The footer's inner .container.footer keeps the container's own spacing
+/* The footer's inner .wf-container.footer keeps the container's own spacing
    (the outer .footer margin/padding must not apply to it). */
-.container.footer {
+.wf-container.footer {
   padding-top: 0;
 }
 
 @media screen and (min-width: 992px) {
-  .container.footer {
+  .wf-container.footer {
     margin-top: 0;
   }
 }

@@ -67,7 +67,7 @@ function QuoteItem({ quote: q }: { quote: Quote }) {
         <p className="comdays_faces-name">{q.name}</p>
         <div className="flex-wrapper">
           <img src="/assets/images/60e2a82e7616f6b5b273b9f9_small-line.svg" loading="lazy" alt="" className="small-line" />
-          <p className="p-50">{q.role}</p>
+          <p className="wf-p-50">{q.role}</p>
         </div>
       </div>
     </div>
@@ -95,8 +95,8 @@ export default function CommunityDaysPage({ slides, editions }: { slides: DaySli
       />
       <Summary items={SUMMARY} sectionClass="section-com-days_sum light big-marg" />
       <section className="section">
-        <div className="container small">
-          <h2 className="text-left margin-bottom animate-in">Inspirerende inzichten</h2>
+        <div className="wf-container small">
+          <h2 className="wf-text-left margin-bottom animate-in">Inspirerende inzichten</h2>
           <div className="comdays_faces-wrapper">
             {QUOTES.map((quote) => <QuoteItem key={quote.name} quote={quote} />)}
           </div>

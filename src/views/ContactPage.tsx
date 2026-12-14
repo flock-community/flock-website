@@ -3,14 +3,14 @@ import SocialIcons from '../components/SocialIcons';
 export default function ContactPage() {
   return (
     <section className="section padding-top-xl">
-      <header className="container flex-centered">
+      <header className="wf-container flex-centered">
         <h1 className="hero-title">Drop us a line</h1>
         <div className="intro-wrapper">
           <p className="paragraph-5">Heb je een te gekke opdracht voor ons? <br />Ben je benieuwd naar onze Flock. Days en andere events? <br />Bel of mail ons gerust.</p>
         </div>
       </header>
-      <div className="container small margin">
-        <div className="flexbox-content_parent justify-center animate-in">
+      <div className="wf-container small margin">
+        <div className="flexbox-content_parent wf-justify-center animate-in">
           <a href="tel:+31614227453" className="button margin no-margin">
             <div className="button-content">
               <img src="/assets/images/60e43d20abc342cbe0709cc9_tel.svg" loading="lazy" alt="" className="icon-button phone" />

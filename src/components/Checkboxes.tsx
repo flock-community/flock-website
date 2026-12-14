@@ -3,7 +3,7 @@ export type Check = { text: string; class?: string };
 /** Row of checkmarked claims */
 export default function Checkboxes({ checks }: { checks: Check[] }) {
   return (
-    <div className="container small">
+    <div className="wf-container small">
       <div className="checkbox-wrapper">
         {checks.map((check) => (
           <div key={check.text} className="checkbox animate-in">

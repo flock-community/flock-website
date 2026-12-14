@@ -9,14 +9,14 @@ export default function CasesPage({ cases }: { cases: Case[] }) {
   return (
     <section className="section padding-top-xl">
       <HeroVideo src={SLOMO_REVERSE} />
-      <div className="container flex-centered">
+      <div className="wf-container flex-centered">
         <h1 className="hero-title">Frontrunners</h1>
         <div className="intro-wrapper">
           <p className="hero-paragraph wider animate-in">Optimale oplossingen voor complexe vraagstukken<br />&zwj;<br />React, Vue, Angular, Java, Web Components, Scala, Zio, Springboot, Kotlin<br /><br /> You name it, we know it!</p>
         </div>
       </div>
       <Checkboxes checks={CHECKS} />
-      <div className="container">
+      <div className="wf-container">
         <h2 className="sr-only">Cases</h2>
         <div className="_100-width">
           <div role="list" className="_100-width">

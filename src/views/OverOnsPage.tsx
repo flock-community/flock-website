@@ -24,7 +24,7 @@ export default function OverOnsPage({ gallery }: { gallery: Slide[] }) {
   return (
     <>
       <header className="header over-ons">
-        <div className="container flex-centered">
+        <div className="wf-container flex-centered">
           <div className="intro-wrapper animate-in">
             <h1 className="hero-title">Flock of birds</h1>
             <p className="hero-paragraph">We zijn Flock. – een community van software engineering consultants met kennis, passie en visie. Wij bouwen niet alleen: we begrijpen, adviseren en ontwerpen. Onze ambitie? Echte vooruitgang in de IT-markt, door techniek te koppelen aan inzicht en strategie. </p>
@@ -39,9 +39,9 @@ export default function OverOnsPage({ gallery }: { gallery: Slide[] }) {
       </div>
       <Root>
         <section className="section">
-          <div className="container medium">
+          <div className="wf-container medium">
             <div className="flexbox-content_parent mobile-reverse">
-              <div className="flexbox-child _50 text-left justify-center">
+              <div className="flexbox-child _50 wf-text-left wf-justify-center">
                 <div className="animate-in">
                   <h2 className="titles animate-in span_color">Onze missie</h2>
                   <div>
@@ -59,14 +59,14 @@ export default function OverOnsPage({ gallery }: { gallery: Slide[] }) {
           </div>
         </section>
         <section className="section light">
-          <div className="container">
+          <div className="wf-container">
             <h2 className="text-centered margin-bottom animate-in">Wat wij doen</h2>
             <div className="section_box">
-              <div className="flexbox-content_parent justify-center">
+              <div className="flexbox-content_parent wf-justify-center">
                 <div className="flexbox-child _50 mobile-margin-bottom_m">
                   <div className="wrapper-img animate-in"><Img src="/assets/images/6706c77362dcd2f8195b2723_Elisabeth Van Lent Photography - Flock Community-98.jpg" className="image_cover" sizes="(max-width: 991px) 85vw, 42vw" /></div>
                 </div>
-                <div className="flexbox-child _50 text-right">
+                <div className="flexbox-child _50 wf-text-right">
                   <h2 className="titles animate-in">Superslimme<br /><span className="span_color">engineers</span></h2>
                   <div className="animate-in">
                     <p>Drive, talent en kennis zijn bij Flock. de basisingrediënten. Wij zijn ervan overtuigd dat werken <strong><em>met</em></strong> en niet <strong><em>voor</em></strong> de klant leidt tot de beste resultaten. Iedereen in ons team beschikt over excellente communicatieve vaardigheden. Deze combinatie maakt onze software engineering consultants onmisbaar bij complexe en uitdagende projecten.</p>
@@ -77,10 +77,10 @@ export default function OverOnsPage({ gallery }: { gallery: Slide[] }) {
           </div>
         </section>
         <section className="section light no-padding-top-bottom">
-          <div className="container">
+          <div className="wf-container">
             <div className="section_box">
-              <div className="flexbox-content_parent mobile-reverse justify-center">
-                <div className="flexbox-child _50 text-left">
+              <div className="flexbox-content_parent mobile-reverse wf-justify-center">
+                <div className="flexbox-child _50 wf-text-left">
                   <h2 className="titles animate-in">unieke<span className="span_color">Community</span></h2>
                   <div className="animate-in">
                     <p>Onze community bestaat uit software engineering consultants, klanten en andere professionals die zich verbonden voelen met Flock.</p>
@@ -97,13 +97,13 @@ export default function OverOnsPage({ gallery }: { gallery: Slide[] }) {
           </div>
         </section>
         <section className="section light">
-          <div className="container">
+          <div className="wf-container">
             <div className="section_box">
-              <div className="flexbox-content_parent justify-center">
+              <div className="flexbox-content_parent wf-justify-center">
                 <div className="flexbox-child _50 mobile-margin-bottom_m">
                   <div className="wrapper-img"><Img src="/assets/images/6706c8a4ec248d88d2959464_CommunityDay-feb-57.jpg" className="image_cover" sizes="(max-width: 991px) 85vw, 42vw" /></div>
                 </div>
-                <div className="flexbox-child _50 text-right">
+                <div className="flexbox-child _50 wf-text-right">
                   <h2 className="titles animate-in">Innovatieve <span className="span_color">projecten</span></h2>
                   <div className="animate-in full-height">
                     <p>Op het gebied van software engineering hebben wij alle expertise in huis – zo kun je bij ons terecht voor de meest complexe vraagstukken, van een mobile app tot het ontwikkelen van een volledige IT omgeving. Wij helpen onze klanten maximale &quot;business value&quot; te creëren door middel van software engineering. We zijn onderdeel van jouw team, wij nemen leiding in jouw project of fungeren als consultants – wat er voor jouw situatie nodig is.</p>
@@ -114,7 +114,7 @@ export default function OverOnsPage({ gallery }: { gallery: Slide[] }) {
           </div>
         </section>
         <section className="section">
-          <div className="container small">
+          <div className="wf-container small">
             <h2 className="text-centered margin-bottom animate-in">Kernwaarden</h2>
             <div className="faq-container">
               <div role="list" className="_100-width space-between">

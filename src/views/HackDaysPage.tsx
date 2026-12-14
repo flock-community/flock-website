@@ -56,7 +56,7 @@ export default function HackDaysPage({ slides, editions }: { slides: DaySlide[];
       />
       <Summary items={SUMMARY} sectionClass="section-com-days_sum light" />
       <section className="section">
-        <div className="container">
+        <div className="wf-container">
           <h2 className="animate-in">Hack days.<br />Projecten</h2>
           <div className="flexbox-content_parent com-days">
             <ProjectCard

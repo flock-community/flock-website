@@ -11,7 +11,7 @@ export default function Footer({ path }: { path: string }) {
       <img src="/assets/images/60e2a6b1efdd50847360dace_line2.svg" loading="lazy" alt="" className="line-footer" />
       <div className="rotated">
         <div className="footer-nav">
-          <div className="container">
+          <div className="wf-container">
             <div className="footer-nav_wrapper">
               <div className="footer-nav_content animate-in">
                 {navigation.footer.map((item) => (
@@ -27,7 +27,7 @@ export default function Footer({ path }: { path: string }) {
           </div>
         ))}
       </div>
-      <div className="container footer">
+      <div className="wf-container footer">
         <div className="footer-bottom-row">
           <div className="footer-column _1 animate-in">
             <div className="footer-content_1">

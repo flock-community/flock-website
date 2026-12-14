@@ -63,7 +63,7 @@ export function LatestPostCard({ post }: { post: Post }) {
     <div role="listitem" className="_100-width">
       <Tag label="blog" />
       <div className="event-homepage-3">
-        <div className="_100-width justify-center">
+        <div className="_100-width wf-justify-center">
           <h3>{p.title}</h3>
         </div>
         <Img src={p.image} alt={p.imageAlt || p.title} className="case-image_home" sizes={SIZES} />

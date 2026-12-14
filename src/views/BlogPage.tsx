@@ -13,7 +13,7 @@ const TABS: { url: string; label: string; id: BlogCategory }[] = [
 export default function BlogPage({ posts, people, category }: { posts: Post[]; people: Person[]; category?: BlogCategory }) {
   return (
     <section className="section padding-top-xl">
-      <header className="container flex-centered">
+      <header className="wf-container flex-centered">
         <h1 className="hero-title">Information <br />overload</h1>
         <div className="intro-wrapper">
           <p className="hero-paragraph wider animate-in">Benieuwd naar meer? Lees onze blogs.</p>
@@ -21,11 +21,11 @@ export default function BlogPage({ posts, people, category }: { posts: Post[]; p
         <div className="filter-text animate-in">Filter</div>
         <div className="tabs animate-in">
           {TABS.map((tab) => (
-            <a key={tab.id} href={tab.url} className="filter" aria-current={tab.id === category ? 'page' : undefined}>{tab.label}</a>
+            <a key={tab.id} href={tab.url} className="wf-filter" aria-current={tab.id === category ? 'page' : undefined}>{tab.label}</a>
           ))}
         </div>
       </header>
-      <div className="container">
+      <div className="wf-container">
         <h2 className="sr-only">Blogs</h2>
         <div>
           <div role="list" className="flexbox-content_parent">

@@ -8,10 +8,10 @@ export default function FlockTvPage({ videos }: { videos: Video[] }) {
   return (
     <>
       <section className="section padding-top-xl">
-        <header className="container flex-centered">
+        <header className="wf-container flex-centered">
           <h1 className="hero-title">Flock. TV</h1>
         </header>
-        <div className="container">
+        <div className="wf-container">
           <h2 className="sr-only">Video's</h2>
           <div>
             <div role="list" className="grid-2-col">
@@ -24,7 +24,7 @@ export default function FlockTvPage({ videos }: { videos: Video[] }) {
         <HeroVideo src={SLOMO_REVERSE} />
       </section>
       <section className="section">
-        <div className="container small">
+        <div className="wf-container small">
           <div className="join">
             <h3 className="animate-in">Abonneer op ons kanaal</h3>
             <p className="hero-paragraph wider animate-in"><br />om niks te missen!</p>

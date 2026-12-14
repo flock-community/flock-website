@@ -8,7 +8,7 @@ function AuthorHeads({ authors, people, className, centered }: { authors: string
   return (
     <div className={className ? `_100-width ${className}` : '_100-width'}>
       {authors.length > 0 && (
-        <div role="list" className={centered ? 'flexbox-content_parent justify-center' : 'flexbox-content_parent'}>
+        <div role="list" className={centered ? 'flexbox-content_parent wf-justify-center' : 'flexbox-content_parent'}>
           {byIds(people, authors).map((person) => (
             <div key={person.id} role="listitem">
               <div className="small-head"><Img src={person.data.photo} className="head-img" sizes="41px" /></div>

@@ -56,7 +56,7 @@ function ClientLogos({ clients }: { clients: Organisation[] }) {
 function Column({ children }: { children: React.ReactNode }) {
   return (
     <div className="col">
-      <div className="container small margin">
+      <div className="wf-container small margin">
         <div className="_100-width animate-in">
           <div role="list" className="_100-width">{children}</div>
         </div>
@@ -70,7 +70,7 @@ export default function HomePage({ team, mobileTeam, clients, video, quote, even
     <>
       <header className="header">
         <HeroVideo src={SLOMO_REVERSE} />
-        <div className="container flex-centered">
+        <div className="wf-container flex-centered">
           <h1 className="hero-title">Fly HigH <br />with The Flock.<br /></h1>
           <Team team={team} mobile={mobileTeam} />
           <div className="sub_wrapper">
@@ -80,7 +80,7 @@ export default function HomePage({ team, mobileTeam, clients, video, quote, even
         </div>
       </header>
       <section className="section light pattern">
-        <div className="container">
+        <div className="wf-container">
           <h2 className="text-centered animate-in">Dit is Flock.</h2>
           <div className="flexbox-content_parent com-days">
             {PILLARS.map((p) => (
@@ -112,13 +112,13 @@ export default function HomePage({ team, mobileTeam, clients, video, quote, even
         </div>
       </div>
       <section className="section no-padding-bottom no-padding-sides">
-        <div className="container margin">
+        <div className="wf-container margin">
           <h2 className="text-centered animate-in">What&#x27;s Happening @ Flock.</h2>
           <p className="text-centered margin-bottom_m animate-in larger"><a href="https://www.linkedin.com/company/flockcommunity/?viewAsMember=true" target="_blank" className="link-3">Volg onze nieuwe updates</a></p>
         </div>
         {LINE}
-        <div className="container">
-          <div className="container small margin">
+        <div className="wf-container">
+          <div className="wf-container small margin">
             <div className="_100-width">
               <div role="list" className="_100-width">
                 <div role="listitem" className="_100-width"><VideoCard video={video} alwaysDescription /></div>
@@ -129,7 +129,7 @@ export default function HomePage({ team, mobileTeam, clients, video, quote, even
       </section>
       <section className="section no-padding-bottom no-padding-sides">
         {LINE}
-        <div className="container">
+        <div className="wf-container">
           <div className="collection-list-wrapper-3">
             <div role="list">
               <div role="listitem" className="quote-wrapper animate-in">
@@ -151,7 +151,7 @@ export default function HomePage({ team, mobileTeam, clients, video, quote, even
         {LINE}
       </section>
       <section className="section">
-        <div className="columns-3">
+        <div className="wf-columns-3">
           <Column><FeaturedEventCard event={event} /></Column>
           <Column><FeaturedCaseCard item={featuredCase} /></Column>
           <Column><LatestPostCard post={latestPost} /></Column>

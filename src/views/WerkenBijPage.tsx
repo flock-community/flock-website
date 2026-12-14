@@ -18,10 +18,10 @@ export default function WerkenBijPage({ team, mobileTeam, gallery, featuredCases
     <>
       <section className="section werken-bij">
         <div className="werken-bij-wrap">
-          <div className="container flex-centered">
+          <div className="wf-container flex-centered">
             <h1 className="hero-title">join flock.</h1>
           </div>
-          <div className="container">
+          <div className="wf-container">
             <figure className="play-icon">
               <Icon name="play" className="play-video-icon _100" />
               <Icon name="play-round" className="play-video-icon _100 mobile" />
@@ -30,7 +30,7 @@ export default function WerkenBijPage({ team, mobileTeam, gallery, featuredCases
           </div>
           <h2 className="heading-10 animate-in">wij zijn op zoek naar</h2>
           <div className="vacatures">
-            <div className="columns-2 animate-in">
+            <div className="wf-columns-2 animate-in">
               <div className="column-3 hide" />
               <div className="column-3">
                 <div className="gallery-box-full-stack-engineer">
@@ -45,7 +45,7 @@ export default function WerkenBijPage({ team, mobileTeam, gallery, featuredCases
           <div className="team_wrapper-werken-bij animate-in">
             <Team team={team} mobile={mobileTeam} />
           </div>
-          <div className="container small">
+          <div className="wf-container small">
             <div className="join">
               <h3 className="animate-in">Fly Higher with us?</h3>
               <p className="hero-paragraph wider animate-in"><br />Ben jij toe aan de volgende stap in je carrière?</p>
@@ -55,7 +55,7 @@ export default function WerkenBijPage({ team, mobileTeam, gallery, featuredCases
         </div>
       </section>
       <div className="desktop-gallery-section comdays-page">
-        <div className="container">
+        <div className="wf-container">
           <h2 className="text-centered animate-in">Deel jij dezelfde passie?</h2>
         </div>
         <div className="gallery-wrapper">
@@ -68,7 +68,7 @@ export default function WerkenBijPage({ team, mobileTeam, gallery, featuredCases
         </div>
       </div>
       <section className="section">
-        <div className="container">
+        <div className="wf-container">
           <h2 className="animate-in">Uitgelichte cases</h2>
           <div>
             <div role="list" className="flexbox-content_parent">

@@ -36,7 +36,7 @@ export function GalleryCountSlide({ slide, n, total }: { slide: Slide; n: number
       <div className="slide">
         <div className="slider-content swip-slid">
           <div className="gallery-box com-days">
-            <div className="justify-center">
+            <div className="wf-justify-center">
               <div className="boxtag-long count"><Counter n={n} total={total} /></div>
             </div>
             <div className="gallery-pic"><Img src={s.image} className="image_cover" sizes="(max-width: 479px) 87vw, (max-width: 767px) 85vw, (max-width: 991px) 40vw, 32vw" /></div>

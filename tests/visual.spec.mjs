@@ -1,0 +1,90 @@
+// Visual regression: full-page screenshots of the site (_site) must match a baseline build
+// (.baseline/_site, made by `npm run baseline`) at every breakpoint. Use it for refactors that
+// should not change how the site looks. Local only: skipped without a baseline and on CI.
+import { test, expect } from '@playwright/test';
+import pixelmatch from 'pixelmatch';
+import { PNG } from 'pngjs';
+import { existsSync } from 'node:fs';
+import { writeFile } from 'node:fs/promises';
+import { CANDIDATE, SELECTED_PAGES, VIEWPORTS } from './support/pages.mjs';
+import { preparePage } from './support/snapshot.mjs';
+
+export const BASELINE_DIR = '.baseline/_site';
+const BASELINE = 'http://localhost:8081';
+const MAX_DIFF_RATIO = Number(process.env.MAX_DIFF_RATIO ?? 0.0005);
+// external embeds and videos (blocked offline, so they never finish loading the same way)
+const MASK = ['iframe', 'video', '[data-youtube]'];
+
+test.skip(!existsSync(BASELINE_DIR), 'no baseline: run `npm run baseline` first');
+
+async function screenshot(browser, url, viewport) {
+  const page = await browser.newPage();
+  await preparePage(page, url, viewport);
+  const png = await page.screenshot({
+    fullPage: true,
+    animations: 'disabled',
+    caret: 'hide',
+    mask: MASK.map((s) => page.locator(s)),
+    maskColor: '#ff00ff',
+  });
+  await page.close();
+  return PNG.sync.read(png);
+}
+
+/** Copy img onto a canvas of size w×h, padding with opaque magenta (counts as diff). */
+function pad(img, w, h) {
+  if (img.width === w && img.height === h) return img;
+  const out = new PNG({ width: w, height: h });
+  for (let i = 0; i < out.data.length; i += 4) out.data.set([255, 0, 255, 255], i);
+  PNG.bitblt(img, out, 0, 0, Math.min(img.width, w), Math.min(img.height, h), 0, 0);
+  return out;
+}
+
+/** First and last row with a differing (red) pixel in pixelmatch's diff image. */
+function diffRows(diff) {
+  let first = -1, last = -1;
+  for (let y = 0; y < diff.height; y++) {
+    for (let x = 0; x < diff.width; x++) {
+      const i = (y * diff.width + x) * 4;
+      if (diff.data[i] === 255 && diff.data[i + 1] === 0 && diff.data[i + 2] === 0) {
+        if (first < 0) first = y;
+        last = y;
+        break;
+      }
+    }
+  }
+  return [first, last];
+}
+
+for (const path of SELECTED_PAGES) {
+  for (const [name, viewport] of Object.entries(VIEWPORTS)) {
+    test(`visual ${path} @ ${name}`, async ({ browser }, testInfo) => {
+      const [a, b] = await Promise.all([
+        screenshot(browser, BASELINE + path, viewport),
+        screenshot(browser, CANDIDATE + path, viewport),
+      ]);
+      const w = Math.max(a.width, b.width);
+      const h = Math.max(a.height, b.height);
+      const diff = new PNG({ width: w, height: h });
+      const changed = pixelmatch(pad(a, w, h).data, pad(b, w, h).data, diff.data, w, h, { threshold: 0.1, includeAA: false });
+      const ratio = changed / (w * h);
+
+      let where = '';
+      if (ratio > MAX_DIFF_RATIO) {
+        // the rows that differ, side by side: baseline | current | diff, in
+        // test-results/<test>/compare.png
+        const rows = diffRows(diff);
+        const top = Math.max(0, rows[0] - 40);
+        const height = Math.min(h, rows[1] + 40) - top;
+        where = ` in rows ${rows[0]}–${rows[1]} of ${h}`;
+        const compare = new PNG({ width: w * 3, height });
+        [pad(a, w, h), pad(b, w, h), diff].forEach((img, i) => PNG.bitblt(img, compare, 0, top, w, height, w * i, 0));
+        const comparePng = PNG.sync.write(compare);
+        await writeFile(testInfo.outputPath('compare.png'), comparePng);
+        await testInfo.attach('compare (baseline | current | diff)', { body: comparePng, contentType: 'image/png' });
+      }
+      expect.soft(b.height, 'page height').toBe(a.height);
+      expect(ratio, `${changed} pixels (${(ratio * 100).toFixed(3)}%) differ${where}`).toBeLessThanOrEqual(MAX_DIFF_RATIO);
+    });
+  }
+}

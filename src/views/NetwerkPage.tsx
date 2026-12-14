@@ -26,7 +26,7 @@ export default function NetwerkPage({ speakers, clientCases, clients, partners }
         article={<article className="content-com-days_header animate-in" />}
       />
       <section className="section-com-days_sum light">
-        <div className="container">
+        <div className="wf-container">
           <h2 className="text-centered">Sprekers</h2>
           <div className="speakers-p-wrap">
             <p className="text-centered">Onze sprekers zijn echte experts op hun vakgebied. Regelmatig nodigen wij hen uit om tijdens een Flock. Community Day hun kennis te delen. <br /></p>
@@ -51,11 +51,11 @@ export default function NetwerkPage({ speakers, clientCases, clients, partners }
         {PATTERN}
       </section>
       <section className="section klanten-cases">
-        <div className="container">
+        <div className="wf-container">
           <h2 className="animate-in">Klanten</h2>
           <p className="text-centered">Technisch gezien zijn ze onze klanten, maar in werkelijkheid -- een onmisbaar onderdeel van de Flock. Community.<br /></p>
         </div>
-        <div className="container">
+        <div className="wf-container">
           <div className="_100-width">
             <div role="list" className="_100-width grid-4">
               {clientCases.map(({ client, caseItem, description }) => (
@@ -66,7 +66,7 @@ export default function NetwerkPage({ speakers, clientCases, clients, partners }
         </div>
       </section>
       <section className="section-partners-logos">
-        <div className="container medium">
+        <div className="wf-container medium">
           <div className="partners-logos-wrap">
             <div className="partners-logos-rigt">
               <div role="list" className="partners-logos-cont">
@@ -81,7 +81,7 @@ export default function NetwerkPage({ speakers, clientCases, clients, partners }
         </div>
       </section>
       <section className="section-partners-logos light">
-        <div className="container medium">
+        <div className="wf-container medium">
           <div className="partners-logos-wrap">
             <div className="partners-logos-left">
               <h2>Partners</h2>

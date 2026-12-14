@@ -15,7 +15,7 @@ export const PATTERN = <img src="/assets/images/60e2dca9460a6273046e82d4_Pattern
 export function Summary({ items, sectionClass }: { items: SummaryItem[]; sectionClass: string }) {
   return (
     <section className={sectionClass}>
-      <div className="container">
+      <div className="wf-container">
         <h2 className="text-centered animate-in">Kort samengevat</h2>
         <div className="flexbox-content_parent com-days">
           {items.map((item, i) => (
@@ -61,7 +61,7 @@ export function Impressions({ slides }: { slides: Slide[] }) {
 export function Editions({ editions }: { editions: Edition[] }) {
   return (
     <section className="section-com-days_edition light">
-      <div className="container medium">
+      <div className="wf-container medium">
         <div className="com-days_edition-wrap">
           <h2 className="text-centered animate-in">volgende editie</h2>
           <div className="_100-width">
@@ -71,7 +71,7 @@ export function Editions({ editions }: { editions: Edition[] }) {
           </div>
         </div>
       </div>
-      <div className="container medium">
+      <div className="wf-container medium">
         <div className="_100-width space-top-medium">
           <h2 className="text-centered animate-in">Vorige edities</h2>
           <div className="content-wrap">
@@ -91,14 +91,14 @@ export function DaysHeader({ className, title, intro, article }: { className: st
   return (
     <header className={className}>
       <HeroVideo src={SLOMO_REVERSE} className="com-days-hero" />
-      <div className="container flex-centered">
+      <div className="wf-container flex-centered">
         <h1 className="hero-title">{title}</h1>
         <div className="com_days-wrapper">
           <p className="hero-paragraph home">{intro}<br /></p>
         </div>
       </div>
-      <div className="container">
-        <div className="container small margin">
+      <div className="wf-container">
+        <div className="wf-container small margin">
           <div className="_100-width">
             {article}
           </div>

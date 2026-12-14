@@ -13,14 +13,14 @@ export default function EventsPage({ events }: { events: Event[] }) {
   return (
     <section className="section padding-top-xl">
       <HeroVideo src={SLOMO_REVERSE} />
-      <div className="container flex-centered">
+      <div className="wf-container flex-centered">
         <h1 className="hero-title">kennis delen</h1>
         <div className="intro-wrapper">
           <p className="hero-paragraph wider animate-in">Bij Flock. delen wij graag onze kennis. Daarom organiseren wij regelmatig events waar gelijkgestemden samen komen om elkaar te inspireren, van elkaar te leren en gezamenlijk impact te maken. Wees welkom op een van onze:<br /> <a href="/flock-community-days">Community Days </a><br /><a href="/flock-hack-days">Flock. Days</a></p>
         </div>
       </div>
       <Checkboxes checks={CHECKS} />
-      <article className="container small margin">
+      <article className="wf-container small margin">
         <h2 className="text-centered animate-in">Aankomende events</h2>
         <div className="_100-width">
           <div role="list" className="_100-width">
