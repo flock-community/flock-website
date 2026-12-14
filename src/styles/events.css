@@ -250,3 +250,81 @@
       padding: 16px 24px 40px;
     }
 }
+
+/* Homepage: the three cards (event, case, blog) side by side are equally tall.
+   The columns already share one height; every wrapper inside a column stretches
+   to fill it, and each card fills what is left below its tag. */
+@media screen and (min-width: 992px) {
+  .columns-3 > .col,
+  .columns-3 > .col > .container,
+  .columns-3 > .col > .container > ._100-width,
+  .columns-3 > .col > .container > ._100-width > [role="list"],
+  .columns-3 > .col > .container > ._100-width > [role="list"] > [role="listitem"] {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  .columns-3 > .col > .container,
+  .columns-3 > .col > .container > ._100-width,
+  .columns-3 > .col > .container > ._100-width > [role="list"],
+  .columns-3 > .col > .container > ._100-width > [role="list"] > [role="listitem"] {
+    flex: 1 0 auto;
+  }
+
+  .columns-3 > .col > .container > ._100-width > [role="list"] > [role="listitem"] {
+    position: relative;
+  }
+
+  .columns-3 [role="listitem"] > .event-homepage,
+  .columns-3 [role="listitem"] > .event-homepage-2,
+  .columns-3 [role="listitem"] > .event-homepage-3 {
+    height: auto;
+    flex: 1 0 auto;
+  }
+
+  /* the case card keeps its own width, as before */
+  .columns-3 [role="listitem"] > .event-homepage {
+    width: auto;
+    margin-left: 0;
+    margin-right: 0;
+    align-self: center;
+  }
+
+  /* The buttons ("Meer info", "Bekijk deze case", "Lees verder") line up:
+     each sits 50px above the bottom of its card. */
+  .columns-3 [role="listitem"] > .event-homepage-2,
+  .columns-3 [role="listitem"] > .event-homepage {
+    padding-bottom: 50px;
+  }
+
+  .columns-3 [role="listitem"] > .event-homepage-2 > .button {
+    margin-top: auto;
+  }
+
+  .columns-3 [role="listitem"] > .event-homepage > .button-block {
+    flex: 1 0 auto;
+    row-gap: 24px;
+    margin-bottom: 0;
+  }
+
+  .columns-3 [role="listitem"] > .event-homepage > .button-block > .button {
+    margin-top: auto;
+  }
+
+  /* the blog card's button sits on the card (it is placed after it in the page),
+     with room kept free for it below the text */
+  .columns-3 [role="listitem"] > .event-homepage-3 {
+    padding-bottom: 130px;
+  }
+
+  .columns-3 [role="listitem"] > .button-block.minus.animate-in {
+    position: absolute;
+    top: auto;
+    bottom: 26px;
+    left: 0;
+    right: 0;
+    margin-top: 0;
+  }
+}
