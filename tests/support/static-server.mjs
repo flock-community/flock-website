@@ -1,6 +1,5 @@
 // Minimal static server that mimics GitHub Pages URL resolution:
 //   /foo -> foo.html, /foo/ -> foo/index.html, unknown -> 404.html (status 404)
-// Extra (baseline only): /path?xxx_page=N -> path__page-N.html (Webflow CMS pagination)
 // Usage: node tests/support/static-server.mjs <rootDir> <port>
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -22,22 +21,17 @@ async function isFile(p) {
   try { return (await stat(p)).isFile(); } catch { return false; }
 }
 
-async function resolvePath(urlPath, search) {
+async function resolvePath(urlPath) {
   const p = normalize(decodeURIComponent(urlPath)).replace(/^(\.\.[/\\])+/, '');
   const base = join(root, p);
   if (!base.startsWith(root)) return null;
-  const pg = search && new URLSearchParams(search);
-  const pageParam = pg && [...pg].find(([k]) => /_page$/.test(k));
-  const candidates = [];
-  if (pageParam) candidates.push(`${base.replace(/\/$/, '')}__page-${pageParam[1]}.html`);
-  candidates.push(base, `${base}.html`, join(base, 'index.html'));
-  for (const c of candidates) if (await isFile(c)) return c;
+  for (const c of [base, `${base}.html`, join(base, 'index.html')]) if (await isFile(c)) return c;
   return null;
 }
 
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  let file = await resolvePath(url.pathname, url.search);
+  let file = await resolvePath(url.pathname);
   let status = 200;
   if (!file) { status = 404; file = join(root, '404.html'); }
   try {

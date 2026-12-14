@@ -1,4 +1,4 @@
-name: Parity tests
+name: Tests
 
 on:
   pull_request:
@@ -23,9 +23,7 @@ jobs:
           key: astro-images-${{ hashFiles('src/assets/images/**', 'src/lib/images.ts') }}
           restore-keys: astro-images-
       - run: npx playwright install --with-deps chromium
-      # Visual parity (screenshots) is not run in CI: slow and sensitive to the runner's
-      # rendering. Run it locally with `npm run test:visual`.
-      - run: npx playwright test behaviour a11y
+      - run: npx playwright test
         env:
           CI: true
       - uses: actions/upload-artifact@v4

@@ -88,37 +88,28 @@ single stylesheet. Add a new file to the `@import` list in `src/styles/site.css`
 
 ## Tests
 
-The rebuild was developed test-first against a scrape of the original Webflow site (`scraped/`).
-Playwright compares the built site (`_site`, port 8080) with the scrape (port 8081) for every page:
+Playwright builds the production site, serves `_site` on port 8080 and runs two suites on it:
 
-- **content**: headings, text, links, images and embeds must match
-- **visual**: full-page screenshots at 1440/991/767/479px must differ by less than 0.5% of pixels.
-  Photos are re-encoded (WebP, other sizes), so pixels inside a photo on both sites are not
-  compared and photo heights are rounded the same way on both sites; videos, YouTube embeds and
-  marquees are masked
-- **behaviour**: menu, carousels, lightbox, pop-ups, load more, animations. Each test also runs
-  against the original, so the test itself is checked.
-- **a11y** (rebuild only): main landmark, heading order, link names, alt texts, image/video
-  sizes, optimized and not oversized images. The intended differences from the original
-  (accessibility fixes) are listed in `tests/support/a11y-fixes.mjs`.
+- **behaviour**: menu, carousels, lightbox, pop-ups, load more, animations, analytics loading,
+  click-to-play YouTube videos.
+- **a11y**: on every page (the `.astro` pages plus one per case, `tests/support/pages.mjs`): main
+  landmark, heading order, link names, alt texts, image/video sizes, optimized and not oversized
+  images.
+
+External requests (analytics, YouTube, …) are blocked, so the tests run offline.
 
 ```sh
 npm test                           # everything (builds the production site first)
-npm run test:visual                # one suite
+npm run test:a11y                  # one suite
 PAGES_FILTER=netwerk npm test      # one page
-SITE=candidate npm run test:behaviour
+SKIP_BUILD=1 npm test              # reuse the current _site
 ```
 
-CI (`.github/workflows/test.yml`) runs the behaviour and a11y suites on every push and pull
-request; `main` requires it to pass before a pull request can be merged. The content and visual
-parity suites are local only: the site owner changes content on purpose, so they no longer match
-the scrape. (The visual suite is also slow, and screenshots on CI runners vary too much.)
+CI (`.github/workflows/test.yml`) runs both suites on every push and pull request; `main` requires
+it to pass before a pull request can be merged.
 
-`tests/support/dead-content.mjs` lists markup in the original that is never visible (dead
-Webflow leftovers). It is removed from the scrape before comparing.
-
-Once the site has diverged on purpose (new content), the parity tests no longer apply as-is. Re-run
-`npm run scrape` to compare against the live site, or retire the content and visual suites.
+`scripts/probe.mjs <url> [width]` opens a page the way the tests do, prints console errors and
+failed requests and saves a full-page screenshot.
 
 ## Deployment
 
@@ -162,6 +153,11 @@ the custom domain in Settings → Pages, and point DNS at GitHub Pages. Pages ar
 The site was first rebuilt with Eleventy and Nunjucks (up to commit `72c27ba`, formerly branch
 `eleventy-rewrite`). That commit also holds the one-off scripts (`scripts/migrate/`) that turned the
 scraped Webflow HTML into the content collections.
+
+The rebuild was developed test-first against a scrape of the original Webflow site: content and
+visual (screenshot) parity suites, behaviour tests that also ran against the original, and dev
+helpers for comparing the two. They were removed once the rebuild was done; the last commit that
+has them (and `scraped/`) is `1d050ad`.
 
 ## Working with Claude Code
 

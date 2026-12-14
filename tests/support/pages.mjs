@@ -1,20 +1,23 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const manifest = JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', 'scraped', 'manifest.json'), 'utf8'));
+const SRC = join(import.meta.dirname, '..', '..', 'src');
+const names = (dir, ext) => readdirSync(join(SRC, dir)).filter((f) => f.endsWith(ext)).map((f) => f.slice(0, -ext.length));
 
-/** All page paths of the original site (CMS pagination variants excluded). */
-export const PAGES = Object.keys(manifest.pages).filter((p) => !p.includes('?')).sort();
+/** All page paths: the .astro pages in src/pages plus one page per case. */
+export const PAGES = [
+  ...names('pages', '.astro').map((n) => (n === 'index' ? '/' : `/${n}`)),
+  ...names('content/cases', '.md').map((n) => `/cases/${n}`),
+].sort();
 
-/** Optional filter for the TDD loop: PAGES_FILTER=cases npx playwright test */
+/** Optional filter: PAGES_FILTER=cases npx playwright test */
 export const SELECTED_PAGES = process.env.PAGES_FILTER
   ? PAGES.filter((p) => p.includes(process.env.PAGES_FILTER))
   : PAGES;
 
-export const BASELINE = 'http://localhost:8081';
 export const CANDIDATE = process.env.CANDIDATE_URL || 'http://localhost:8080';
 
-/** Webflow breakpoints */
+/** Breakpoints of the CSS (desktop-first) */
 export const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
   tablet: { width: 991, height: 1000 },
