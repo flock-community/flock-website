@@ -157,6 +157,6 @@ the custom domain in Settings → Pages, and point DNS at GitHub Pages. Pages ar
 
 ## History
 
-The site was first rebuilt with Eleventy and Nunjucks (branch `eleventy-rewrite`). That branch
-also holds the one-off scripts (`scripts/migrate/`) that turned the scraped Webflow HTML into the
-content collections.
+The site was first rebuilt with Eleventy and Nunjucks (up to commit `72c27ba`, formerly branch
+`eleventy-rewrite`). That commit also holds the one-off scripts (`scripts/migrate/`) that turned the
+scraped Webflow HTML into the content collections.
