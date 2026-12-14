@@ -1,5 +1,5 @@
 {
-  "name": "flock-community-web",
+  "name": "flock-website",
   "version": "1.0.0",
   "scripts": {
     "build": "astro build",
