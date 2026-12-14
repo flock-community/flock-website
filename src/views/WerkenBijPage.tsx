@@ -8,12 +8,11 @@ import YouTube from '../components/YouTube';
 
 type Props = {
   team: Person[];
-  mobileTeam: Person[];
   gallery: Slide[];
   featuredCases: Case[];
 };
 
-export default function WerkenBijPage({ team, mobileTeam, gallery, featuredCases }: Props) {
+export default function WerkenBijPage({ team, gallery, featuredCases }: Props) {
   return (
     <>
       <section className="section werken-bij">
@@ -43,7 +42,7 @@ export default function WerkenBijPage({ team, mobileTeam, gallery, featuredCases
             </div>
           </div>
           <div className="team_wrapper-werken-bij animate-in">
-            <Team team={team} mobile={mobileTeam} />
+            <Team team={team} />
           </div>
           <div className="wf-container small">
             <div className="join">

@@ -19,17 +19,6 @@
   text-align: center;
 }
 
-.margin-bottom_m {
-  margin-bottom: 25px;
-}
-
-.rotated {
-  padding-top: 25px;
-  padding-bottom: 25px;
-  overflow: hidden;
-  transform: scale(1.05)rotate(4.7deg);
-}
-
 .hide {
   display: none;
 }
@@ -80,9 +69,6 @@
 }
 
 @media screen and (max-width: 479px) {
-  .text-centered.margin-bottom_m.animate-in.larger {
-      font-size: 16px;
-    }
 
   .text-centered.margin-bottom.animate-in {
       font-size: 35px;
@@ -95,10 +81,6 @@
   .wf-justify-center {
       text-align: left;
       align-self: center;
-    }
-
-  .wf-text-left.margin-bottom_m.animate-in.larger {
-      font-size: 16px;
     }
 
   .wf-text-left.margin-bottom.animate-in {

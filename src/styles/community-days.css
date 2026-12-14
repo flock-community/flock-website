@@ -1,29 +1,5 @@
 /* community-days */
 
-.quote-wrapper {
-  opacity: 1;
-  -webkit-text-fill-color: inherit;
-  background-color: #0000;
-  background-image: url("/assets/images/63dd2997dd65ed64d9f10cfd_FLOCK-kleurensessie-2023-27.webp");
-  background-position: 20% 35%;
-  background-size: cover;
-  background-clip: border-box;
-  border-radius: 17px;
-  justify-content: center;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 75px 25px;
-  display: flex;
-}
-
-.cap-head {
-  color: var(--color-green);
-  letter-spacing: .6px;
-  text-transform: uppercase;
-  margin-bottom: 0;
-  font-weight: 700;
-}
-
 .quote {
   text-align: left;
   font-family: Technasans, sans-serif;
@@ -103,14 +79,6 @@
   flex: 0 auto;
   width: 50%;
   padding-right: 35px;
-}
-
-.quote-max-width {
-  max-width: 380px;
-}
-
-.quote-div.animate-in {
-  align-self: center;
 }
 
 .vacatures {
@@ -305,16 +273,8 @@
 }
 
 @media screen and (max-width: 479px) {
-  .quote-wrapper {
-      flex-direction: column;
-      align-items: center;
-    }
 
   .quote {
-      text-align: center;
-    }
-
-  .quote-div {
       text-align: center;
     }
 

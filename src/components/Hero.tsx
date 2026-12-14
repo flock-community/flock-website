@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
+import { cn } from '../lib/cn';
 import { containerClass } from './Container';
 
-/** Page title: big, centered; fades and grows in on page load */
-export function HeroTitle({ children, className = 'motion-safe:animate-hero-in' }: { children: ReactNode; className?: string }) {
-  return <h1 className={`mx-auto mb-5 text-center text-[5vw]/[90%] font-normal text-white max-lg:text-[9vw] max-sm:text-[11vw] ${className}`}>{children}</h1>;
+/** Page title: big, centered; fades and grows in on page load (`className` may replace the
+    animation) */
+export function HeroTitle({ children, className }: { children: ReactNode; className?: string }) {
+  return <h1 className={cn('mx-auto mb-5 text-center text-[5vw]/[90%] font-normal text-white max-lg:text-[9vw] max-sm:text-[11vw] motion-safe:animate-hero-in', className)}>{children}</h1>;
 }
 
 /** Top of a page: the title, an intro below it, then `children`. Place inside

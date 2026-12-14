@@ -7,8 +7,6 @@ import { DESCRIPTION_CONSULTANTS } from '../data/meta';
 
 const people = await getPeople();
 
-/** team faces shown on small screens (ids in src/content/people) */
-const MOBILE_TEAM = ['vincent-de-bruijn', 'angelo-groot', 'kasper-peulen', 'tom-westerhuis', 'goffert-van-gool', 'florian-putker', 'julius-van-dis', 'sjors-engels'];
 /** id in src/content/videos */
 const FEATURED_VIDEO = '2022-10-18-how-why-we-started-a-new-company';
 /** id in src/content/cases */
@@ -34,7 +32,6 @@ const EVENT: FeaturedEvent = {
   title="Home - FLOCK. Community Software Engineering"
   description={DESCRIPTION_CONSULTANTS}
   og={{ title: 'FLOCK. Community Software Consulting', image: '/assets/images/63dbd1aadb6f388e5b3267ce_flock-samengestelde-groepsfoto-4mb.png' }}
-  pageLoad="home"
   pageTag={{
     links: [
       { label: 'Community Days', url: '/flock-community-days', color: '#0ae6ab' },
@@ -45,7 +42,6 @@ const EVENT: FeaturedEvent = {
 >
   <HomePage
     team={await getTeam()}
-    mobileTeam={byIds(people, MOBILE_TEAM)}
     clients={await getOrganisations('client')}
     video={byIds(await getVideos(), [FEATURED_VIDEO])[0]}
     quote={QUOTE}

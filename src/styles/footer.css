@@ -19,22 +19,6 @@
   overflow: hidden;
 }
 
-.marque {
-  background-color: #1f2828;
-  align-items: center;
-  width: 1000vw;
-  margin-top: 8px;
-  padding-top: 20px;
-  padding-bottom: 20px;
-  display: flex;
-}
-
-.marque.clients {
-  background-color: var(--color-yellow);
-  padding-top: 20px;
-  padding-bottom: 20px;
-}
-
 .contact {
   text-align: center;
   flex-direction: column;
@@ -71,24 +55,11 @@
       display: inline-block;
       overflow: hidden;
     }
-
-  .marque {
-      padding-top: 0;
-      padding-bottom: 0;
-    }
 }
 
 @media screen and (max-width: 479px) {
   .footer {
       margin-top: 0;
-    }
-
-  .marque {
-      display: none;
-    }
-
-  .marque.clients {
-      display: flex;
     }
 
   .social {

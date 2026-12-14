@@ -4,7 +4,7 @@ import Container from '../components/Container';
 import { HeroIntro } from '../components/Hero';
 import HeroVideo from '../components/HeroVideo';
 import Img from '../components/Img';
-import Section from '../components/Section';
+import Section, { SectionTitle } from '../components/Section';
 import TechIcons from '../components/TechIcons';
 
 /** A case page; `body` is the rendered markdown, `others` the "Andere cases" */
@@ -32,7 +32,7 @@ export default function CasePage({ item, body, others }: { item: Case; body: str
       </Section>
       <Section className="pt-0 max-lg:pt-0 max-sm:pt-0">
         <Container>
-          <h2 className="mt-5 text-center max-sm:leading-[31px]" data-reveal="">Andere cases</h2>
+          <SectionTitle>Andere cases</SectionTitle>
           <div role="list" className="relative flex w-full flex-wrap max-lg:static max-lg:justify-center">
             {others.map((other) => <CaseCard key={other.id} item={other} />)}
           </div>

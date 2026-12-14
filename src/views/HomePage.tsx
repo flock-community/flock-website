@@ -1,8 +1,12 @@
 import type { Case, Organisation, Person, Post, Video } from '../lib/content';
 import Button, { type ButtonVariant } from '../components/Button';
+import Container, { containerClass } from '../components/Container';
+import ContentCard, { CardThumbnail } from '../components/ContentCard';
+import { HeroTitle } from '../components/Hero';
 import HeroVideo, { SLOMO_REVERSE } from '../components/HeroVideo';
 import { FeaturedCaseCard, FeaturedEventCard, LatestPostCard, type FeaturedEvent } from '../components/HomeCards';
 import Img from '../components/Img';
+import Section, { SectionTitle } from '../components/Section';
 import Team from '../components/Team';
 import VideoCard from '../components/VideoCard';
 
@@ -10,7 +14,6 @@ export type Quote = { text: string; source: string; author: Person; role: string
 
 type Props = {
   team: Person[];
-  mobileTeam: Person[];
   clients: Organisation[];
   video: Video;
   quote: Quote;
@@ -19,36 +22,42 @@ type Props = {
   latestPost: Post;
 };
 
-type Pillar = { tag: string; tagClass: string; title: string; image: string; sizes: string; text: React.ReactNode; href: string; button: string; buttonVariant: ButtonVariant; childClass: string };
+type Pillar = { tag: string; tagColor: 'green' | 'yellow' | 'cyan'; title: string; image: string; text: React.ReactNode; href: string; button: string; buttonVariant: ButtonVariant };
 
 const PILLARS: Pillar[] = [
   {
-    tag: 'Software engineering', tagClass: 'tag green page', title: 'de beste consultants',
-    image: '/assets/images/67054efed4a642937dfa8bcd_22.png', sizes: '(max-width: 991px) 80vw, 24vw',
+    tag: 'Software engineering', tagColor: 'green', title: 'de beste consultants',
+    image: '/assets/images/67054efed4a642937dfa8bcd_22.png',
     text: 'Onze consultants zijn ook ervaren engineers. Super slim, enthousiast en uitstekend in communicatie - en wie zegt dat perfectie niet bestaat?',
-    href: '/over-ons', button: 'Over Flock.', buttonVariant: 'green', childClass: 'flexbox-child',
+    href: '/over-ons', button: 'Over Flock.', buttonVariant: 'green',
   },
   {
-    tag: 'Community', tagClass: 'tag yellow page', title: 'unieke community ',
-    image: '/assets/images/670550ab9ff0f3caaf3a44e9_Elisabeth Van Lent Photography - Flock Community-36.jpg', sizes: '(max-width: 991px) 80vw, 24vw',
+    tag: 'Community', tagColor: 'yellow', title: 'unieke community ',
+    image: '/assets/images/670550ab9ff0f3caaf3a44e9_Elisabeth Van Lent Photography - Flock Community-36.jpg',
     text: 'Flock. software engineering consultants, klanten en partners vormen samen de Flock. Community: een ecosysteem waar de wildste ideeën werkelijkheid worden.',
-    href: '/events', button: 'Onze events', buttonVariant: 'yellow', childClass: 'flexbox-child _33',
+    href: '/events', button: 'Onze events', buttonVariant: 'yellow',
   },
   {
-    tag: 'Klanten', tagClass: 'tag page', title: 'echt betrokken ',
-    image: '/assets/images/670550e1b4d36ab8f4b11b6f_Elisabeth Van Lent Photography - Flock Community-27.jpg', sizes: '(max-width: 991px) 80vw, 24vw',
+    tag: 'Klanten', tagColor: 'cyan', title: 'echt betrokken ',
+    image: '/assets/images/670550e1b4d36ab8f4b11b6f_Elisabeth Van Lent Photography - Flock Community-27.jpg',
     text: <>Ons doel is niet <em>meer</em>, maar <em>beter</em>: in nauwe samenwerking met onze klanten bedenken wij altijd de optimale oplossingen. We gaan samen voor het beste resultaat.</>,
-    href: '/cases', button: 'Onze cases', buttonVariant: 'cyan', childClass: 'flexbox-child _33',
+    href: '/cases', button: 'Onze cases', buttonVariant: 'cyan',
   },
 ];
+// the first column takes what the other two leave
+const PILLAR_COLUMN = ['flex-1 max-sm:w-full max-sm:flex-none', 'w-[33%] flex-none max-lg:w-full', 'w-[33%] flex-none max-lg:w-full'];
 
-const LINE = <img src="/assets/images/60e2a666df8a0c1bfc443430_line.svg" loading="lazy" alt="" className="_100-width" />;
+const LINE = <img src="/assets/images/60e2a666df8a0c1bfc443430_line.svg" loading="lazy" alt="" className="flex w-full" />;
 
 /** Client logos; rendered twice so the marquee loops seamlessly */
 function ClientLogos({ clients }: { clients: Organisation[] }) {
   return (
-    <div role="list" className="collection-list">
-      {clients.map((org) => <div key={org.id} role="listitem" className="collection-item"><Img src={org.data.logo} className="image" sizes="(max-width: 991px) 110px, 12vw" /></div>)}
+    <div role="list" className="flex h-30 w-[117vw] text-[0px] max-sm:w-[250vw]">
+      {clients.map((org) => (
+        <div key={org.id} role="listitem" className="mx-2.5 flex flex-1 items-center justify-center max-md:px-5 max-sm:relative">
+          <Img src={org.data.logo} className="w-56 max-lg:w-40 max-md:w-50 max-sm:w-[250px]" sizes="(max-width: 991px) 110px, 12vw" />
+        </div>
+      ))}
     </div>
   );
 }
@@ -65,91 +74,84 @@ function Column({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function HomePage({ team, mobileTeam, clients, video, quote, event, featuredCase, latestPost }: Props) {
+export default function HomePage({ team, clients, video, quote, event, featuredCase, latestPost }: Props) {
   return (
     <>
-      <header className="header">
+      <header className="relative flex overflow-hidden bg-[#000] px-[25px] pt-45 pb-40 max-lg:pt-52.5 max-lg:pb-35 max-md:pt-50 max-md:pb-25 max-sm:pt-56.5 max-sm:pb-16">
         <HeroVideo src={SLOMO_REVERSE} />
-        <div className="wf-container flex-centered">
-          <h1 className="hero-title">Fly HigH <br />with The Flock.<br /></h1>
-          <Team team={team} mobile={mobileTeam} />
-          <div className="sub_wrapper">
-            <p className="hero-paragraph home">Wat AI niet kan, doen wij wel: luisteren, echt begrijpen, adviseren. Wij zijn een community van software engineering consultants. We bouwen niet alleen - wij denken mee over strategie, architectuur en implementatie. Flock.: elkaar inspireren, risico’s durven nemen en samen steeds (nog) beter worden.</p>
-            <a href="/over-ons" className="button">Meer over Flock</a>
+        <div className={containerClass('wide', false, '-mt-19.5 text-left max-md:-mt-15.5')}>
+          <HeroTitle className="[--rise-from:40px] motion-safe:animate-rise-in">Fly HigH <br />with The Flock.<br /></HeroTitle>
+          <Team team={team} className="motion-safe:animate-rise-in" />
+          <div className="-mt-12 flex flex-col items-center max-lg:pt-12.5">
+            <p className="mt-5 mb-7.5 max-w-125 text-center text-[17px] max-lg:mb-2.5 motion-safe:animate-rise-in-slow">Wat AI niet kan, doen wij wel: luisteren, echt begrijpen, adviseren. Wij zijn een community van software engineering consultants. We bouwen niet alleen - wij denken mee over strategie, architectuur en implementatie. Flock.: elkaar inspireren, risico’s durven nemen en samen steeds (nog) beter worden.</p>
+            <Button href="/over-ons" label="Meer over Flock" className="mt-10 motion-safe:animate-rise-in-slow" />
           </div>
         </div>
       </header>
-      <section className="section light pattern">
-        <div className="wf-container">
-          <h2 className="text-centered animate-in">Dit is Flock.</h2>
-          <div className="flexbox-content_parent com-days">
-            {PILLARS.map((p) => (
-              <div key={p.tag} className={p.childClass}>
-                <div className="content animate-in">
-                  <div className="box_tag-top">
-                    <div className={p.tagClass}>{p.tag}</div>
-                  </div>
-                  <div className="box box-dark">
-                    <h3 className="text-centered">{p.title}</h3>
-                    <div className="thumbnail-image_parent-small"><Img src={p.image} alt="Alt Text" className="image_cover" sizes={p.sizes} /></div>
-                    <p className="text-centered larger">{p.text}<br /></p>
-                  </div>
-                  <div className="box_button-footer"><Button href={p.href} variant={p.buttonVariant} className="min-h-[45px] self-auto" label={p.button} /></div>
-                </div>
+      <Section variant="light" className="block bg-pattern bg-auto max-lg:block">
+        <Container>
+          <SectionTitle>Dit is Flock.</SectionTitle>
+          <div role="list" className="relative z-4 flex w-full flex-wrap max-lg:static max-lg:grid max-lg:grid-cols-1 max-lg:gap-4 max-md:gap-0">
+            {PILLARS.map((p, i) => (
+              <div key={p.tag} role="listitem" className={`flex flex-col items-start ${PILLAR_COLUMN[i]}`}>
+                <ContentCard
+                  tag={p.tag}
+                  tagColor={p.tagColor}
+                  dark
+                  footer={<Button href={p.href} variant={p.buttonVariant} className="min-h-[45px] self-auto" label={p.button} />}
+                >
+                  <h3 className="mx-auto text-center">{p.title}</h3>
+                  <CardThumbnail src={p.image} alt="" sizes="(max-width: 991px) 80vw, 24vw" />
+                  <p className="relative mx-auto text-left text-body">{p.text}<br /></p>
+                </ContentCard>
               </div>
             ))}
           </div>
-        </div>
-      </section>
-      <div className="clients-section rotated">
-        <div className="marque clients">
-          <div className="collection-list-wrapper-2">
-            <ClientLogos clients={clients} />
-          </div>
-          <div>
-            <ClientLogos clients={clients} />
-          </div>
+        </Container>
+      </Section>
+      {/* hidden below 992px, as on the old site (where a float squeezed it to zero width) */}
+      <div className="mt-32.5 overflow-hidden py-[25px] max-lg:hidden">
+        <div className="mt-2 flex w-[1000vw] items-center bg-yellow py-5 [--marquee-distance:-100vw] motion-safe:animate-marquee" data-marquee="">
+          <ClientLogos clients={clients} />
+          <ClientLogos clients={clients} />
         </div>
       </div>
-      <section className="section no-padding-bottom no-padding-sides">
-        <div className="wf-container margin">
-          <h2 className="text-centered animate-in">What&#x27;s Happening @ Flock.</h2>
-          <p className="text-centered margin-bottom_m animate-in larger"><a href="https://www.linkedin.com/company/flockcommunity/?viewAsMember=true" target="_blank" className="link-3">Volg onze nieuwe updates</a></p>
-        </div>
+      <Section variant="flush">
+        <Container overlap>
+          <SectionTitle>What&#x27;s Happening @ Flock.</SectionTitle>
+          <p className="mx-auto mt-5 mb-[25px] text-left text-[17px] max-sm:text-[16px]/[31px]" data-reveal="">
+            <a href="https://www.linkedin.com/company/flockcommunity/?viewAsMember=true" target="_blank" className="flex justify-center">Volg onze nieuwe updates</a>
+          </p>
+        </Container>
         {LINE}
-        <div className="wf-container">
-          <div className="wf-container small margin">
-            <div className="_100-width">
-              <div role="list" className="_100-width">
-                <div role="listitem" className="_100-width"><VideoCard video={video} alwaysDescription /></div>
+        <Container>
+          <Container size="small" overlap>
+            {/* two flex levels: the card's h-full then includes its top margin (as before) */}
+            <div className="flex w-full flex-wrap justify-center">
+              <div className="flex w-full flex-wrap"><VideoCard video={video} alwaysDescription /></div>
+            </div>
+          </Container>
+        </Container>
+      </Section>
+      <Section variant="flush">
+        {LINE}
+        <Container>
+          <div className="mx-auto mt-5 flex justify-center rounded-[17px] bg-[url(/assets/images/63dd2997dd65ed64d9f10cfd_FLOCK-kleurensessie-2023-27.webp)] bg-cover bg-position-[20%_35%] px-[25px] py-[75px] text-center max-sm:flex-col max-sm:items-center" data-reveal="">
+            <div className="mt-5 mr-5 size-41 flex-none rounded-full border border-grey-500 p-[5px] max-sm:mr-0 max-sm:mb-2.5" data-reveal="">
+              <Img src={quote.author.data.photo} className="size-full rounded-full object-cover" sizes="152px" />
+            </div>
+            <div className="mt-5 self-center" data-reveal="">
+              <p className="relative max-w-95 text-left font-display text-body leading-[31px]">{quote.text}</p>
+              <p className="relative mb-0 text-left text-body font-bold tracking-[.6px] uppercase">{quote.source}</p>
+              <div className="flex items-center">
+                <img src="/assets/images/60e2a82e7616f6b5b273b9f9_small-line.svg" loading="lazy" alt="" className="mr-2.5 mb-[3px] max-sm:hidden" />
+                <p className="relative text-left text-body">{`${quote.author.data.name} - ${quote.role}`}</p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-      <section className="section no-padding-bottom no-padding-sides">
+        </Container>
         {LINE}
-        <div className="wf-container">
-          <div className="collection-list-wrapper-3">
-            <div role="list">
-              <div role="listitem" className="quote-wrapper animate-in">
-                <div className="head-wrapper_onpage animate-in"><Img src={quote.author.data.photo} className="head-img" sizes="152px" /></div>
-                <div className="quote-div animate-in">
-                  <div className="quote-max-width">
-                    <p className="quote">{quote.text}</p>
-                  </div>
-                  <p className="cap-head">{quote.source}</p>
-                  <div className="flex-wrapper">
-                    <img src="/assets/images/60e2a82e7616f6b5b273b9f9_small-line.svg" loading="lazy" alt="" className="small-line" />
-                    <p>{`${quote.author.data.name} - ${quote.role}`}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        {LINE}
-      </section>
+      </Section>
       <section className="section">
         <div className="wf-columns-3">
           <Column><FeaturedEventCard event={event} /></Column>

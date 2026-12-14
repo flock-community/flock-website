@@ -24,25 +24,9 @@
   padding-bottom: 0;
 }
 
-.section.no-padding-sides {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
-  display: block;
-}
-
 .section.werken-bij {
   background-color: #000;
   padding: 200px 40px 55px;
-}
-
-.section.no-padding-bottom {
-  padding-bottom: 0;
-}
-
-.section.no-padding-bottom.no-padding-sides {
-  justify-content: center;
-  display: block;
 }
 
 .section.klanten-cases {
@@ -328,25 +312,9 @@
   padding-top: 176px;
 }
 
-.section-com-days_sum.no-padding-sides {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
-  display: block;
-}
-
 .section-com-days_sum.werken-bij {
   background-color: #000;
   padding: 200px 40px 55px;
-}
-
-.section-com-days_sum.no-padding-bottom {
-  padding-bottom: 0;
-}
-
-.section-com-days_sum.no-padding-bottom.no-padding-sides {
-  justify-content: center;
-  display: block;
 }
 
 .section-com-days_edition {
@@ -378,25 +346,9 @@
   padding-bottom: 0;
 }
 
-.section-com-days_edition.no-padding-sides {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
-  display: block;
-}
-
 .section-com-days_edition.werken-bij {
   background-color: #000;
   padding: 200px 40px 55px;
-}
-
-.section-com-days_edition.no-padding-bottom {
-  padding-bottom: 0;
-}
-
-.section-com-days_edition.no-padding-bottom.no-padding-sides {
-  justify-content: center;
-  display: block;
 }
 
 .section-partners-logos {
@@ -430,25 +382,9 @@
   padding-bottom: 0;
 }
 
-.section-partners-logos.no-padding-sides {
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
-  display: block;
-}
-
 .section-partners-logos.werken-bij {
   background-color: #000;
   padding: 200px 40px 55px;
-}
-
-.section-partners-logos.no-padding-bottom {
-  padding-bottom: 0;
-}
-
-.section-partners-logos.no-padding-bottom.no-padding-sides {
-  justify-content: center;
-  display: block;
 }
 
 .pattern-dark-lines {
@@ -480,14 +416,6 @@
       align-items: center;
       display: block;
       position: sticky;
-    }
-
-  .section.no-padding-sides {
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: flex-start;
-      padding-right: 12px;
-      display: block;
     }
 
   .section.klanten-cases {
@@ -646,14 +574,6 @@
       display: block;
     }
 
-  .section-com-days_sum.no-padding-sides {
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: flex-start;
-      padding-right: 12px;
-      display: block;
-    }
-
   .section-com-days_edition {
       flex-direction: row;
       padding: 64px 40px;
@@ -673,14 +593,6 @@
       position: sticky;
     }
 
-  .section-com-days_edition.no-padding-sides {
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: flex-start;
-      padding-right: 12px;
-      display: block;
-    }
-
   .section-partners-logos {
       flex-direction: row;
       padding: 64px 40px;
@@ -694,14 +606,6 @@
       align-items: center;
       display: block;
       position: sticky;
-    }
-
-  .section-partners-logos.no-padding-sides {
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: flex-start;
-      padding-right: 12px;
-      display: block;
     }
 }
 
@@ -802,21 +706,10 @@
       padding-top: 32px;
     }
 
-  .section.no-padding-sides {
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
-      display: flex;
-    }
-
   .section.werken-bij {
       padding-bottom: 0;
       padding-left: 24px;
       padding-right: 24px;
-    }
-
-  .section.no-padding-bottom.no-padding-sides {
-      padding-left: 12px;
     }
 
   .wf-container.flex-centered,
@@ -917,13 +810,6 @@
       padding-top: 32px;
     }
 
-  .section-com-days_sum.no-padding-sides {
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
-      display: flex;
-    }
-
   .section-com-days_sum.werken-bij {
       padding-bottom: 0;
       padding-left: 24px;
@@ -940,13 +826,6 @@
       padding-top: 32px;
     }
 
-  .section-com-days_edition.no-padding-sides {
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
-      display: flex;
-    }
-
   .section-com-days_edition.werken-bij {
       padding-bottom: 0;
       padding-left: 24px;
@@ -961,13 +840,6 @@
   .section-partners-logos.light,
   .section-partners-logos.light.pattern {
       padding-top: 32px;
-    }
-
-  .section-partners-logos.no-padding-sides {
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
-      display: flex;
     }
 
   .section-partners-logos.werken-bij {

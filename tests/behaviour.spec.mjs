@@ -153,7 +153,7 @@ test.describe('behaviour', () => {
 
   test('team cards on werken-bij are shuffled and limited to 7', async ({ page }) => {
     await preparePage(page, `${base}/werken-bij`, VIEWPORTS.desktop);
-    await expect(page.locator('.hero-team_collection-item')).toHaveCount(7);
+    await expect(page.locator('[data-team-shuffle] > *')).toHaveCount(7);
   });
 
   test('Google Analytics and Userback are installed', async ({ page }) => {

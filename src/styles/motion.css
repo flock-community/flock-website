@@ -18,10 +18,6 @@
   from { transform: scale(.87); }
 }
 
-@keyframes rise-in {
-  from { transform: translateY(var(--rise-from, 60px)); }
-}
-
 @keyframes marquee {
   to { transform: translateX(var(--marquee-distance)); }
 }
@@ -49,35 +45,5 @@
     animation: fade-in 2s ease-out backwards, grow-in 2s ease-out backwards;
   }
 
-  [data-page-load="hero"] .sub_wrapper {
-    animation: fade-in 2s ease-out .5s backwards;
-  }
-
-  /* "homepage_load" */
-  [data-page-load="home"] .header .hero-title {
-    --rise-from: 40px;
-    animation: fade-in 2s ease-out backwards, rise-in 3s ease-out backwards;
-  }
-
-  [data-page-load="home"] .header .team {
-    animation: fade-in 2s linear backwards, rise-in 3s ease-out backwards;
-  }
-
-  [data-page-load="home"] .header .hero-paragraph {
-    animation: fade-in 3s ease-out backwards, rise-in 3s ease-out backwards;
-  }
-
-  [data-page-load="home"] .header .button {
-    animation: fade-in 3s linear backwards, rise-in 3s ease-out backwards;
-  }
-
   /* "Endless loop" marquees */
-  .marque {
-    --marquee-distance: -150vw;
-    animation: marquee 35s linear infinite;
-  }
-
-  .marque.clients {
-    --marquee-distance: -100vw;
-  }
 }
