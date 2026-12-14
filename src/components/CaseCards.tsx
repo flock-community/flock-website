@@ -3,6 +3,7 @@ import { caseUrl } from '../lib/content';
 import Button from './Button';
 import Img from './Img';
 import TechIcons from './TechIcons';
+import { Tag, TagStrip } from './BoxTag';
 
 /** Compact case card ("Andere cases" under a case page) */
 export function CaseCard({ item }: { item: Case }) {
@@ -55,20 +56,18 @@ export function CaseItem({ item }: { item: Case }) {
   const { title, technologies, thumbnail, color, summary, intro } = item.data;
   const url = caseUrl(item);
   return (
-    <div role="listitem" className="case-item animate-in">
-      <div className="box-top">
-        <div style={color ? { color } : undefined} className="boxtag-long">Case</div>
-      </div>
-      <div className="plateau">
-        <a href={url} className="case_image cases-page">
-          <Img src={thumbnail} alt={title} className="image_full-width--contain cases-page" sizes="(max-width: 767px) 83vw, (max-width: 991px) 75vw, 49vw" />
+    <div role="listitem" className="mt-5 mb-10 text-center" data-reveal="">
+      <TagStrip><Tag style={color ? { color } : undefined}>Case</Tag></TagStrip>
+      <div className="flex flex-1 gap-13.5 border border-grey-800 bg-surface p-13.5 max-lg:flex-col max-lg:items-start max-lg:gap-2.5 max-md:p-6 max-sm:gap-5">
+        <a href={url} className="relative inline-block max-w-full">
+          <Img src={thumbnail} alt={title} className="size-full max-w-185 object-cover" sizes="(max-width: 767px) 83vw, (max-width: 991px) 75vw, 49vw" />
         </a>
-        <div className="case-intro">
-          <a href={url} className="full-height"><h3 className="text-style-left">{title}</h3><p className="larger">{summary || intro}</p></a>
-          <div className="technologien">
+        <div className="flex w-2/5 flex-col items-start justify-between max-lg:w-full">
+          <a href={url} className="inline-block h-full max-w-full no-underline"><h3 className="text-left">{title}</h3><p className="relative text-left text-body">{summary || intro}</p></a>
+          <div className="mb-6 flex h-full flex-col justify-end max-lg:mb-0">
             <h4>Technologieën</h4>
-            <div className="_100-width">
-              <TechIcons ids={technologies} className="technologie-icon_wrapper" />
+            <div className="flex w-full flex-wrap justify-center">
+              <TechIcons ids={technologies} className="max-sm:mb-5" />
             </div>
           </div>
           <Button href={url} color={color} variant="green" className="mt-10 self-start max-sm:mx-0 max-sm:mt-0" label="Bekijk deze case" />

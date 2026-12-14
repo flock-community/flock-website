@@ -14,7 +14,7 @@ export default function HeroVideo({ src = SLOMO, className }: { src?: string; cl
   const video = `<video autoplay loop muted playsinline width="1920" height="1080"><source src="${src.replace(/&/g, '&amp;')}" type="video/mp4">Your browser does not support the video tag.</video>`;
   return (
     <div
-      className={cn('absolute inset-0 -order-1 -mb-19.5 flex flex-wrap content-start items-center justify-center overflow-hidden text-center opacity-47 max-lg:mb-0 max-md:mb-[437px]', className)}
+      className={cn('absolute inset-0 -order-1 -mb-19.5 flex self-center flex-wrap content-start items-center justify-center overflow-hidden text-center opacity-47 max-lg:mb-0 max-lg:h-full max-md:mb-[437px] max-md:pb-173.5 max-sm:pb-[749px]', className)}
       dangerouslySetInnerHTML={{ __html: video }}
     />
   );

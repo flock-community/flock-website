@@ -21,6 +21,11 @@ test.skip(!existsSync(BASELINE_DIR), 'no baseline: run `npm run baseline` first'
 async function screenshot(browser, url, viewport) {
   const page = await browser.newPage();
   await preparePage(page, url, viewport);
+  // masked videos hide their container's size, which crops the video: compare it separately
+  const videoBoxes = await page.evaluate(() => [...document.querySelectorAll('video')].map((v) => {
+    const r = v.parentElement.getBoundingClientRect();
+    return [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round).join(',');
+  }));
   const png = await page.screenshot({
     fullPage: true,
     animations: 'disabled',
@@ -29,7 +34,7 @@ async function screenshot(browser, url, viewport) {
     maskColor: '#ff00ff',
   });
   await page.close();
-  return PNG.sync.read(png);
+  return Object.assign(PNG.sync.read(png), { videoBoxes });
 }
 
 /** Copy img onto a canvas of size w×h, padding with opaque magenta (counts as diff). */
@@ -85,6 +90,7 @@ for (const path of SELECTED_PAGES) {
         await testInfo.attach('compare (baseline | current | diff)', { body: comparePng, contentType: 'image/png' });
       }
       expect.soft(b.height, 'page height').toBe(a.height);
+      expect.soft(b.videoBoxes, 'video containers (x,y,w,h)').toEqual(a.videoBoxes);
       expect(changed, `${changed} pixels (${(ratio * 100).toFixed(3)}%) differ${where}`).toBeLessThanOrEqual(MAX_DIFF_PIXELS);
     });
   }

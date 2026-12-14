@@ -46,7 +46,7 @@ export function FeaturedCaseCard({ item }: { item: Case }) {
         <div className="button-block">
           <div className="div-block-9">
             <div className="_100-width">
-              <TechIcons ids={technologies} className="technologie-icon_wrapper" />
+              <TechIcons ids={technologies} className="max-sm:mb-5" />
             </div>
           </div>
           <Button href={caseUrl(item)} variant="green" className="min-h-[45px] self-auto lg:mt-auto" label="Bekijk deze case" />

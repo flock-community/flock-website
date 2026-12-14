@@ -64,3 +64,11 @@
 @utility bg-pattern {
   background-image: url("/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg");
 }
+
+/* Body text in content blocks: 17px, 14px on small screens */
+@utility text-body {
+  font-size: 17px;
+  @variant max-md {
+    font-size: 14px;
+  }
+}
