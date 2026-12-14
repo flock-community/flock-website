@@ -119,26 +119,6 @@
   bottom: -2px;
 }
 
-.button-block {
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin-top: 25px;
-  margin-bottom: 25px;
-  display: flex;
-}
-
-.button-block.minus {
-  position: relative;
-  top: -50px;
-}
-
-.button-block.minus.animate-in {
-  margin-top: -116px;
-  padding-bottom: 0;
-}
-
 .arrow-icon {
   flex: none;
   justify-content: center;
@@ -231,15 +211,6 @@
 
   .button.speakers-pagination {
       margin-top: 20px;
-    }
-
-  .button-block {
-      margin-bottom: 0;
-    }
-
-  .button-block.minus.animate-in {
-      margin-top: -22px;
-      top: 0;
     }
 
   .button-copy {

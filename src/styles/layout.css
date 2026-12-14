@@ -228,21 +228,17 @@
 /* .wf-columns-2 / .wf-columns-3 were Webflow grid rows (.w-row); .column-3 / .col were
    columns (.w-col.w-col-4.w-col-stack) */
 .wf-columns-2::before,
-.wf-columns-2::after,
-.wf-columns-3::before,
-.wf-columns-3::after {
+.wf-columns-2::after {
   content: " ";
   grid-area: 1 / 1 / 2 / 2;
   display: table;
 }
 
-.wf-columns-2::after,
-.wf-columns-3::after {
+.wf-columns-2::after {
   clear: both;
 }
 
-.column-3,
-.col {
+.column-3 {
   float: left;
   width: 33.3333%;
   min-height: 1px;
@@ -268,12 +264,6 @@
   padding-left: 0;
   padding-right: 0;
   display: grid;
-}
-
-.wf-columns-3 {
-  padding-left: 60px;
-  padding-right: 60px;
-  display: flex;
 }
 
 .section-com-days_sum {
@@ -549,16 +539,6 @@
       display: none;
     }
 
-  .wf-columns-3 {
-      grid-column-gap: 40px;
-      grid-row-gap: 40px;
-      flex-flow: column;
-      max-width: 100%;
-      padding-left: 0;
-      padding-right: 0;
-      display: flex;
-    }
-
   .section-com-days_sum {
       flex-direction: row;
       padding: 64px 40px;
@@ -787,19 +767,6 @@
       left: 0;
     }
 
-  .div-block-9 {
-      align-self: flex-start;
-      margin-top: -20px;
-    }
-
-  .wf-columns-3 {
-      flex-direction: column;
-      align-items: center;
-      padding-left: 0;
-      padding-right: 0;
-      position: static;
-    }
-
   .section-com-days_sum {
       padding: 48px 24px;
       display: block;
@@ -850,8 +817,7 @@
 }
 
 @media screen and (max-width: 991px) {
-  .column-3,
-  .col {
+  .column-3 {
       width: 100%;
       left: auto;
       right: auto;

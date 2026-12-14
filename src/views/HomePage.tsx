@@ -4,7 +4,7 @@ import Container, { containerClass } from '../components/Container';
 import ContentCard, { CardThumbnail } from '../components/ContentCard';
 import { HeroTitle } from '../components/Hero';
 import HeroVideo, { SLOMO_REVERSE } from '../components/HeroVideo';
-import { FeaturedCaseCard, FeaturedEventCard, LatestPostCard, type FeaturedEvent } from '../components/HomeCards';
+import { FeaturedCaseCard, FeaturedEventCard, HomeCards, LatestPostCard, type FeaturedEvent } from '../components/HomeCards';
 import Img from '../components/Img';
 import Section, { SectionTitle } from '../components/Section';
 import Team from '../components/Team';
@@ -58,18 +58,6 @@ function ClientLogos({ clients }: { clients: Organisation[] }) {
           <Img src={org.data.logo} className="w-56 max-lg:w-40 max-md:w-50 max-sm:w-[250px]" sizes="(max-width: 991px) 110px, 12vw" />
         </div>
       ))}
-    </div>
-  );
-}
-
-function Column({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="col">
-      <div className="wf-container small margin">
-        <div className="_100-width animate-in">
-          <div role="list" className="_100-width">{children}</div>
-        </div>
-      </div>
     </div>
   );
 }
@@ -152,13 +140,13 @@ export default function HomePage({ team, clients, video, quote, event, featuredC
         </Container>
         {LINE}
       </Section>
-      <section className="section">
-        <div className="wf-columns-3">
-          <Column><FeaturedEventCard event={event} /></Column>
-          <Column><FeaturedCaseCard item={featuredCase} /></Column>
-          <Column><LatestPostCard post={latestPost} /></Column>
-        </div>
-      </section>
+      <Section>
+        <HomeCards>
+          <FeaturedEventCard event={event} />
+          <FeaturedCaseCard item={featuredCase} />
+          <LatestPostCard post={latestPost} />
+        </HomeCards>
+      </Section>
     </>
   );
 }

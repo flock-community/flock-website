@@ -20,6 +20,10 @@ const MASK = ['iframe', 'video', '[data-youtube]'];
 // Empty this list when the change is published (the new baseline then includes them).
 const INTENDED = {
   '/events @ mobile': 'the checkmark row uses the compact phone style, as on /cases',
+  '/ @ desktop': 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card',
+  '/ @ landscape': 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card',
+  '/ @ tablet': 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card',
+  '/ @ mobile': 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card',
 };
 // Pages whose scaled photos anti-alias a few hundred pixels differently at the same size and
 // position (one row at a photo's edge): a higher limit, by the start of the test id.
