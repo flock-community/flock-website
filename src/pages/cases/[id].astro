@@ -22,7 +22,7 @@ const others = cases.filter((other) => other.id !== item.id).slice(0, 3);
   metaTitle={c.metaTitle}
   description={description}
   og={{ title: c.title.trim(), description, image: c.ogImage || '' }}
-  pageTag={{ label: 'Case', class: 'page' }}
+  pageTag={{ label: 'Case', dark: true }}
 >
   <CasePage item={item} body={body} others={others} />
 </Page>

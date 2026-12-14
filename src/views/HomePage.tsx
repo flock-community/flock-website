@@ -1,5 +1,5 @@
 import type { Case, Organisation, Person, Post, Video } from '../lib/content';
-import Button from '../components/Button';
+import Button, { type ButtonVariant } from '../components/Button';
 import HeroVideo, { SLOMO_REVERSE } from '../components/HeroVideo';
 import { FeaturedCaseCard, FeaturedEventCard, LatestPostCard, type FeaturedEvent } from '../components/HomeCards';
 import Img from '../components/Img';
@@ -19,26 +19,26 @@ type Props = {
   latestPost: Post;
 };
 
-type Pillar = { tag: string; tagClass: string; title: string; image: string; sizes: string; text: React.ReactNode; href: string; button: string; buttonClass: string; childClass: string };
+type Pillar = { tag: string; tagClass: string; title: string; image: string; sizes: string; text: React.ReactNode; href: string; button: string; buttonVariant: ButtonVariant; childClass: string };
 
 const PILLARS: Pillar[] = [
   {
     tag: 'Software engineering', tagClass: 'tag green page', title: 'de beste consultants',
     image: '/assets/images/67054efed4a642937dfa8bcd_22.png', sizes: '(max-width: 991px) 80vw, 24vw',
     text: 'Onze consultants zijn ook ervaren engineers. Super slim, enthousiast en uitstekend in communicatie - en wie zegt dat perfectie niet bestaat?',
-    href: '/over-ons', button: 'Over Flock.', buttonClass: 'button green no-margin', childClass: 'flexbox-child',
+    href: '/over-ons', button: 'Over Flock.', buttonVariant: 'green', childClass: 'flexbox-child',
   },
   {
     tag: 'Community', tagClass: 'tag yellow page', title: 'unieke community ',
     image: '/assets/images/670550ab9ff0f3caaf3a44e9_Elisabeth Van Lent Photography - Flock Community-36.jpg', sizes: '(max-width: 991px) 80vw, 24vw',
     text: 'Flock. software engineering consultants, klanten en partners vormen samen de Flock. Community: een ecosysteem waar de wildste ideeën werkelijkheid worden.',
-    href: '/events', button: 'Onze events', buttonClass: 'button yellow no-margin', childClass: 'flexbox-child _33',
+    href: '/events', button: 'Onze events', buttonVariant: 'yellow', childClass: 'flexbox-child _33',
   },
   {
     tag: 'Klanten', tagClass: 'tag page', title: 'echt betrokken ',
     image: '/assets/images/670550e1b4d36ab8f4b11b6f_Elisabeth Van Lent Photography - Flock Community-27.jpg', sizes: '(max-width: 991px) 80vw, 24vw',
     text: <>Ons doel is niet <em>meer</em>, maar <em>beter</em>: in nauwe samenwerking met onze klanten bedenken wij altijd de optimale oplossingen. We gaan samen voor het beste resultaat.</>,
-    href: '/cases', button: 'Onze cases', buttonClass: 'button no-margin', childClass: 'flexbox-child _33',
+    href: '/cases', button: 'Onze cases', buttonVariant: 'cyan', childClass: 'flexbox-child _33',
   },
 ];
 
@@ -94,7 +94,7 @@ export default function HomePage({ team, mobileTeam, clients, video, quote, even
                     <div className="thumbnail-image_parent-small"><Img src={p.image} alt="Alt Text" className="image_cover" sizes={p.sizes} /></div>
                     <p className="text-centered larger">{p.text}<br /></p>
                   </div>
-                  <div className="box_button-footer"><Button href={p.href} className={p.buttonClass} label={p.button} /></div>
+                  <div className="box_button-footer"><Button href={p.href} variant={p.buttonVariant} className="min-h-[45px] self-auto" label={p.button} /></div>
                 </div>
               </div>
             ))}

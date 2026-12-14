@@ -17,11 +17,10 @@ const path = cleanPath(Astro.url.pathname);
 const Wrapper = pageWrapper ? 'div' : Fragment;
 ---
 <Base {...base}>
-  {pageTag?.beforeNav && <PageTag tag={pageTag} />}
   <Nav path={path} />
   <main>
     <Wrapper class={pageWrapper ? 'page-wrapper' : undefined}>
-      {pageTag && !pageTag.beforeNav && <PageTag tag={pageTag} />}
+      {pageTag && <PageTag tag={pageTag} />}
       <slot />
     </Wrapper>
   </main>

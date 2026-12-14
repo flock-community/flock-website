@@ -29,7 +29,7 @@ export type Props = {
   pageLoad?: 'hero' | 'home';
 };
 
-const { title, metaTitle, description, og = {}, minimalMeta = false, canonical = true, bodyClass = 'dark-bg', pageLoad } = Astro.props;
+const { title, metaTitle, description, og = {}, minimalMeta = false, canonical = true, bodyClass = 'bg-night', pageLoad } = Astro.props;
 const ogTitle = og.title ?? title;
 const ogDescription = og.description ?? description;
 const ogImage = og.image === undefined ? defaultOg.image : og.image;

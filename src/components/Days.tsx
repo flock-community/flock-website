@@ -50,7 +50,7 @@ export function EditionCard({ edition }: { edition: Edition }) {
           {e.hosts.map((host) => <Img key={host} src={host} className="hosted-by_img" sizes="(max-width: 767px) 28px, 38px" />)}
         </div>
         <div className="edition-txt-wrap left">
-          {e.link && <Button href={e.link} external className="button allign-left" label="Meer info" platforms={e.platforms} arrow />}
+          {e.link && <Button href={e.link} external className="mt-5 self-start max-sm:mx-0" label="Meer info" platforms={e.platforms} arrow />}
         </div>
       </div>
     </div>

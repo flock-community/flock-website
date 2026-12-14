@@ -65,7 +65,7 @@ export default function HackDaysPage({ slides, editions }: { slides: DaySlide[];
               title="Separating IAM from Business Logic with Ory"
               media={<Img src="/assets/images/66b4f0825b65ffede7b47239_Ory.png" alt="Alt Text" className="image_cover" sizes="(max-width: 991px) 80vw, 22vw" />}
               button={
-                <Button href="https://medium.com/flock-community/a-case-study-on-separating-iam-from-business-logic-with-ory-6ecbe3626069" external className="button no-margin" label="Lees verder" arrow>
+                <Button href="https://medium.com/flock-community/a-case-study-on-separating-iam-from-business-logic-with-ory-6ecbe3626069" external className="min-h-[45px] self-auto" label="Lees verder" arrow>
                   <img src={LINKEDIN_ICON} loading="lazy" alt="" className="m-small" />
                 </Button>
               }
@@ -76,7 +76,7 @@ export default function HackDaysPage({ slides, editions }: { slides: DaySlide[];
               title="WIRESPEC - THE ALTERNATIVE TO OPEN API SPECS"
               media={<Img src="/assets/images/66b4eef6e38f1db9587e14d2_WIRESPEC.png" alt="Alt Text" className="image_cover" sizes="(max-width: 991px) 80vw, 22vw" />}
               button={
-                <Button href="/cases/wirespec" external className="button no-margin" label="Lees verder" arrow>
+                <Button href="/cases/wirespec" external className="min-h-[45px] self-auto" label="Lees verder" arrow>
                   <img src={LINKEDIN_ICON} loading="lazy" alt="" className="m-small" />
                 </Button>
               }

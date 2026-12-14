@@ -21,7 +21,7 @@ export function CaseCard({ item }: { item: Case }) {
             <Img src={thumbnail} alt={title} className="image_cover" sizes="(max-width: 479px) 80vw, (max-width: 767px) 78vw, (max-width: 991px) 79vw, 24vw" />
           </div>
         </div>
-        <div className="box_button-footer"><Button href={caseUrl(item)} color={color} className="button no-margin" label="Bekijk deze case" /></div>
+        <div className="box_button-footer"><Button href={caseUrl(item)} color={color} className="min-h-[45px] self-auto" label="Bekijk deze case" /></div>
       </div>
     </div>
   );
@@ -44,7 +44,7 @@ export function FeaturedCase({ item }: { item: Case }) {
             <Img src={thumbnail} alt={title} className="image_cover" sizes="(max-width: 479px) 80vw, (max-width: 767px) 78vw, (max-width: 991px) 77vw, 22vw" />
           </div>
         </div>
-        <div className="box_button-footer"><Button href={caseUrl(item)} color={color} className="button no-margin" label="Bekijk deze case" /></div>
+        <div className="box_button-footer"><Button href={caseUrl(item)} color={color} className="min-h-[45px] self-auto" label="Bekijk deze case" /></div>
       </article>
     </div>
   );
@@ -71,7 +71,7 @@ export function CaseItem({ item }: { item: Case }) {
               <TechIcons ids={technologies} className="technologie-icon_wrapper" />
             </div>
           </div>
-          <Button href={url} color={color} className="button green left" label="Bekijk deze case" />
+          <Button href={url} color={color} variant="green" className="mt-10 self-start max-sm:mx-0 max-sm:mt-0" label="Bekijk deze case" />
         </div>
       </div>
     </div>

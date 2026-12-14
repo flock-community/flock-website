@@ -23,7 +23,7 @@ function AuthorHeads({ authors, people, className, centered }: { authors: string
 function ReadMore({ post, platforms }: { post: Post; platforms: Platform[] }) {
   return (
     <div className="box_button-footer">
-      <Button href={post.data.url} external className="button no-margin" label="Lees verder" platforms={platforms} arrow />
+      <Button href={post.data.url} external className="min-h-[45px] self-auto" label="Lees verder" platforms={platforms} arrow />
     </div>
   );
 }

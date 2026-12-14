@@ -23,7 +23,7 @@ export function ClientCaseCard({ client, caseItem, description }: { client: Clie
             <a href={url} className="full-height">
               <h4 className="no-margin">{caseItem.data.title}</h4>
             </a>
-            <Button href={url} className="button partners-case" label="Bekijk deze case" />
+            <Button href={url} className="mt-3 self-auto max-sm:mr-10 max-sm:ml-0" label="Bekijk deze case" />
           </div>
         </div>
       </div>

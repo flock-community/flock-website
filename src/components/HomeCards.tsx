@@ -26,7 +26,7 @@ export function FeaturedEventCard({ event: e }: { event: FeaturedEvent }) {
           <Img src={e.host} className="event-logo" sizes={eventLogoSizes} />
         </div>
         <p className="paragraph-7">{e.text}</p>
-        <Button href={e.link} external className="button no-margin" label="Meer info" platforms={e.platforms} arrow />
+        <Button href={e.link} external className="min-h-[45px] self-auto lg:mt-auto" label="Meer info" platforms={e.platforms} arrow />
       </div>
     </div>
   );
@@ -49,7 +49,7 @@ export function FeaturedCaseCard({ item }: { item: Case }) {
               <TechIcons ids={technologies} className="technologie-icon_wrapper" />
             </div>
           </div>
-          <Button href={caseUrl(item)} className="button green no-margin" label="Bekijk deze case" />
+          <Button href={caseUrl(item)} variant="green" className="min-h-[45px] self-auto lg:mt-auto" label="Bekijk deze case" />
         </div>
       </div>
     </div>
@@ -70,7 +70,7 @@ export function LatestPostCard({ post }: { post: Post }) {
         <p>{p.excerpt}</p>
       </div>
       <div className="button-block minus animate-in">
-        <Button href={p.url} external className="button no-margin" label="Lees verder" arrow />
+        <Button href={p.url} external className="min-h-[45px] self-auto" label="Lees verder" arrow />
       </div>
     </div>
   );

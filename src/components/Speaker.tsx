@@ -40,7 +40,7 @@ export default function SpeakerCard({ speaker, bio }: { speaker: Speaker; bio: s
                 <h3 className="pop-up-heading _2">{s.talk}</h3>
                 {s.talkImage && <Img src={s.talkImage} className="partners-slide_pop-up-right-img" sizes="(max-width: 767px) 90vw, (max-width: 991px) 75vw, 27vw" />}
                 <div className="box_tag-bottom popup-morebutton">
-                  <Button href={s.talkUrl} external className="button no-margin" label="Bekijk talk" arrow>
+                  <Button href={s.talkUrl} external className="min-h-[45px] self-auto" label="Bekijk talk" arrow>
                     <img src={YOUTUBE_ICON} loading="lazy" alt="" className="m-small" />
                   </Button>
                 </div>

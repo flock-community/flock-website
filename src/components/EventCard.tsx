@@ -21,7 +21,7 @@ export default function EventCard({ item }: { item: Event }) {
           <Img src={e.host} className="event-logo" sizes={eventLogoSizes} />
         </div>
         {e.summary && <p className="margin-bottom_m">{e.summary}</p>}
-        {e.link && <Button href={e.link} external label="Meer info" platforms={e.platforms} arrow />}
+        {e.link && <Button href={e.link} external className="mt-10" label="Meer info" platforms={e.platforms} arrow />}
       </div>
     </div>
   );
