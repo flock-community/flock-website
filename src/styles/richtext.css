@@ -14,6 +14,17 @@
       overflow: hidden;
     }
 
+    /* a heading styled as a smaller one: <h2 class="h4"> */
+    & .h4 {
+      margin-block: 10px;
+      font-family: Technasans, sans-serif;
+      font-size: 18px;
+      line-height: 24px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      text-align: inherit;
+    }
+
     & figure {
       position: relative;
       display: table;

@@ -28,7 +28,7 @@ npm run check    # type-check (.astro, .ts, .tsx)
 | Content (cases, people, posts, videos, events, speakers, …) | `src/content/<collection>/*.md`, schemas in `src/content.config.ts` |
 | Content queries (sorted lists, lookups by id) | `src/lib/content.ts` |
 | Lookup tables | `src/data/*.json` (navigation, technologies, …), shared meta texts in `src/data/meta.ts` |
-| CSS | `src/styles/*.css`, imported in order by `src/styles/site.css`; Astro bundles and minifies them into `/_astro/` |
+| CSS | Tailwind classes in the markup; theme (colours, fonts, animations) and the few CSS files in `src/styles/`, all imported by `src/styles/tailwind.css` |
 | JS | `src/scripts/main.js` + `modules/` (nav, carousel, team shuffle, lightbox, pop-ups, load more, scroll reveal) |
 | Images, fonts | photos and logos (png/jpg/webp) in `src/assets/images`; SVGs, favicons, og:images and CSS backgrounds in `public/assets/images`; fonts in `public/assets/fonts` |
 | Hero videos | `public/assets/videos` (H.264 MP4, ~1.4–2.7 Mbit/s at 1920×1080); case pages choose theirs with `video:` |
@@ -73,22 +73,37 @@ npm run check    # type-check (.astro, .ts, .tsx)
 - React adds a `<link rel="preload">` for every image without `loading="lazy"`. The few eager
   images (the logo, the 404 image) are written as HTML strings to avoid that.
 
-### CSS
+### Styling
 
-The CSS follows the original site's class names and is written desktop-first. Each file can hold
-`@media (max-width: 991px | 767px | 479px)` blocks; a PostCSS plugin (`postcss.config.mjs`) moves
-all of them after the base rules (in that order), so the cascade works the same as the original
-single stylesheet. Add a new file to the `@import` list in `src/styles/site.css`.
+Styling is done with [Tailwind](https://tailwindcss.com) classes on the elements themselves.
+`src/styles/tailwind.css` holds the theme: colours (`bg-page`, `bg-surface`, `text-cyan`,
+`border-line`, …), fonts (`font-display`, `font-body`), animations, and two site utilities:
+`text-body` (paragraph text, smaller on phones) and `bg-pattern`.
 
-- **Headings**: keep the outline in order (h1 → h2 → h3, no skipped levels). When the design needs
-  a different look than the level, use the look classes: `<h2 class="h4">`, `<div class="h1">`. A
-  section without a visible heading can get `<h2 class="sr-only">`.
+- **Desktop first.** The design was made for desktop and adjusted for smaller screens, so the
+  breakpoints are `max-lg:` (≤ 991px), `max-md:` (≤ 767px) and `max-sm:` (≤ 479px). A class
+  without a prefix is the desktop style.
+- **Components share the layout.** When two cards or sections should look alike, they use one
+  component (`ContentCard`, `CaseCard`, `Section`, `Container`, `Carousel`, …) and differ by
+  props, not by copied class lists.
+- **Overridable components** take a `className` and merge it with `cn()` (`src/lib/cn.ts`), so a
+  class passed in replaces the component's own class for the same property.
+- **Scripts** find their elements by `data-` attributes (`data-reveal`, `data-carousel`,
+  `data-popup`, …), never by class, so classes can change freely. Script state is a class the
+  script adds (`is-open`, `is-in`) and is styled with a variant (`[&.is-open]:flex`,
+  `nav-open:`, `popup-open:`).
+- **Plain CSS** is left for what has no element to put classes on: `src/styles/base.css`
+  (element defaults: headings, paragraphs, lists; Tailwind's own reset is not used) and
+  `src/styles/richtext.css` (Markdown content, see `.richtext`).
+- **Headings**: keep the outline in order (h1 → h2 → h3, no skipped levels) and change the look
+  with classes. A section without a visible heading can get `<h2 className="sr-only">`. In
+  Markdown, `<h2 class="h4">` gives an h2 the look of an h4.
 - The page content is wrapped in `<main>` (`src/layouts/Page.astro`); it has `display: contents`,
   so it doesn't affect the layout.
 
 ## Tests
 
-Playwright builds the production site, serves `_site` on port 8080 and runs two suites on it:
+Playwright builds the production site, serves `_site` on port 8080 and runs these suites on it:
 
 - **behaviour**: menu, carousels, lightbox, pop-ups, load more, animations, analytics loading,
   click-to-play YouTube videos.
@@ -96,11 +111,19 @@ Playwright builds the production site, serves `_site` on port 8080 and runs two 
   landmark, heading order, link names, alt texts, image/video sizes, optimized and not oversized
   images.
 
+- **visual** (local only): compares full-page screenshots at four widths with a build of
+  `main`. Use it for changes that should not change how the site looks (refactors, cleanups):
+  `npm run baseline` builds `main` into `.baseline/`, then `npm run test:visual`. A failing page
+  writes the baseline, the current page and the difference to `test-results/`. Pages that are
+  meant to change are listed in `INTENDED` in `tests/visual.spec.mjs`, with the reason; empty
+  that list once the change is published.
+
 External requests (analytics, YouTube, …) are blocked, so the tests run offline.
 
 ```sh
 npm test                           # everything (builds the production site first)
 npm run test:a11y                  # one suite
+npm run baseline && npm run test:visual   # does the site still look the same as main?
 PAGES_FILTER=netwerk npm test      # one page
 SKIP_BUILD=1 npm test              # reuse the current _site
 ```

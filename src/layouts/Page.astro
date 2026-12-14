@@ -8,18 +8,18 @@ import { cleanPath } from '../lib/paths';
 
 export type Props = BaseProps & {
   pageTag?: PageTagProps;
-  /** wrap the content in <div class="page-wrapper"> */
-  pageWrapper?: boolean;
+  /** on phones, cut off content that sticks out sideways (instead of a sideways scroll) */
+  clip?: boolean;
 };
 
-const { pageTag, pageWrapper, ...base } = Astro.props;
+const { pageTag, clip, ...base } = Astro.props;
 const path = cleanPath(Astro.url.pathname);
-const Wrapper = pageWrapper ? 'div' : Fragment;
+const Wrapper = clip ? 'div' : Fragment;
 ---
 <Base {...base}>
   <Nav path={path} />
   <main>
-    <Wrapper class={pageWrapper ? 'page-wrapper' : undefined}>
+    <Wrapper class={clip ? 'max-md:relative max-md:w-full max-md:overflow-hidden' : undefined}>
       {pageTag && <PageTag tag={pageTag} />}
       <slot />
     </Wrapper>

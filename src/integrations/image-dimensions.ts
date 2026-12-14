@@ -1,7 +1,7 @@
 // After the build, every <img> of a local image without width/height gets its intrinsic
 // size as width and height attributes, so the browser can reserve its space before the
 // image loads (no layout shift). Covers components, raw HTML and markdown alike.
-// The CSS keeps the rendered size as it was (see `img` in src/styles/reset.css).
+// The CSS keeps the rendered size as it was (see `img` in src/styles/base.css).
 import type { AstroIntegration } from 'astro';
 import { imageMetadata } from 'astro/assets/utils';
 import { readFile, writeFile } from 'node:fs/promises';

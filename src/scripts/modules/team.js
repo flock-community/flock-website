@@ -1,5 +1,5 @@
 // Team grid shuffle (/werken-bij): same algorithm as the original jQuery snippet, then keep
-// only the first N members. <div data-team-shuffle="7"> <div class="hero-team_collection-item">…
+// only the first N members. <div data-team-shuffle="7"> <div>…
 export function initTeamShuffle() {
   document.querySelectorAll('[data-team-shuffle]').forEach((list) => {
     const keep = Number(list.dataset.teamShuffle);

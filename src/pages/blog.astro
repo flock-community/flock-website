@@ -4,6 +4,6 @@ import BlogPage from '../views/BlogPage';
 import { getPeople, getPosts } from '../lib/content';
 import { DESCRIPTION_CONSULTANTS } from '../data/meta';
 ---
-<Page title="Blog - FLOCK. Community Software Engineering" description={DESCRIPTION_CONSULTANTS} pageLoad="hero" pageTag={{ label: 'Blog', color: 'green', dark: true }}>
+<Page title="Blog - FLOCK. Community Software Engineering" description={DESCRIPTION_CONSULTANTS} pageTag={{ label: 'Blog', color: 'green', dark: true }}>
   <BlogPage posts={await getPosts()} people={await getPeople()} />
 </Page>

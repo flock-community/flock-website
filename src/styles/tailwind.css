@@ -1,9 +1,12 @@
-/* Tailwind: theme tokens and utilities. Imported by src/layouts/Base.astro before site.css.
-   No preflight: reset.css and base.css (element styles) are the base. */
-@layer theme, base, legacy, components, utilities;
+/* All site CSS. Imported by src/layouts/Base.astro; Astro bundles and minifies it into /_astro/.
+   Tailwind's theme and utilities, the fonts, base.css (element defaults, instead of Tailwind's
+   preflight) and richtext.css (Markdown content). */
+@layer theme, base, components, utilities;
 
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
+@import './fonts.css';
+@import './base.css';
 @import './richtext.css';
 
 @source '../';
