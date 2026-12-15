@@ -28,7 +28,10 @@ export function Summary({ items, spaced }: { items: SummaryItem[]; spaced?: bool
               <ContentCard tag={i + 1} tagColor={TAG_COLORS[i]} dark className="justify-start">
                 <h3 className="mx-auto min-h-[2lh] text-center max-lg:min-h-0">{item.title}</h3>
                 <CardThumbnail src={item.image} alt="" sizes={item.sizes} />
-                <p className="relative mx-auto text-center text-body">{item.text}<br /></p>
+                <p className="relative mx-auto text-center text-body">
+                  {item.text}
+                  <br />
+                </p>
               </ContentCard>
             </div>
           ))}
@@ -42,8 +45,17 @@ export function Summary({ items, spaced }: { items: SummaryItem[]; spaced?: bool
 /** "Impressie vorige edities" carousel */
 export function Impressions({ slides }: { slides: Slide[] }) {
   return (
-    <Carousel title={<>iMPRESSIE <br />VORIGE EDITIES</>}>
-      {slides.map((slide, i) => <DaySlide key={slide.id} slide={slide} n={i + 1} />)}
+    <Carousel
+      title={
+        <>
+          iMPRESSIE <br />
+          VORIGE EDITIES
+        </>
+      }
+    >
+      {slides.map((slide, i) => (
+        <DaySlide key={slide.id} slide={slide} n={i + 1} />
+      ))}
     </Carousel>
   );
 }
@@ -56,7 +68,9 @@ export function Editions({ editions }: { editions: Edition[] }) {
         <div>
           <SectionTitle>volgende editie</SectionTitle>
           <div className="flex w-full flex-wrap justify-center">
-            <div className="mt-7 flex w-full items-center justify-center bg-cyan p-2.5 font-body">Op dit moment zijn er geen aankomende events.</div>
+            <div className="mt-7 flex w-full items-center justify-center bg-cyan p-2.5 font-body">
+              Op dit moment zijn er geen aankomende events.
+            </div>
           </div>
         </div>
       </Container>
@@ -64,8 +78,13 @@ export function Editions({ editions }: { editions: Edition[] }) {
         <div className="mt-5 flex w-full flex-wrap justify-center">
           <SectionTitle>Vorige edities</SectionTitle>
           <div className="flex w-full items-start justify-between max-md:flex-col">
-            <div role="list" className="flex h-full w-full flex-row items-start gap-10 p-2.5 max-lg:justify-center max-md:flex-col">
-              {editions.map((edition) => <EditionCard key={edition.id} edition={edition} />)}
+            <div
+              role="list"
+              className="flex h-full w-full flex-row items-start gap-10 p-2.5 max-lg:justify-center max-md:flex-col"
+            >
+              {editions.map((edition) => (
+                <EditionCard key={edition.id} edition={edition} />
+              ))}
             </div>
           </div>
         </div>
@@ -88,12 +107,20 @@ type HeaderProps = {
     section, which leaves room for it at its top. */
 export function DaysHeader({ title, intro, video, raised }: HeaderProps) {
   return (
-    <header className={cn('relative flex flex-col bg-[#000] px-[25px] pt-70 max-md:pt-60', raised ? 'z-10' : 'z-1 max-lg:z-0')}>
+    <header
+      className={cn(
+        'relative flex flex-col bg-[#000] px-[25px] pt-70 max-md:pt-60',
+        raised ? 'z-10' : 'z-1 max-lg:z-0',
+      )}
+    >
       <HeroVideo src={SLOMO_REVERSE} contained />
       <div className={containerClass('wide', false, '-mt-19.5 text-left max-md:-mt-15.5')}>
         <HeroTitle>{title}</HeroTitle>
         <div className="relative flex flex-col items-center pb-20 max-lg:pb-10 max-sm:pb-5">
-          <p className="mt-5 mb-7.5 max-w-125 text-center text-[17px] max-lg:mb-2.5">{intro}<br /></p>
+          <p className="mt-5 mb-7.5 max-w-125 text-center text-[17px] max-lg:mb-2.5">
+            {intro}
+            <br />
+          </p>
         </div>
       </div>
       <Container>
@@ -101,12 +128,17 @@ export function DaysHeader({ title, intro, video, raised }: HeaderProps) {
           <div className="flex w-full flex-wrap justify-center">
             {video ? (
               <article className="relative -mb-29 flex h-full w-full items-start p-2.5 max-lg:justify-center max-sm:p-0">
-                <div className="mt-5 flex size-full flex-1 flex-col items-start justify-between border border-line bg-black p-8.5 text-center max-md:p-3 max-sm:p-0" data-reveal="">
+                <div
+                  className="mt-5 flex size-full flex-1 flex-col items-start justify-between border border-line bg-black p-8.5 text-center max-md:p-3 max-sm:p-0"
+                  data-reveal=""
+                >
                   <div className="relative flex w-full flex-wrap items-center justify-center" />
                   {video}
                 </div>
               </article>
-            ) : <div className="mt-5 -mb-29" />}
+            ) : (
+              <div className="mt-5 -mb-29" />
+            )}
           </div>
         </Container>
       </Container>

@@ -20,7 +20,10 @@ function activate(target) {
     popup.querySelector(CLOSE)?.focus({ preventScroll: true });
     return true;
   }
-  if (target.closest(CLOSE)) { closeAll(); return true; }
+  if (target.closest(CLOSE)) {
+    closeAll();
+    return true;
+  }
   return false;
 }
 

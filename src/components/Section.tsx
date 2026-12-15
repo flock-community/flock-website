@@ -16,7 +16,14 @@ type Props = { variant?: keyof typeof VARIANTS; className?: string; id?: string;
     inside it are placed against the viewport. */
 export default function Section({ variant = 'default', className, id, children }: Props) {
   return (
-    <section id={id} className={cn('overflow-hidden px-[25px] py-20 max-lg:flex max-lg:px-10 max-lg:py-5 max-sm:block max-sm:px-6 max-sm:py-12', VARIANTS[variant], className)}>
+    <section
+      id={id}
+      className={cn(
+        'overflow-hidden px-[25px] py-20 max-lg:flex max-lg:px-10 max-lg:py-5 max-sm:block max-sm:px-6 max-sm:py-12',
+        VARIANTS[variant],
+        className,
+      )}
+    >
       {children}
     </section>
   );
@@ -24,5 +31,9 @@ export default function Section({ variant = 'default', className, id, children }
 
 /** Title of a section: centered, fades in when scrolled into view */
 export function SectionTitle({ className, children }: { className?: string; children: ReactNode }) {
-  return <h2 className={cn('mt-5 text-center max-sm:leading-[31px]', className)} data-reveal="">{children}</h2>;
+  return (
+    <h2 className={cn('mt-5 text-center max-sm:leading-[31px]', className)} data-reveal="">
+      {children}
+    </h2>
+  );
 }

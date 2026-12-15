@@ -15,7 +15,9 @@ export default function CasePage({ item, body, others }: { item: Case; body: str
       <Section variant="hero">
         <HeroVideo src={c.video} />
         <Container size="small">
-          <h1 className="mt-5 text-center max-sm:leading-[31px]" data-reveal="">{c.title}</h1>
+          <h1 className="mt-5 text-center max-sm:leading-[31px]" data-reveal="">
+            {c.title}
+          </h1>
           <div className="mx-auto mb-12.5 flex flex-col items-center text-center">
             <HeroIntro>{c.intro}</HeroIntro>
           </div>
@@ -25,7 +27,11 @@ export default function CasePage({ item, body, others }: { item: Case; body: str
             <TechIcons ids={c.technologies} onEdge className="mt-5" reveal />
           </div>
           <article className="mx-auto flex w-full max-w-210 flex-1 flex-col items-center border border-grey-800 bg-page-dark p-12.5 max-lg:flex-nowrap max-lg:justify-start max-md:px-5 max-sm:px-[25px] max-sm:pb-[25px]">
-            <Img src={c.background} className="z-1 w-full max-w-none object-cover max-lg:inline-block" sizes="(max-width: 479px) 79vw, (max-width: 767px) 84vw, (max-width: 991px) 76vw, 738px" />
+            <Img
+              src={c.background}
+              className="z-1 w-full max-w-none object-cover max-lg:inline-block"
+              sizes="(max-width: 479px) 79vw, (max-width: 767px) 84vw, (max-width: 991px) 76vw, 738px"
+            />
             <div className="richtext mt-5 text-center" data-reveal="" dangerouslySetInnerHTML={{ __html: body }} />
           </article>
         </Container>
@@ -34,7 +40,9 @@ export default function CasePage({ item, body, others }: { item: Case; body: str
         <Container>
           <SectionTitle>Andere cases</SectionTitle>
           <div role="list" className="relative flex w-full flex-wrap max-lg:static max-lg:justify-center">
-            {others.map((other) => <CaseCard key={other.id} item={other} />)}
+            {others.map((other) => (
+              <CaseCard key={other.id} item={other} />
+            ))}
           </div>
         </Container>
       </Section>

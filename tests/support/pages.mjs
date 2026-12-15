@@ -2,7 +2,10 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SRC = join(import.meta.dirname, '..', '..', 'src');
-const names = (dir, ext) => readdirSync(join(SRC, dir)).filter((f) => f.endsWith(ext)).map((f) => f.slice(0, -ext.length));
+const names = (dir, ext) =>
+  readdirSync(join(SRC, dir))
+    .filter((f) => f.endsWith(ext))
+    .map((f) => f.slice(0, -ext.length));
 
 /** All page paths: the .astro pages in src/pages plus one page per case. */
 export const PAGES = [

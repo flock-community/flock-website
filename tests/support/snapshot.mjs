@@ -18,12 +18,19 @@ export async function loadAllImages(page) {
   await page.evaluate(async () => {
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const pending = [...document.images].filter((img) => !img.complete);
-    pending.forEach((img) => { img.loading = 'eager'; });
+    pending.forEach((img) => {
+      img.loading = 'eager';
+    });
     await Promise.race([
-      Promise.all(pending.map((img) => new Promise((r) => {
-        img.addEventListener('load', r, { once: true });
-        img.addEventListener('error', r, { once: true });
-      }))),
+      Promise.all(
+        pending.map(
+          (img) =>
+            new Promise((r) => {
+              img.addEventListener('load', r, { once: true });
+              img.addEventListener('error', r, { once: true });
+            }),
+        ),
+      ),
       sleep(5000),
     ]);
   });
@@ -49,9 +56,19 @@ export async function preparePage(page, url, viewport) {
     window.scrollTo(0, document.documentElement.scrollHeight);
     await sleep(300);
     const pending = [...document.images].filter((img) => !img.complete);
-    pending.forEach((img) => { img.loading = 'eager'; });
+    pending.forEach((img) => {
+      img.loading = 'eager';
+    });
     await Promise.race([
-      Promise.all(pending.map((img) => new Promise((r) => { img.addEventListener('load', r); img.addEventListener('error', r); }))),
+      Promise.all(
+        pending.map(
+          (img) =>
+            new Promise((r) => {
+              img.addEventListener('load', r);
+              img.addEventListener('error', r);
+            }),
+        ),
+      ),
       sleep(10000),
     ]);
     window.scrollTo(0, 0);

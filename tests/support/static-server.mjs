@@ -9,16 +9,33 @@ const root = resolve(process.argv[2]);
 const port = Number(process.argv[3]);
 
 const TYPES = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
-  '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
-  '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff',
-  '.otf': 'font/otf', '.ttf': 'font/ttf', '.xml': 'application/xml', '.txt': 'text/plain',
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.otf': 'font/otf',
+  '.ttf': 'font/ttf',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain',
   '.mp4': 'video/mp4',
 };
 
 async function isFile(p) {
-  try { return (await stat(p)).isFile(); } catch { return false; }
+  try {
+    return (await stat(p)).isFile();
+  } catch {
+    return false;
+  }
 }
 
 async function resolvePath(urlPath) {
@@ -33,7 +50,10 @@ createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   let file = await resolvePath(url.pathname);
   let status = 200;
-  if (!file) { status = 404; file = join(root, '404.html'); }
+  if (!file) {
+    status = 404;
+    file = join(root, '404.html');
+  }
   try {
     const body = await readFile(file);
     res.writeHead(status, { 'content-type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream' });

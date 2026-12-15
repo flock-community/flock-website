@@ -173,4 +173,16 @@ const videos = defineCollection({
   }),
 });
 
-export const collections = { cases, clientCases, daySlides, editions, events, gallery, organisations, people, posts, speakers, videos };
+export const collections = {
+  cases,
+  clientCases,
+  daySlides,
+  editions,
+  events,
+  gallery,
+  organisations,
+  people,
+  posts,
+  speakers,
+  videos,
+};

@@ -17,7 +17,9 @@ export default function FlockTvPage({ videos }: { videos: Video[] }) {
           <h2 className="sr-only">Video's</h2>
           <div role="list" className="grid grid-cols-2 gap-8 max-lg:grid-cols-1 max-lg:gap-4">
             {videos.map((video) => (
-              <div key={video.id} role="listitem"><VideoCard video={video} /></div>
+              <div key={video.id} role="listitem">
+                <VideoCard video={video} />
+              </div>
             ))}
           </div>
         </Container>

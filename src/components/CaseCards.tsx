@@ -46,7 +46,10 @@ export function CaseItem({ item }: { item: Case }) {
       </TagStrip>
       <div className="flex flex-1 gap-13.5 border border-grey-800 bg-surface p-13.5 max-lg:flex-col max-lg:items-start max-lg:gap-2.5 max-md:p-6 max-sm:gap-5">
         {/* square frame on desktop, whatever the length of the text, so every case shows its picture at the same size */}
-        <a href={url} className="relative block aspect-square w-3/5 flex-none self-start max-lg:aspect-auto max-lg:w-full">
+        <a
+          href={url}
+          className="relative block aspect-square w-3/5 flex-none self-start max-lg:aspect-auto max-lg:w-full"
+        >
           <Img
             src={thumbnail}
             alt={title}
