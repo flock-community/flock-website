@@ -33,7 +33,7 @@ export default function NetwerkPage({ speakers, clientCases, clients, partners }
           <div className="mx-auto w-2/5 max-w-125 max-lg:w-4/5">
             <p className="mx-auto text-center">Onze sprekers zijn echte experts op hun vakgebied. Regelmatig nodigen wij hen uit om tijdens een Flock. Community Day hun kennis te delen. <br /></p>
           </div>
-          <div role="list" className="mt-10 flex flex-wrap items-start justify-start gap-x-[1%] gap-y-7.5 max-lg:gap-[2%] max-md:gap-5" id="speakers">
+          <div role="list" className="mt-10 flex flex-wrap items-stretch justify-start gap-x-[1%] gap-y-7.5 max-lg:gap-[2%] max-md:gap-5" id="speakers">
             {speakerCards.slice(0, FIRST_SPEAKERS)}
           </div>
           {speakerCards.length > FIRST_SPEAKERS && (
