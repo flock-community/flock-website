@@ -24,8 +24,9 @@ export function Summary({ items, spaced }: { items: SummaryItem[]; spaced?: bool
         <div className={CARD_ROW}>
           {items.map((item, i) => (
             <div key={item.title} className="flex flex-1 flex-col items-start max-sm:w-full max-sm:flex-none">
-              <ContentCard tag={i + 1} tagColor={TAG_COLORS[i]} dark>
-                <h3 className="mx-auto text-center">{item.title}</h3>
+              {/* content stays at the top; titles keep two lines so photos and text line up */}
+              <ContentCard tag={i + 1} tagColor={TAG_COLORS[i]} dark className="justify-start">
+                <h3 className="mx-auto min-h-[2lh] text-center max-lg:min-h-0">{item.title}</h3>
                 <CardThumbnail src={item.image} alt="" sizes={item.sizes} />
                 <p className="relative mx-auto text-center text-body">{item.text}<br /></p>
               </ContentCard>
