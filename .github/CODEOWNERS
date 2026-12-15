@@ -1,0 +1,26 @@
+# Content-only changes (src/content/, src/assets/images/, src/data/) have no code owner so the
+# site owner can publish them directly once automated checks pass.
+# Structural code, styling, script, test, and configuration changes require a developer review.
+
+/src/components/ @skoppers @wilmveel
+/src/views/ @skoppers @wilmveel
+/src/layouts/ @skoppers @wilmveel
+/src/pages/ @skoppers @wilmveel
+/src/styles/ @skoppers @wilmveel
+/src/scripts/ @skoppers @wilmveel
+/src/lib/ @skoppers @wilmveel
+/src/integrations/ @skoppers @wilmveel
+/src/content.config.ts @skoppers @wilmveel
+
+/tests/ @skoppers @wilmveel
+/scripts/ @skoppers @wilmveel
+/.github/ @skoppers @wilmveel
+/.claude/ @skoppers @wilmveel
+/.githooks/ @skoppers @wilmveel
+
+/package.json @skoppers @wilmveel
+/package-lock.json @skoppers @wilmveel
+/astro.config.mjs @skoppers @wilmveel
+/playwright.config.mjs @skoppers @wilmveel
+/tsconfig.json @skoppers @wilmveel
+/biome.json @skoppers @wilmveel

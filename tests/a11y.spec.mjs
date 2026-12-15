@@ -8,9 +8,28 @@ import { preparePage } from './support/snapshot.mjs';
 for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
   test.describe(`a11y ${path}`, () => {
     let report;
+    let pageErrors;
+    let failedRequests;
 
     test.beforeAll(async ({ browser }) => {
       const page = await browser.newPage({ viewport: VIEWPORTS.desktop });
+      pageErrors = [];
+      failedRequests = [];
+      page.on('pageerror', (err) => pageErrors.push(err.message));
+      page.on('console', (msg) => {
+        if (msg.type() !== 'error') return;
+        const text = msg.text();
+        // routeOffline() aborts external requests (e.g. YouTube thumbnails), and /does-not-exist returns 404 by design.
+        if (text.includes('net::ERR_FAILED')) return;
+        if (path === '/does-not-exist' && text.includes('status of 404')) return;
+        pageErrors.push(text);
+      });
+      page.on('response', (res) => {
+        const url = new URL(res.url());
+        if (url.origin === new URL(CANDIDATE).origin && res.status() >= 400 && url.pathname !== '/does-not-exist') {
+          failedRequests.push(`${res.status()} ${url.pathname}`);
+        }
+      });
       await routeOffline(page);
       await page.goto(CANDIDATE + path, { waitUntil: 'load' });
       report = await page.evaluate(() => {
@@ -57,6 +76,10 @@ for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
       expect(report.unsizedImages).toEqual([]);
       expect(report.unsizedVideos).toEqual([]);
     });
+    test('no console errors or broken local assets', () => {
+      expect(pageErrors).toEqual([]);
+      expect(failedRequests).toEqual([]);
+    });
   });
 }
 
@@ -79,6 +102,9 @@ for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
       expect(images
         .filter((i) => i.shown > 0 && !i.src.endsWith('.svg') && i.natural > i.shown * 2 && i.natural > i.smallest)
         .map((i) => `${i.src}: ${i.natural}px shown at ${Math.round(i.shown)}px`)).toEqual([]);
+      // no horizontal overflow (catches broken responsive layouts)
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
     });
   }
 }
