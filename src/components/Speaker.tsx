@@ -25,7 +25,7 @@ export default function SpeakerCard({ speaker, bio }: { speaker: Speaker; bio: s
   const text = `<h3 class="${HEADING}">${escapeHtml(s.name)}</h3><p>${escapeHtml(s.role)}</p>${bio}`;
   return (
     <div role="listitem" className="w-[24%] max-lg:w-[48%] max-md:w-full">
-      <div className="py-[25px] pl-2.5 max-lg:w-full max-lg:px-[5px] max-lg:pb-5 max-sm:pt-0">
+      <div className="h-full py-[25px] pl-2.5 max-lg:w-full max-lg:px-[5px] max-lg:pb-5 max-sm:pt-0">
         <div className="relative flex size-full flex-col items-center justify-start border border-line bg-surface px-5.5 pt-10.5 pb-5.5 text-center text-grey-700 max-lg:p-[25px] max-md:pb-[15px] max-sm:justify-center max-sm:bg-pattern max-sm:bg-auto max-sm:bg-top-left max-sm:px-2.5">
           <div className="absolute -top-4.5 mx-[5px] -skew-x-9 border border-grey-500 bg-surface pt-[5px] pr-19 pb-[7px] pl-[73px] tracking-[.6px] text-cyan uppercase max-sm:-top-4 max-sm:z-0 max-sm:pr-[19px] max-sm:pl-4.5">
             <div className="flex items-center"><div>{s.company}</div></div>
