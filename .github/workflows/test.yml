@@ -16,13 +16,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      - run: npm run check
       # Astro's optimized images (src/assets/images → WebP in several widths), kept between runs
       - uses: actions/cache@v4
         with:
           path: .cache/astro
           key: astro-images-${{ hashFiles('src/assets/images/**', 'src/lib/images.ts') }}
           restore-keys: astro-images-
-      - run: npx playwright install --with-deps chromium
+      # Uses pre-installed Google Chrome on ubuntu-latest (channel: 'chrome' in playwright.config.mjs)
       - run: npx playwright test
         env:
           CI: true

@@ -18,6 +18,9 @@ const lines = ['## Workflow status (from .claude/hooks/session-start.mjs)'];
 const setup = [];
 
 if (!existsSync('node_modules')) setup.push('Dependencies are missing: run `npm install` first.');
+if (existsSync('.githooks') && run('git', ['config', '--local', '--get', 'core.hooksPath']) !== '.githooks') {
+  run('git', ['config', '--local', 'core.hooksPath', '.githooks']);
+}
 if (run('gh', ['auth', 'status']) === null) {
   setup.push(
     'GitHub CLI is not logged in. Ask her to type `! gh auth login` in the prompt and to choose ' +

@@ -64,8 +64,9 @@ The edit is done when she says she is happy with what she sees.
 
 **Save** = check, commit and push, in one go:
 
-1. `npm run build` must pass (it catches missing or misspelled fields in content). Fix any error
-   before going on.
+1. `npm run lint`, `npm run check`, and `npm run build` must pass (they catch type errors, missing
+   or misspelled fields in content, broken image references, and layout anti-patterns). Fix any
+   error before going on.
 2. `git add` the files of this change and `git commit` with a short, plain English message
    ("Add blog post about Hack Days 2027").
 3. `git push -u origin <change>`. This builds the **online preview** at
@@ -80,22 +81,30 @@ another change.
 
 **Publish** = bring the change into `main`. Only when she explicitly asks for it.
 
-1. Save first (step 4).
-2. `gh pr create` with a plain title and a description listing what changed, per page, and the
+1. If the change touches code, styling, scripts, tests, or config (anything outside `src/content/`
+   and `src/assets/images/`), run the `code-reviewer` subagent on the branch diff and fix any
+   `NEEDS FIXES` items first.
+2. Save first (step 4).
+3. `gh pr create` with a plain title and a description listing what changed, per page, and the
    online preview link.
-3. `gh pr checks --watch`. When a check fails, read the log (`gh run view --log-failed`), fix
+4. `gh pr checks --watch`. When a check fails, read the log (`gh run view --log-failed`), fix
    the cause, save again, and wait again. Explain the failure to her in one sentence.
-4. Checks green: show her the summary and ask for a final "yes, publish". Then
-   `gh pr merge --squash --delete-branch`, `git switch main && git pull`.
-5. Give her the link to the page on the main preview:
+5. Checks green: show her the summary and ask for a final "yes, publish". Then
+   `gh pr merge --squash --delete-branch`, `git switch main && git pull`. If GitHub requires a
+   developer approval (because technical code files changed), tell her in plain words that the
+   change is saved and waiting for a quick OK from a developer at Flock, and give her the link.
+6. Give her the link to the page on the main preview:
    `https://flock-community.github.io/flock-website/preview/main/`.
 
 ## Guardrails
 
 `.claude/hooks/guard.mjs` blocks commands that can lose work or bypass the workflow: committing
 or pushing on `main`, force pushes, history rewrites, discarding changes, and edits to
-`.github/` (deployment) and `.claude/` (these guardrails). When a command is blocked, take the
-workflow route instead. If there is none, tell her it needs a developer and why, in one sentence.
+`.github/` (deployment) and `.claude/` (these guardrails). `.claude/hooks/post-edit.mjs`
+auto-formats and lints each edited file immediately, and `.githooks/pre-commit` enforces lint,
+type-checking, and the 20 MB file-size limit before committing. When a command is blocked, take
+the workflow route instead. If there is none, tell her it needs a developer and why, in one
+sentence.
 
 Larger technical work (new features, new page types, layout changes) follows the same workflow.
 Work in small, saved steps so each one has its own online preview.

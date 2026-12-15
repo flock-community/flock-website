@@ -15,6 +15,8 @@ npm run dev      # dev server on http://localhost:4321
 npm run build    # one-off build into _site (a preview build, see Deployment)
 npm run build:production
 npm run check    # type-check (.astro, .ts, .tsx)
+npm run lint     # Biome lint + architecture/content checks (scripts/lint-arch.mjs)
+npm run format   # format code with Biome
 ```
 
 ## Where things live
@@ -185,11 +187,21 @@ has them (and `scraped/`) is `1d050ad`.
 ## Working with Claude Code
 
 The site owner edits the site through Claude Code. `CLAUDE.md` defines her workflow (change → preview →
-save → publish), `START-HERE.md` explains it to her, and `.claude/settings.json` wires up two hooks:
+save → publish), `START-HERE.md` explains it to her, and `.claude/` wires up the guardrails and
+guidance:
 
 - `.claude/hooks/session-start.mjs` prints the current change, unsaved edits and preview links at
-  the start of each session.
+  the start of each session, and enables `.githooks/` (`core.hooksPath`).
 - `.claude/hooks/guard.mjs` blocks commits and pushes on `main`, force pushes, history rewrites,
   discarding work, and edits to `.github/` and `.claude/`.
+- `.claude/hooks/post-edit.mjs` auto-formats touched files with Biome and runs fast lint +
+  architecture checks (`scripts/lint-arch.mjs`) after every edit.
+- `.githooks/pre-commit` enforces `npm run lint`, `npm run check`, and the 20 MB file-size limit.
+- `.claude/rules/` loads path-scoped rules automatically when editing components, content, scripts,
+  or styles, and `.claude/skills/` provides step-by-step playbooks for common content tasks.
+- `.claude/agents/code-reviewer.md` is a fresh-context, read-only reviewer subagent run before
+  publishing code changes.
+- `.github/CODEOWNERS` leaves content-only changes self-publishable while flagging structural code,
+  style, script, test, and config changes for developer review.
 
 Developers can switch the guard off for a session with `FLOCK_GUARDRAILS=off claude`.

@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+# Fast pre-commit checks (~2s): file size limit, Biome + architecture lint, and Astro type-check.
+set -e
+
+# Block staged files larger than 20 MB (20971520 bytes)
+for file in $(git diff --cached --name-only --diff-filter=ACM); do
+  if [ -f "$file" ]; then
+    size=$(wc -c < "$file")
+    if [ "$size" -gt 20971520 ]; then
+      echo "Blocked commit: $file is larger than 20 MB. Ask the owner to compress it or host videos on YouTube." >&2
+      exit 1
+    fi
+  fi
+done
+
+npm run lint
+npm run check
