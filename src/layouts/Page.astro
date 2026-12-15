@@ -10,9 +10,11 @@ export type Props = BaseProps & {
   pageTag?: PageTagProps;
   /** on phones, cut off content that sticks out sideways (instead of a sideways scroll) */
   clip?: boolean;
+  /** address in the footer's contact block (default: Maureen's own) */
+  contactEmail?: string;
 };
 
-const { pageTag, clip, ...base } = Astro.props;
+const { pageTag, clip, contactEmail, ...base } = Astro.props;
 const path = cleanPath(Astro.url.pathname);
 const Wrapper = clip ? 'div' : Fragment;
 ---
@@ -24,5 +26,5 @@ const Wrapper = clip ? 'div' : Fragment;
       <slot />
     </Wrapper>
   </main>
-  <Footer path={path} />
+  <Footer path={path} contactEmail={contactEmail} />
 </Base>

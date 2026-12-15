@@ -35,6 +35,11 @@ export default function Nav({ path }: { path: string }) {
                 aria-current={current(item.url, path)}
               >
                 {item.title}
+                {'badge' in item && (
+                  <span className="ml-3 inline-block -skew-x-9 bg-black px-2 py-1 align-top font-body text-[13px]/[16px] font-bold tracking-[1px] text-yellow">
+                    {item.badge}
+                  </span>
+                )}
               </a>
             ))}
           </div>

@@ -25,8 +25,15 @@ const Title = ({ children }: { children: ReactNode }) => (
 
 const LINK = 'mb-[5px] text-[15px] tracking-[.6px] italic no-underline';
 
-/** Site footer; `path` is the clean URL of the current page */
-export default function Footer({ path }: { path: string }) {
+/** Site footer; `path` is the clean URL of the current page, `contactEmail` replaces Maureen's
+    own address in the contact block (the AI page uses aigentic@) */
+export default function Footer({
+  path,
+  contactEmail = 'maureen.vander.sluis@flock.community',
+}: {
+  path: string;
+  contactEmail?: string;
+}) {
   return (
     <footer className="mt-20 overflow-hidden pt-10 uppercase max-lg:mt-16 max-lg:inline-block max-lg:w-full max-sm:mt-0">
       <img
@@ -48,6 +55,14 @@ export default function Footer({ path }: { path: string }) {
                 {item.title}
               </a>
             ))}
+            <a
+              href="https://www.aigentic.io"
+              rel="noopener"
+              target="_blank"
+              className="mx-2.5 text-[15px] tracking-[1px] text-fg italic no-underline hover:text-green max-sm:my-2.5"
+            >
+              Voor developers: aigentic.io ↗
+            </a>
           </div>
         </div>
         {[
@@ -99,8 +114,8 @@ export default function Footer({ path }: { path: string }) {
                   />
                   <p className="relative mb-[5px] text-left text-[17px] max-md:text-[14px]">Founder Flock.</p>
                 </div>
-                <a href="mailto:maureen.vander.sluis@flock.community" className={LINK}>
-                  maureen.vander.sluis@flock.community
+                <a href={`mailto:${contactEmail}`} className={LINK}>
+                  {contactEmail}
                 </a>
                 <a href="tel:+31610039982" className={LINK}>
                   06 100 399 82

@@ -27,6 +27,8 @@ const cases = defineCollection({
     thumbnail: z.string(),
     background: z.string(),
     technologies: z.array(z.string()).default([]),
+    /** built with Aigentic.io: an "AI" tag on /cases and a link to /ai on the case page */
+    ai: z.boolean().default(false),
     video: z.string().optional(),
     metaTitle: z.string().optional(),
     metaDescription: z.string().optional(),

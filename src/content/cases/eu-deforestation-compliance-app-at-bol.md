@@ -7,6 +7,7 @@ background: "/assets/images/6aaba3eaa3f2f498092d46fb_ChatGPT Image Sep 17, 2026 
 technologies:
   - "react"
   - "storybook"
+ai: true
 video: "/assets/videos/flock-video-slomo.mp4"
 ---
 

@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import AiPage from '../views/AiPage';
+import { AI_CONTACT_EMAIL } from '../data/aiResults';
+---
+<Page
+  title="AI - Flock with Aigentic.io"
+  description="Je AI-pilot werkt. Maar draait hij al in productie? Flock brengt AI van pilot naar productie in je bedrijfsproces, op ons eigen platform Aigentic.io, gemeten op je eigen data."
+  og={{ title: 'Flock with Aigentic.io: AI van pilot naar productie' }}
+  contactEmail={AI_CONTACT_EMAIL}
+>
+  <AiPage />
+</Page>

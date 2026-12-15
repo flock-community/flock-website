@@ -12,6 +12,7 @@ import {
   type FeaturedEvent,
 } from '../components/HomeCards';
 import Img from '../components/Img';
+import { AI_RESULTS } from '../data/aiResults';
 import Section, { SectionTitle } from '../components/Section';
 import Team from '../components/Team';
 import VideoCard from '../components/VideoCard';
@@ -108,6 +109,45 @@ function ClientLogos({ clients }: { clients: Organisation[] }) {
   );
 }
 
+/** "AI bij Flock": the three AI results and a link to /ai */
+function AiBlock() {
+  return (
+    <Section className="relative mt-20 block bg-[#000] max-lg:mt-12 max-lg:block max-lg:py-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-30 -bottom-50 size-125 rounded-full bg-yellow max-md:hidden"
+      />
+      <Container size="medium" className="grid grid-cols-2 items-center gap-12 max-lg:grid-cols-1">
+        <div>
+          <p className="mb-0 text-[13px] font-bold tracking-[2px] text-yellow uppercase">AI bij Flock</p>
+          <h2 className="mt-3 text-left text-[44px]/[110%] max-lg:text-[36px] max-sm:text-[28px]">
+            Wat AI niet kan, doen wij wel. En wat AI wel kan,{' '}
+            <span className="text-yellow">brengen we naar productie.</span>
+          </h2>
+          <p className="max-w-130 text-body">
+            Met ons eigen platform Aigentic.io automatiseren we bedrijfsprocessen, gemeten op je eigen data. Drie
+            klanten gingen je voor.
+          </p>
+          <Button href="/ai" label="Zo werken we" variant="yellow" arrow className="mt-8 w-fit max-sm:mx-0" />
+        </div>
+        <div role="list" className="relative flex flex-col gap-3">
+          {AI_RESULTS.map((item) => (
+            <div role="listitem" key={item.client} className="flex items-center gap-6 bg-white px-6 py-5 text-black">
+              <span className="w-28 flex-none font-display text-[36px] max-sm:w-20 max-sm:text-[26px]">
+                {item.number}
+              </span>
+              <span>
+                <strong className="block">{item.client}</strong>
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
 export default function HomePage({ team, clients, video, quote, event, featuredCase, latestPost }: Props) {
   return (
     <>
@@ -173,6 +213,7 @@ export default function HomePage({ team, clients, video, quote, event, featuredC
           <ClientLogos clients={clients} />
         </div>
       </div>
+      <AiBlock />
       <Section variant="flush">
         <Container overlap>
           <SectionTitle>What&#x27;s Happening @ Flock.</SectionTitle>

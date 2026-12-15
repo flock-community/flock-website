@@ -37,12 +37,17 @@ export function CaseCard({ item, spaced }: { item: Case; spaced?: boolean }) {
 
 /** Large case card on the /cases overview */
 export function CaseItem({ item }: { item: Case }) {
-  const { title, technologies, thumbnail, color, summary, intro } = item.data;
+  const { title, technologies, thumbnail, color, summary, intro, ai } = item.data;
   const url = caseUrl(item);
   return (
     <div role="listitem" className="mt-5 mb-10 text-center" data-reveal="">
       <TagStrip>
         <Tag style={color ? { color } : undefined}>Case</Tag>
+        {ai && (
+          <a href="/ai" className="no-underline">
+            <Tag color="yellow">AI</Tag>
+          </a>
+        )}
       </TagStrip>
       <div className="flex flex-1 gap-13.5 border border-grey-800 bg-surface p-13.5 max-lg:flex-col max-lg:items-start max-lg:gap-2.5 max-md:p-6 max-sm:gap-5">
         {/* square frame on desktop, whatever the length of the text, so every case shows its picture at the same size */}

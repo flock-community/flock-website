@@ -14,6 +14,8 @@ export default defineConfig({
   // GitHub Pages serves /foo from foo.html
   build: { format: 'file' },
   trailingSlash: 'never',
+  // old case pages that moved
+  redirects: { '/cases/aigentic-your-tireless-ai-employee': '/ai' },
   // imageDimensions runs before pathPrefix: it reads the unprefixed image paths
   integrations: [react(), imageDimensions(), pathPrefix(process.env.PATH_PREFIX || '/')],
   // keep quotes as written: the original site doesn't use curly quotes

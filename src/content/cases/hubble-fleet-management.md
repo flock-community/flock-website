@@ -9,6 +9,7 @@ technologies:
   - "kotlin"
   - "react"
   - "springboot"
+ai: true
 video: "/assets/videos/flock-video-slomo.mp4"
 ---
 

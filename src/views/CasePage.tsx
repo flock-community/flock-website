@@ -1,4 +1,5 @@
 import type { Case } from '../lib/content';
+import Button from '../components/Button';
 import { CaseCard } from '../components/CaseCards';
 import Container from '../components/Container';
 import { HeroIntro } from '../components/Hero';
@@ -20,6 +21,9 @@ export default function CasePage({ item, body, others }: { item: Case; body: str
           </h1>
           <div className="mx-auto mb-12.5 flex flex-col items-center text-center">
             <HeroIntro>{c.intro}</HeroIntro>
+            {c.ai && (
+              <Button href="/ai" label="Meer over AI bij Flock" variant="yellow" arrow className="mt-8" />
+            )}
           </div>
         </Container>
         <Container className="max-lg:px-0">
