@@ -55,11 +55,19 @@ const TEXT = 'relative text-left text-body';
 function QuoteItem({ quote: q }: { quote: Quote }) {
   return (
     <div className="flex w-full items-start justify-start max-sm:gap-5">
-      <div className="relative mr-5 size-[94px] flex-none rounded-full border border-grey-500 p-[5px] max-sm:mr-0 max-sm:mb-2.5" data-reveal="">
+      <div
+        className="relative mr-5 size-[94px] flex-none rounded-full border border-grey-500 p-[5px] max-sm:mr-0 max-sm:mb-2.5"
+        data-reveal=""
+      >
         <Img src={q.photo} className="size-full rounded-full object-cover" sizes="82px" />
         {q.youtube && (
           // opens the video in a lightbox (src/scripts/modules/lightbox.js)
-          <a href="#" className="absolute -right-[5px] -bottom-[5px] flex size-8 items-center justify-center rounded-full bg-yellow transition-[scale] duration-400 ease-[cubic-bezier(.77,0,.175,1)] hover:scale-130" data-lightbox-youtube={q.youtube} aria-label="Bekijk de video">
+          <a
+            href="#"
+            className="absolute -right-[5px] -bottom-[5px] flex size-8 items-center justify-center rounded-full bg-yellow transition-[scale] duration-400 ease-[cubic-bezier(.77,0,.175,1)] hover:scale-130"
+            data-lightbox-youtube={q.youtube}
+            aria-label="Bekijk de video"
+          >
             <img src="/assets/images/66963b9386f5944659908122_play.svg" loading="lazy" alt="" className="w-3" />
           </a>
         )}
@@ -68,7 +76,12 @@ function QuoteItem({ quote: q }: { quote: Quote }) {
         <p className={TEXT}>{`"${q.text}"`}</p>
         <p className={`${TEXT} mb-0 font-bold uppercase`}>{q.name}</p>
         <div className="flex items-center">
-          <img src="/assets/images/60e2a82e7616f6b5b273b9f9_small-line.svg" loading="lazy" alt="" className="mr-2.5 mb-[3px] max-sm:hidden" />
+          <img
+            src="/assets/images/60e2a82e7616f6b5b273b9f9_small-line.svg"
+            loading="lazy"
+            alt=""
+            className="mr-2.5 mb-[3px] max-sm:hidden"
+          />
           <p className={`${TEXT} opacity-50`}>{q.role}</p>
         </div>
       </div>
@@ -81,16 +94,27 @@ export default function CommunityDaysPage({ slides, editions }: { slides: DaySli
     <>
       <DaysHeader
         raised
-        title={<>Flock.<br />Community Days<br /></>}
+        title={
+          <>
+            Flock.
+            <br />
+            Community Days
+            <br />
+          </>
+        }
         intro="De kracht van Flock. is de kracht van de Community. Twee keer per jaar nodigen we onze partners, collega's en klanten uit om een dag samen te werken in ons kantoor, om anderen te inspireren en zelf geïnspireerd te raken. "
         video={<YouTube id="HxcXG6r8SBM" title="FLOCK Community Day Film 2024" ratio={0.5617021276595745} />}
       />
       <Summary items={SUMMARY} spaced />
       <Section>
         <Container size="small">
-          <h2 className="mt-5 mb-10.5 text-left max-sm:text-[35px]/[31px]" data-reveal="">Inspirerende inzichten</h2>
+          <h2 className="mt-5 mb-10.5 text-left max-sm:text-[35px]/[31px]" data-reveal="">
+            Inspirerende inzichten
+          </h2>
           <div className="flex flex-col items-start justify-start gap-12 max-sm:items-center">
-            {QUOTES.map((quote) => <QuoteItem key={quote.name} quote={quote} />)}
+            {QUOTES.map((quote) => (
+              <QuoteItem key={quote.name} quote={quote} />
+            ))}
           </div>
         </Container>
       </Section>

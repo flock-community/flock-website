@@ -119,7 +119,17 @@ function imageExists(sitePath) {
   );
 }
 
-const IMAGE_FIELDS = ['image', 'thumbnail', 'background', 'logo', 'caseImage', 'photo', 'popupPhoto', 'talkImage', 'ogImage'];
+const IMAGE_FIELDS = [
+  'image',
+  'thumbnail',
+  'background',
+  'logo',
+  'caseImage',
+  'photo',
+  'popupPhoto',
+  'talkImage',
+  'ogImage',
+];
 
 function collectionIds(collection) {
   const dir = path.join(ROOT, 'src/content', collection);
@@ -141,7 +151,10 @@ function checkContent(file) {
   for (const field of IMAGE_FIELDS) {
     const val = fm[field];
     if (typeof val === 'string' && val.startsWith('/assets/images/') && !imageExists(val)) {
-      fail(file, `front matter "${field}: ${val}" points to a missing image (expected in src/assets/images/ or public/assets/images/).`);
+      fail(
+        file,
+        `front matter "${field}: ${val}" points to a missing image (expected in src/assets/images/ or public/assets/images/).`,
+      );
     }
   }
 

@@ -51,7 +51,7 @@ export function initCarousel(root) {
   const settle = () => {
     busy = false;
     if (index < count || index >= 2 * count) {
-      index = ((index - count) % count + count) % count + count;
+      index = ((((index - count) % count) + count) % count) + count;
       setTransition(false);
       render();
     }
@@ -76,7 +76,10 @@ export function initCarousel(root) {
     el.setAttribute('aria-label', label);
     el.addEventListener('click', () => go(step));
     el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(step); }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        go(step);
+      }
     });
   };
   bind(findControl(root, '[data-carousel-prev]'), -1, 'Vorige');
@@ -102,15 +105,29 @@ export function initCarousel(root) {
     startX = null;
     root.classList.remove('is-dragging');
     if (Math.abs(dx) > SWIPE_THRESHOLD) go(dx < 0 ? 1 : -1);
-    else { setTransition(true); render(); }
+    else {
+      setTransition(true);
+      render();
+    }
   });
   // a drag shouldn't also count as a click on a link inside a slide
-  root.addEventListener('click', (e) => {
-    if (Math.abs(dx) > 3) { e.preventDefault(); e.stopPropagation(); dx = 0; }
-  }, true);
+  root.addEventListener(
+    'click',
+    (e) => {
+      if (Math.abs(dx) > 3) {
+        e.preventDefault();
+        e.stopPropagation();
+        dx = 0;
+      }
+    },
+    true,
+  );
   root.addEventListener('dragstart', (e) => e.preventDefault());
 
-  window.addEventListener('resize', () => { setTransition(false); render(); });
+  window.addEventListener('resize', () => {
+    setTransition(false);
+    render();
+  });
 }
 
 export function initCarousels() {

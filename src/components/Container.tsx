@@ -16,12 +16,13 @@ const OVERLAP = {
 
 export type ContainerSize = keyof typeof SIZES;
 
-export const containerClass = (size: ContainerSize = 'wide', overlap = false, className?: string) => cn(
-  'relative z-2 mx-auto w-full max-w-400 px-12.5 max-lg:max-w-none max-lg:px-5 max-md:px-0',
-  SIZES[size],
-  overlap && OVERLAP[size],
-  className,
-);
+export const containerClass = (size: ContainerSize = 'wide', overlap = false, className?: string) =>
+  cn(
+    'relative z-2 mx-auto w-full max-w-400 px-12.5 max-lg:max-w-none max-lg:px-5 max-md:px-0',
+    SIZES[size],
+    overlap && OVERLAP[size],
+    className,
+  );
 
 type Props = { as?: ElementType; size?: ContainerSize; overlap?: boolean; className?: string; children: ReactNode };
 

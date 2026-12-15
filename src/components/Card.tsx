@@ -9,4 +9,11 @@ export const CARD_IMAGE = 'mt-5 mb-7.5 w-full object-cover';
 export const EVENT_LOGO = 'mb-2.5 ml-2.5 h-[37px] w-auto max-w-25';
 
 /** The line pattern as a layer behind a section's or box's content (give that a z-index) */
-export const PATTERN_LINES = <img src="/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg" loading="lazy" alt="" className="pointer-events-none absolute inset-0 z-0 size-full object-cover" />;
+export const PATTERN_LINES = (
+  <img
+    src="/assets/images/60e2dca9460a6273046e82d4_Pattern2.svg"
+    loading="lazy"
+    alt=""
+    className="pointer-events-none absolute inset-0 z-0 size-full object-cover"
+  />
+);

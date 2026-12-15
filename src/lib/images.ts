@@ -32,7 +32,11 @@ export const encodePath = (path = '') => encodeURI(path).replace(/,/g, '%2C');
 
 const fileName = (src: string) => {
   const name = src.split('/').pop() ?? '';
-  try { return decodeURIComponent(name); } catch { return name; }
+  try {
+    return decodeURIComponent(name);
+  } catch {
+    return name;
+  }
 };
 
 /** true for a site path of an image handled by the image pipeline */
@@ -44,21 +48,24 @@ export const isOptimized = (src: string) => src.startsWith('/assets/images/') &&
  */
 export function optimizeImage(src: string): Promise<OptimizedImage | null> {
   if (!cache.has(src)) {
-    cache.set(src, (async () => {
-      const load = src.startsWith('/assets/images/') && byName.get(fileName(src));
-      if (!load) return null;
-      const meta = (await load()).default;
-      const max = Math.min(meta.width, WIDTHS.at(-1)!);
-      const widths = [...WIDTHS.filter((w) => w < max), max];
-      const image = await getImage({ src: meta, widths, format: 'webp' });
-      return {
-        src: image.src,
-        srcset: image.srcSet.attribute,
-        width: max,
-        height: Math.round((meta.height * max) / meta.width),
-        aspectRatio: `${meta.width} / ${meta.height}`,
-      };
-    })());
+    cache.set(
+      src,
+      (async () => {
+        const load = src.startsWith('/assets/images/') && byName.get(fileName(src));
+        if (!load) return null;
+        const meta = (await load()).default;
+        const max = Math.min(meta.width, WIDTHS.at(-1)!);
+        const widths = [...WIDTHS.filter((w) => w < max), max];
+        const image = await getImage({ src: meta, widths, format: 'webp' });
+        return {
+          src: image.src,
+          srcset: image.srcSet.attribute,
+          width: max,
+          height: Math.round((meta.height * max) / meta.width),
+          aspectRatio: `${meta.width} / ${meta.height}`,
+        };
+      })(),
+    );
   }
   return cache.get(src)!;
 }

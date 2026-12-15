@@ -8,22 +8,27 @@ const base = CANDIDATE;
 
 /** Text of the carousel slide aligned with the left edge of its container (null while moving). */
 async function leftmostSlideText(page, container) {
-  return page.locator(container).first().evaluate((root) => {
-    const left = root.getBoundingClientRect().left;
-    const slides = [...root.querySelectorAll('[data-carousel-track] > *')];
-    const best = slides
-      .map((s) => ({ s, d: Math.abs(s.getBoundingClientRect().left - left) }))
-      .sort((a, b) => a.d - b.d)[0];
-    return best.d < 2 ? best.s.textContent.replace(/\s+/g, ' ').trim() : null;
-  });
+  return page
+    .locator(container)
+    .first()
+    .evaluate((root) => {
+      const left = root.getBoundingClientRect().left;
+      const slides = [...root.querySelectorAll('[data-carousel-track] > *')];
+      const best = slides
+        .map((s) => ({ s, d: Math.abs(s.getBoundingClientRect().left - left) }))
+        .sort((a, b) => a.d - b.d)[0];
+      return best.d < 2 ? best.s.textContent.replace(/\s+/g, ' ').trim() : null;
+    });
 }
 
 async function settledSlide(page, container, predicate) {
   let text;
-  await expect.poll(async () => {
-    text = await leftmostSlideText(page, container);
-    return text !== null && predicate(text);
-  }).toBe(true);
+  await expect
+    .poll(async () => {
+      text = await leftmostSlideText(page, container);
+      return text !== null && predicate(text);
+    })
+    .toBe(true);
   return text;
 }
 
@@ -104,10 +109,13 @@ test.describe('behaviour', () => {
       await page.locator('[data-carousel-prev]').first().click();
       const last = await settledSlide(page, container, (t) => t !== first);
       // (slide counters are hard-coded text like "4/6", so compare with the last real slide)
-      const lastReal = await page.locator(container).first().evaluate((root) => {
-        const real = [...root.querySelectorAll('[data-carousel-track] > :not([data-clone])')];
-        return real.at(-1).textContent.replace(/\s+/g, ' ').trim();
-      });
+      const lastReal = await page
+        .locator(container)
+        .first()
+        .evaluate((root) => {
+          const real = [...root.querySelectorAll('[data-carousel-track] > :not([data-clone])')];
+          return real.at(-1).textContent.replace(/\s+/g, ' ').trim();
+        });
       expect(last).toBe(lastReal);
     });
   }
@@ -161,10 +169,14 @@ test.describe('behaviour', () => {
     page.on('request', (r) => requests.push(r.url()));
     await openPage(page, `${base}/`, VIEWPORTS.desktop);
     await page.mouse.wheel(0, 100);
-    await expect.poll(() =>
-      requests.some((u) => u.includes('googletagmanager.com/gtag/js?id=G-WGKT6FV836') || u.includes('/wvxwa3jtwetc'))
-      && requests.some((u) => u.includes('static.userback.io/widget/v1.js'))
-    ).toBe(true);
+    await expect
+      .poll(
+        () =>
+          requests.some(
+            (u) => u.includes('googletagmanager.com/gtag/js?id=G-WGKT6FV836') || u.includes('/wvxwa3jtwetc'),
+          ) && requests.some((u) => u.includes('static.userback.io/widget/v1.js')),
+      )
+      .toBe(true);
     expect(await page.evaluate(() => window.Userback?.access_token)).toBe('A-z0STPwlmqAf1rB51YZLG8Z2bb');
   });
 });

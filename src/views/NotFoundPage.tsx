@@ -6,7 +6,10 @@ export default function NotFoundPage() {
   return (
     <div className="flex max-h-full w-screen max-w-full items-center justify-center py-50">
       {/* written as HTML: React would add a <link rel="preload"> for the (non-lazy) image */}
-      <div className="relative z-2 mb-[15px] flex w-65 flex-col text-center" dangerouslySetInnerHTML={{ __html: CONTENT }} />
+      <div
+        className="relative z-2 mb-[15px] flex w-65 flex-col text-center"
+        dangerouslySetInnerHTML={{ __html: CONTENT }}
+      />
       <HeroVideo />
     </div>
   );

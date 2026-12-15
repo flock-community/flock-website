@@ -2,7 +2,6 @@
    reveal. Everything else is styled with utilities in the markup; Tailwind's own reset
    (preflight) is not used, these rules take its place. */
 @layer base {
-
   * {
     box-sizing: border-box;
   }
@@ -20,7 +19,18 @@
     overflow-x: hidden;
   }
 
-  article, aside, details, figcaption, figure, footer, header, main, menu, nav, section, summary {
+  article,
+  aside,
+  details,
+  figcaption,
+  figure,
+  footer,
+  header,
+  main,
+  menu,
+  nav,
+  section,
+  summary {
     display: block;
   }
 
@@ -29,7 +39,10 @@
     display: contents;
   }
 
-  audio, canvas, progress, video {
+  audio,
+  canvas,
+  progress,
+  video {
     vertical-align: baseline;
     display: inline-block;
   }
@@ -46,11 +59,13 @@
     background-color: transparent;
   }
 
-  a:active, a:hover {
+  a:active,
+  a:hover {
     outline: 0;
   }
 
-  b, strong {
+  b,
+  strong {
     font-weight: bold;
   }
 
@@ -58,15 +73,20 @@
     font-size: 80%;
   }
 
-  sub, sup {
+  sub,
+  sup {
     vertical-align: baseline;
     font-size: 75%;
     line-height: 0;
     position: relative;
   }
 
-  sup { top: -.5em; }
-  sub { bottom: -.25em; }
+  sup {
+    top: -0.5em;
+  }
+  sub {
+    bottom: -0.25em;
+  }
 
   img {
     border: 0;
@@ -87,7 +107,11 @@
     height: 0;
   }
 
-  button, input, optgroup, select, textarea {
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
     color: inherit;
     font: inherit;
     margin: 0;
@@ -110,18 +134,36 @@
     border-spacing: 0;
   }
 
-  td, th {
+  td,
+  th {
     padding: 0;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     margin-bottom: 10px;
     font-weight: bold;
   }
 
-  h4 { margin-top: 10px; font-size: 18px; line-height: 24px; }
-  h5 { margin-top: 10px; font-size: 14px; line-height: 20px; }
-  h6 { margin-top: 10px; font-size: 12px; line-height: 18px; }
+  h4 {
+    margin-top: 10px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+  h5 {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  h6 {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 18px;
+  }
 
   p {
     margin-top: 0;
@@ -145,7 +187,8 @@
     margin-top: 5px;
   }
 
-  ul, ol {
+  ul,
+  ol {
     margin-top: 0;
     margin-bottom: 10px;
     padding-left: 40px;
@@ -162,22 +205,31 @@
     background: var(--color-yellow);
   }
 
-  ::-webkit-scrollbar { width: 12px; }
-  ::-webkit-scrollbar-track { background: var(--color-page-dark); }
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-page-dark);
+  }
   ::-webkit-scrollbar-thumb,
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-yellow); height: 15vh; }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-yellow);
+    height: 15vh;
+  }
 
   body {
     background-color: var(--color-page);
     color: #333;
-    font-family: Roboto Condensed, sans-serif;
+    font-family:
+      Roboto Condensed,
+      sans-serif;
     font-size: 14px;
     line-height: 20px;
   }
 
   h1 {
     color: var(--color-fg);
-    letter-spacing: .6px;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
     margin-top: 20px;
     margin-bottom: 10px;
@@ -200,7 +252,7 @@
 
   h3 {
     color: var(--color-fg);
-    letter-spacing: .6px;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
     margin-top: 20px;
     margin-bottom: 10px;
@@ -212,7 +264,7 @@
 
   h4 {
     color: var(--color-fg);
-    letter-spacing: .6px;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
     margin-top: 10px;
     margin-bottom: 10px;
@@ -268,7 +320,7 @@
     background-color: var(--color-black);
     color: #fff;
     text-align: center;
-    letter-spacing: .6px;
+    letter-spacing: 0.6px;
     text-transform: none;
     border-left: 0 solid #000;
     margin-top: 20px;
@@ -283,32 +335,35 @@
 
   @media screen and (max-width: 991px) {
     h2 {
-        font-size: 6vw;
-      }
+      font-size: 6vw;
+    }
   }
 
   @media screen and (max-width: 479px) {
     h1 {
-        font-size: 33px;
-        line-height: 36px;
-      }
+      font-size: 33px;
+      line-height: 36px;
+    }
 
     h2 {
-        text-align: center;
-        font-size: 32px;
-      }
+      text-align: center;
+      font-size: 32px;
+    }
 
     h3 {
-        font-size: 24px;
-        line-height: 26px;
-      }
+      font-size: 24px;
+      line-height: 26px;
+    }
   }
 
   /* Scroll reveal (src/scripts/modules/reveal.js adds .is-in). Backwards fill only, so once
      finished the element is back on its own styles. Off for reduced motion. */
 
   @keyframes reveal {
-    from { opacity: 0; transform: translateY(30px) scale(.8); }
+    from {
+      opacity: 0;
+      transform: translateY(30px) scale(0.8);
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -318,7 +373,7 @@
     }
 
     [data-reveal].is-in {
-      animation: reveal 1s var(--ease-out-cubic) .3s backwards;
+      animation: reveal 1s var(--ease-out-cubic) 0.3s backwards;
     }
   }
 }

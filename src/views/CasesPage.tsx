@@ -14,13 +14,25 @@ export default function CasesPage({ cases }: { cases: Case[] }) {
       <HeroVideo src={SLOMO_REVERSE} />
       <Hero
         title="Frontrunners"
-        intro={<HeroIntro>Optimale oplossingen voor complexe vraagstukken<br />&zwj;<br />React, Vue, Angular, Java, Web Components, Scala, Zio, Springboot, Kotlin<br /><br /> You name it, we know it!</HeroIntro>}
-       />
+        intro={
+          <HeroIntro>
+            Optimale oplossingen voor complexe vraagstukken
+            <br />
+            &zwj;
+            <br />
+            React, Vue, Angular, Java, Web Components, Scala, Zio, Springboot, Kotlin
+            <br />
+            <br /> You name it, we know it!
+          </HeroIntro>
+        }
+      />
       <Checkboxes checks={CHECKS} />
       <Container>
         <h2 className="sr-only">Cases</h2>
         <div role="list" className="flex w-full flex-wrap justify-center">
-          {cases.map((item) => <CaseItem key={item.id} item={item} />)}
+          {cases.map((item) => (
+            <CaseItem key={item.id} item={item} />
+          ))}
         </div>
       </Container>
     </Section>

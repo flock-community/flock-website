@@ -7,7 +7,13 @@ const SIZES = '(max-width: 479px) 87vw, (max-width: 767px) 85vw, (max-width: 991
 export function GallerySlide({ slide, n, total }: { slide: Slide; n: number; total: number }) {
   const s = slide.data;
   return (
-    <CarouselSlide n={n} total={total} tag="top" pattern="box" media={<SlidePhoto src={s.image} alt={s.imageAlt || s.title} sizes={SIZES} />}>
+    <CarouselSlide
+      n={n}
+      total={total}
+      tag="top"
+      pattern="box"
+      media={<SlidePhoto src={s.image} alt={s.imageAlt || s.title} sizes={SIZES} />}
+    >
       <h3>{s.title}</h3>
       <p>{s.text}</p>
     </CarouselSlide>

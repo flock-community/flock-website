@@ -26,9 +26,16 @@ export function initNav(root = document) {
 
   toggle.addEventListener('click', () => (isOpen() ? close() : open()));
   toggle.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle.click(); }
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggle.click();
+    }
   });
   nav.querySelector('[data-nav-close]')?.addEventListener('click', close);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) close(); });
-  menu.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) close();
+  });
+  menu.addEventListener('click', (e) => {
+    if (e.target.closest('a')) close();
+  });
 }

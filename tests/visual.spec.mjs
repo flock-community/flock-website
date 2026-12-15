@@ -18,18 +18,39 @@ const MASK = ['iframe', 'video', '[data-youtube]'];
 
 // Pages that are meant to look different from the baseline in this change, with the reason.
 // Empty this list when the change is published (the new baseline then includes them).
-const HOME_CARDS = 'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card';
-const CTA_GAP = 'the button below "Abonneer op ons kanaal" / "Fly Higher with us?" sits 40px below the text instead of 400px';
-const VACANCY = 'the vacancy card is rebuilt as one centred card (its old layout relied on offsets cancelling each other); the yellow play icon is the video\'s play button; ' + CTA_GAP;
+const HOME_CARDS =
+  'the three cards at the bottom share one layout: same height, centred titles, buttons inside the card';
+const CTA_GAP =
+  'the button below "Abonneer op ons kanaal" / "Fly Higher with us?" sits 40px below the text instead of 400px';
+const VACANCY =
+  "the vacancy card is rebuilt as one centred card (its old layout relied on offsets cancelling each other); the yellow play icon is the video's play button; " +
+  CTA_GAP;
 const INTENDED = {
   '/events @ mobile': 'the checkmark row uses the compact phone style, as on /cases',
-  ...Object.fromEntries(['desktop', 'landscape', 'tablet'].map((v) => [`/over-ons @ ${v}`, 'the three photo blocks share one layout (the last photo gets the same 20px top margin as the others)'])),
-  ...Object.fromEntries(Object.keys(VIEWPORTS).flatMap((v) => [[`/ @ ${v}`, HOME_CARDS], [`/werken-bij @ ${v}`, VACANCY], [`/flock-tv @ ${v}`, CTA_GAP]])),
+  ...Object.fromEntries(
+    ['desktop', 'landscape', 'tablet'].map((v) => [
+      `/over-ons @ ${v}`,
+      'the three photo blocks share one layout (the last photo gets the same 20px top margin as the others)',
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.keys(VIEWPORTS).flatMap((v) => [
+      [`/ @ ${v}`, HOME_CARDS],
+      [`/werken-bij @ ${v}`, VACANCY],
+      [`/flock-tv @ ${v}`, CTA_GAP],
+    ]),
+  ),
 };
 // Pages whose scaled photos anti-alias a few hundred pixels differently at the same size and
 // position (one row at a photo's edge, or logos 0.01px apart): a higher limit, by the start of
 // the test id.
-const TOLERANCE = { '/blog @ mobile': 400, '/blog-technisch @ mobile': 400, '/cases/': 400, '/flock-hack-days @ mobile': 400, '/netwerk @ desktop': 2000 };
+const TOLERANCE = {
+  '/blog @ mobile': 400,
+  '/blog-technisch @ mobile': 400,
+  '/cases/': 400,
+  '/flock-hack-days @ mobile': 400,
+  '/netwerk @ desktop': 2000,
+};
 const maxDiff = (id) => Object.entries(TOLERANCE).find(([start]) => id.startsWith(start))?.[1] ?? MAX_DIFF_PIXELS;
 
 test.skip(!existsSync(BASELINE_DIR), 'no baseline: run `npm run baseline` first');
@@ -38,10 +59,12 @@ async function screenshot(browser, url, viewport) {
   const page = await browser.newPage();
   await preparePage(page, url, viewport);
   // masked videos hide their container's size, which crops the video: compare it separately
-  const videoBoxes = await page.evaluate(() => [...document.querySelectorAll('video')].map((v) => {
-    const r = v.parentElement.getBoundingClientRect();
-    return [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round).join(',');
-  }));
+  const videoBoxes = await page.evaluate(() =>
+    [...document.querySelectorAll('video')].map((v) => {
+      const r = v.parentElement.getBoundingClientRect();
+      return [r.left + scrollX, r.top + scrollY, r.width, r.height].map(Math.round).join(',');
+    }),
+  );
   const png = await page.screenshot({
     fullPage: true,
     animations: 'disabled',
@@ -64,7 +87,8 @@ function pad(img, w, h) {
 
 /** First and last row with a differing (red) pixel in pixelmatch's diff image. */
 function diffRows(diff) {
-  let first = -1, last = -1;
+  let first = -1,
+    last = -1;
   for (let y = 0; y < diff.height; y++) {
     for (let x = 0; x < diff.width; x++) {
       const i = (y * diff.width + x) * 4;
@@ -90,7 +114,10 @@ for (const path of SELECTED_PAGES) {
       const w = Math.max(a.width, b.width);
       const h = Math.max(a.height, b.height);
       const diff = new PNG({ width: w, height: h });
-      const changed = pixelmatch(pad(a, w, h).data, pad(b, w, h).data, diff.data, w, h, { threshold: 0.1, includeAA: false });
+      const changed = pixelmatch(pad(a, w, h).data, pad(b, w, h).data, diff.data, w, h, {
+        threshold: 0.1,
+        includeAA: false,
+      });
       const ratio = changed / (w * h);
 
       let where = '';
@@ -109,7 +136,9 @@ for (const path of SELECTED_PAGES) {
       }
       expect.soft(b.height, 'page height').toBe(a.height);
       expect.soft(b.videoBoxes, 'video containers (x,y,w,h)').toEqual(a.videoBoxes);
-      expect(changed, `${changed} pixels (${(ratio * 100).toFixed(3)}%) differ${where}`).toBeLessThanOrEqual(maxDiff(id));
+      expect(changed, `${changed} pixels (${(ratio * 100).toFixed(3)}%) differ${where}`).toBeLessThanOrEqual(
+        maxDiff(id),
+      );
     });
   }
 }

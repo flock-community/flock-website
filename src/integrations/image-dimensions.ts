@@ -14,15 +14,18 @@ const sizes = new Map<string, Promise<{ width: number; height: number } | null>>
 /** intrinsic size of a file in public/, by its site path ("/assets/images/x.png") */
 function sizeOf(publicDir: string, src: string) {
   if (!sizes.has(src)) {
-    sizes.set(src, (async () => {
-      if (!src.startsWith('/') || src.startsWith('//')) return null;
-      try {
-        const { width, height } = await imageMetadata(await readFile(join(publicDir, decodeURIComponent(src))), src);
-        return width && height ? { width: Math.round(width), height: Math.round(height) } : null;
-      } catch {
-        return null;
-      }
-    })());
+    sizes.set(
+      src,
+      (async () => {
+        if (!src.startsWith('/') || src.startsWith('//')) return null;
+        try {
+          const { width, height } = await imageMetadata(await readFile(join(publicDir, decodeURIComponent(src))), src);
+          return width && height ? { width: Math.round(width), height: Math.round(height) } : null;
+        } catch {
+          return null;
+        }
+      })(),
+    );
   }
   return sizes.get(src)!;
 }
@@ -44,7 +47,9 @@ export default function imageDimensions(): AstroIntegration {
   return {
     name: 'image-dimensions',
     hooks: {
-      'astro:config:done': ({ config }) => { publicDir = fileURLToPath(config.publicDir); },
+      'astro:config:done': ({ config }) => {
+        publicDir = fileURLToPath(config.publicDir);
+      },
       'astro:build:done': async ({ dir }) => {
         for await (const file of htmlFiles(fileURLToPath(dir))) {
           await writeFile(file, await addImageDimensions(await readFile(file, 'utf8'), publicDir));
