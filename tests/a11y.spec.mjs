@@ -2,12 +2,38 @@
 // rewrite).
 import { test, expect } from '@playwright/test';
 import { CANDIDATE, SELECTED_PAGES, VIEWPORTS } from './support/pages.mjs';
-import { routeOffline } from './support/routes.mjs';
-import { preparePage } from './support/snapshot.mjs';
+import { loadAllImages, openPage } from './support/snapshot.mjs';
+
+async function inspectImagesAndOverflow(page) {
+  await loadAllImages(page);
+  return page.evaluate(() => ({
+    images: [...document.images]
+      .filter((i) => new URL(i.currentSrc || i.src).origin === location.origin)
+      .map((i) => ({
+        src: decodeURI(new URL(i.currentSrc || i.src).pathname),
+        natural: i.naturalWidth,
+        shown: i.getBoundingClientRect().width,
+        smallest: Math.min(...(i.srcset ? i.srcset.split(',').map((c) => parseInt(c.trim().split(/\s+/)[1], 10)) : [i.naturalWidth])),
+      })),
+    overflow: document.documentElement.scrollWidth - window.innerWidth,
+  }));
+}
+
+function assertImagesAndOverflow({ images, overflow }) {
+  // local raster images are served as WebP from /_astro/ (SVGs as they are)
+  expect(images.filter((i) => !/\.svg$|^\/_astro\/.+\.webp$/.test(i.src)).map((i) => i.src)).toEqual([]);
+  // the chosen file is at most twice as wide as shown (unless it is the smallest available)
+  expect(images
+    .filter((i) => i.shown > 0 && !i.src.endsWith('.svg') && i.natural > i.shown * 2 && i.natural > i.smallest)
+    .map((i) => `${i.src}: ${i.natural}px shown at ${Math.round(i.shown)}px`)).toEqual([]);
+  // no horizontal overflow (catches broken responsive layouts)
+  expect(overflow).toBeLessThanOrEqual(0);
+}
 
 for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
   test.describe(`a11y ${path}`, () => {
     let report;
+    let desktopLayout;
     let pageErrors;
     let failedRequests;
 
@@ -30,8 +56,7 @@ for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
           failedRequests.push(`${res.status()} ${url.pathname}`);
         }
       });
-      await routeOffline(page);
-      await page.goto(CANDIDATE + path, { waitUntil: 'load' });
+      await openPage(page, CANDIDATE + path);
       report = await page.evaluate(() => {
         const describe = (el) => el.outerHTML.slice(0, 160);
         const name = (el) => (el.getAttribute('aria-label')
@@ -64,6 +89,7 @@ for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
             .filter((v) => !v.getAttribute('width') || !v.getAttribute('height')).map(describe),
         };
       });
+      desktopLayout = await inspectImagesAndOverflow(page);
       await page.close();
     });
 
@@ -80,31 +106,13 @@ for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
       expect(pageErrors).toEqual([]);
       expect(failedRequests).toEqual([]);
     });
-  });
-}
-
-// Images: optimized by Astro (src/lib/images.ts) and no larger than needed.
-for (const path of [...SELECTED_PAGES, '/does-not-exist']) {
-  for (const viewport of ['desktop', 'mobile']) {
-    test(`images ${path} @ ${viewport} are optimized and sized for their display`, async ({ page }) => {
-      await preparePage(page, CANDIDATE + path, VIEWPORTS[viewport]);
-      const images = await page.evaluate(() => [...document.images]
-        .filter((i) => new URL(i.currentSrc || i.src).origin === location.origin)
-        .map((i) => ({
-          src: decodeURI(new URL(i.currentSrc || i.src).pathname),
-          natural: i.naturalWidth,
-          shown: i.getBoundingClientRect().width,
-          smallest: Math.min(...(i.srcset ? i.srcset.split(',').map((c) => parseInt(c.trim().split(/\s+/)[1], 10)) : [i.naturalWidth])),
-        })));
-      // local raster images are served as WebP from /_astro/ (SVGs as they are)
-      expect(images.filter((i) => !/\.svg$|^\/_astro\/.+\.webp$/.test(i.src)).map((i) => i.src)).toEqual([]);
-      // the chosen file is at most twice as wide as shown (unless it is the smallest available)
-      expect(images
-        .filter((i) => i.shown > 0 && !i.src.endsWith('.svg') && i.natural > i.shown * 2 && i.natural > i.smallest)
-        .map((i) => `${i.src}: ${i.natural}px shown at ${Math.round(i.shown)}px`)).toEqual([]);
-      // no horizontal overflow (catches broken responsive layouts)
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
+    test('images and layout @ desktop are optimized and fit viewport', () => {
+      assertImagesAndOverflow(desktopLayout);
     });
-  }
+  });
+
+  test(`images and layout ${path} @ mobile are optimized and fit viewport`, async ({ page }) => {
+    await openPage(page, CANDIDATE + path, VIEWPORTS.mobile);
+    assertImagesAndOverflow(await inspectImagesAndOverflow(page));
+  });
 }

@@ -1,7 +1,7 @@
 // Interactive features: menu, carousels, lightbox, pop-ups, load more, animations, embeds.
 import { test, expect } from '@playwright/test';
 import { CANDIDATE, VIEWPORTS } from './support/pages.mjs';
-import { preparePage } from './support/snapshot.mjs';
+import { openPage } from './support/snapshot.mjs';
 import { routeOffline } from './support/routes.mjs';
 
 const base = CANDIDATE;
@@ -51,7 +51,7 @@ test.describe('behaviour', () => {
   });
 
   test('footer marquee scrolls continuously', async ({ page }) => {
-    await preparePage(page, `${base}/contact`, VIEWPORTS.desktop);
+    await openPage(page, `${base}/contact`, VIEWPORTS.desktop);
     const marquee = page.locator('[data-marquee]').first();
     // (not scrollIntoViewIfNeeded: a moving element never becomes "stable")
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -65,7 +65,7 @@ test.describe('behaviour', () => {
   });
 
   test('menu button opens and closes the navigation', async ({ page }) => {
-    await preparePage(page, `${base}/`, VIEWPORTS.desktop);
+    await openPage(page, `${base}/`, VIEWPORTS.desktop);
     const link = page.locator('#nav-menu a', { hasText: 'Over ons' });
     await expect(link).toBeHidden();
     await page.locator('[data-nav-toggle]').click();
@@ -76,7 +76,7 @@ test.describe('behaviour', () => {
   });
 
   test('menu works on mobile too', async ({ page }) => {
-    await preparePage(page, `${base}/cases`, VIEWPORTS.mobile);
+    await openPage(page, `${base}/cases`, VIEWPORTS.mobile);
     const link = page.locator('#nav-menu a', { hasText: 'Contact' });
     await expect(link).toBeHidden();
     await page.locator('[data-nav-toggle]').click();
@@ -90,7 +90,7 @@ test.describe('behaviour', () => {
     ['/over-ons', '[data-carousel]'],
   ]) {
     test(`carousel on ${path} navigates with next/prev and loops`, async ({ page }) => {
-      await preparePage(page, `${base}${path}`, VIEWPORTS.desktop);
+      await openPage(page, `${base}${path}`, VIEWPORTS.desktop);
       const section = page.locator(container).first();
       await section.scrollIntoViewIfNeeded();
       const first = await settledSlide(page, container, () => true);
@@ -113,7 +113,7 @@ test.describe('behaviour', () => {
   }
 
   test('netwerk "Load more" reveals the remaining speakers', async ({ page }) => {
-    await preparePage(page, `${base}/netwerk`, VIEWPORTS.desktop);
+    await openPage(page, `${base}/netwerk`, VIEWPORTS.desktop);
     const speakers = page.locator('#speakers > *');
     await expect(speakers).toHaveCount(4);
     const more = page.locator('[data-load-more]');
@@ -125,7 +125,7 @@ test.describe('behaviour', () => {
   });
 
   test('netwerk speaker pop-up opens and closes', async ({ page }) => {
-    await preparePage(page, `${base}/netwerk`, VIEWPORTS.desktop);
+    await openPage(page, `${base}/netwerk`, VIEWPORTS.desktop);
     const item = page.locator('#speakers > *').first();
     const popup = item.locator('[data-popup]');
     await expect(popup).toBeHidden();
@@ -141,7 +141,7 @@ test.describe('behaviour', () => {
   });
 
   test('community days video opens in a lightbox', async ({ page }) => {
-    await preparePage(page, `${base}/flock-community-days`, VIEWPORTS.desktop);
+    await openPage(page, `${base}/flock-community-days`, VIEWPORTS.desktop);
     // the page embeds the same video elsewhere, so count visible instances
     const video = page.locator('iframe[src*="_x3TibVmAHY"]:visible');
     const before = await video.count();
@@ -152,16 +152,19 @@ test.describe('behaviour', () => {
   });
 
   test('team cards on werken-bij are shuffled and limited to 7', async ({ page }) => {
-    await preparePage(page, `${base}/werken-bij`, VIEWPORTS.desktop);
+    await openPage(page, `${base}/werken-bij`, VIEWPORTS.desktop);
     await expect(page.locator('[data-team-shuffle] > *')).toHaveCount(7);
   });
 
   test('Google Analytics and Userback are installed', async ({ page }) => {
     const requests = [];
     page.on('request', (r) => requests.push(r.url()));
-    await preparePage(page, `${base}/`, VIEWPORTS.desktop);
-    expect(requests.some((u) => u.includes('googletagmanager.com/gtag/js?id=G-WGKT6FV836') || u.includes('/wvxwa3jtwetc'))).toBe(true);
-    expect(requests.some((u) => u.includes('static.userback.io/widget/v1.js'))).toBe(true);
+    await openPage(page, `${base}/`, VIEWPORTS.desktop);
+    await page.mouse.wheel(0, 100);
+    await expect.poll(() =>
+      requests.some((u) => u.includes('googletagmanager.com/gtag/js?id=G-WGKT6FV836') || u.includes('/wvxwa3jtwetc'))
+      && requests.some((u) => u.includes('static.userback.io/widget/v1.js'))
+    ).toBe(true);
     expect(await page.evaluate(() => window.Userback?.access_token)).toBe('A-z0STPwlmqAf1rB51YZLG8Z2bb');
   });
 });
@@ -184,7 +187,7 @@ for (const path of ['/flock-tv', '/flock-hack-days']) {
   test(`YouTube videos on ${path} load the player only when clicked`, async ({ page }) => {
     const requests = [];
     page.on('request', (r) => requests.push(r.url()));
-    await preparePage(page, `${CANDIDATE}${path}`, VIEWPORTS.desktop);
+    await openPage(page, `${CANDIDATE}${path}`, VIEWPORTS.desktop);
     expect(requests.filter((u) => u.includes('youtube.com/embed'))).toEqual([]);
     const button = page.locator('button[data-youtube]:visible').first();
     const id = await button.getAttribute('data-youtube');

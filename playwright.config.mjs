@@ -6,12 +6,14 @@ export default defineConfig({
   // the visual suite compares with a local baseline build (npm run baseline); not on CI
   testIgnore: process.env.CI ? ['visual.spec.mjs'] : [],
   fullyParallel: true,
-  workers: process.env.CI ? 2 : 6,
+  workers: process.env.CI ? 4 : 6,
   timeout: 90_000,
   reporter: [['list'], ['html', { open: 'never' }]],
   globalSetup: './tests/support/global-setup.mjs',
   use: {
     browserName: 'chromium',
+    // GitHub's ubuntu-latest runners pre-install Google Chrome, avoiding a 20s+ browser download.
+    channel: process.env.CI ? 'chrome' : undefined,
     deviceScaleFactor: 1,
   },
   webServer: [
