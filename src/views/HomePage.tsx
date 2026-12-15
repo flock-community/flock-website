@@ -149,15 +149,15 @@ export default function HomePage({ team, clients, video, quote, event, featuredC
                     />
                   }
                 >
-                  {/* title and photo stay together at the top; titles keep two lines so the photos line up */}
+                  {/* everything stays together at the top; titles keep two lines so photos and text line up */}
                   <div className="w-full">
                     <h3 className="mx-auto min-h-[2lh] text-center max-lg:min-h-0">{p.title}</h3>
                     <CardThumbnail src={p.image} alt="" sizes="(max-width: 991px) 80vw, 24vw" />
+                    <p className="relative mx-auto text-left text-body">
+                      {p.text}
+                      <br />
+                    </p>
                   </div>
-                  <p className="relative mx-auto text-left text-body">
-                    {p.text}
-                    <br />
-                  </p>
                 </ContentCard>
               </div>
             ))}
