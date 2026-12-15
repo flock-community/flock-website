@@ -4,7 +4,13 @@ import Container, { containerClass } from '../components/Container';
 import ContentCard, { CARD_ROW, CardThumbnail } from '../components/ContentCard';
 import { HeroTitle } from '../components/Hero';
 import HeroVideo, { SLOMO_REVERSE } from '../components/HeroVideo';
-import { FeaturedCaseCard, FeaturedEventCard, HomeCards, LatestPostCard, type FeaturedEvent } from '../components/HomeCards';
+import {
+  FeaturedCaseCard,
+  FeaturedEventCard,
+  HomeCards,
+  LatestPostCard,
+  type FeaturedEvent,
+} from '../components/HomeCards';
 import Img from '../components/Img';
 import Section, { SectionTitle } from '../components/Section';
 import Team from '../components/Team';
@@ -22,40 +28,80 @@ type Props = {
   latestPost: Post;
 };
 
-type Pillar = { tag: string; tagColor: 'green' | 'yellow' | 'cyan'; title: string; image: string; text: React.ReactNode; href: string; button: string; buttonVariant: ButtonVariant };
+type Pillar = {
+  tag: string;
+  tagColor: 'green' | 'yellow' | 'cyan';
+  title: string;
+  image: string;
+  text: React.ReactNode;
+  href: string;
+  button: string;
+  buttonVariant: ButtonVariant;
+};
 
 const PILLARS: Pillar[] = [
   {
-    tag: 'Software engineering', tagColor: 'green', title: 'de beste consultants',
+    tag: 'Software engineering',
+    tagColor: 'green',
+    title: 'de beste consultants',
     image: '/assets/images/67054efed4a642937dfa8bcd_22.png',
     text: 'Onze consultants zijn ook ervaren engineers. Super slim, enthousiast en uitstekend in communicatie - en wie zegt dat perfectie niet bestaat?',
-    href: '/over-ons', button: 'Over Flock.', buttonVariant: 'green',
+    href: '/over-ons',
+    button: 'Over Flock.',
+    buttonVariant: 'green',
   },
   {
-    tag: 'Community', tagColor: 'yellow', title: 'unieke community ',
+    tag: 'Community',
+    tagColor: 'yellow',
+    title: 'unieke community ',
     image: '/assets/images/670550ab9ff0f3caaf3a44e9_Elisabeth Van Lent Photography - Flock Community-36.jpg',
     text: 'Flock. software engineering consultants, klanten en partners vormen samen de Flock. Community: een ecosysteem waar de wildste ideeën werkelijkheid worden.',
-    href: '/events', button: 'Onze events', buttonVariant: 'yellow',
+    href: '/events',
+    button: 'Onze events',
+    buttonVariant: 'yellow',
   },
   {
-    tag: 'Klanten', tagColor: 'cyan', title: 'echt betrokken ',
+    tag: 'Klanten',
+    tagColor: 'cyan',
+    title: 'echt betrokken ',
     image: '/assets/images/670550e1b4d36ab8f4b11b6f_Elisabeth Van Lent Photography - Flock Community-27.jpg',
-    text: <>Ons doel is niet <em>meer</em>, maar <em>beter</em>: in nauwe samenwerking met onze klanten bedenken wij altijd de optimale oplossingen. We gaan samen voor het beste resultaat.</>,
-    href: '/cases', button: 'Onze cases', buttonVariant: 'cyan',
+    text: (
+      <>
+        Ons doel is niet <em>meer</em>, maar <em>beter</em>: in nauwe samenwerking met onze klanten bedenken wij altijd
+        de optimale oplossingen. We gaan samen voor het beste resultaat.
+      </>
+    ),
+    href: '/cases',
+    button: 'Onze cases',
+    buttonVariant: 'cyan',
   },
 ];
 // the first column takes what the other two leave
-const PILLAR_COLUMN = ['flex-1 max-sm:w-full max-sm:flex-none', 'w-[33%] flex-none max-lg:w-full', 'w-[33%] flex-none max-lg:w-full'];
+const PILLAR_COLUMN = [
+  'flex-1 max-sm:w-full max-sm:flex-none',
+  'w-[33%] flex-none max-lg:w-full',
+  'w-[33%] flex-none max-lg:w-full',
+];
 
-const LINE = <img src="/assets/images/60e2a666df8a0c1bfc443430_line.svg" loading="lazy" alt="" className="flex w-full" />;
+const LINE = (
+  <img src="/assets/images/60e2a666df8a0c1bfc443430_line.svg" loading="lazy" alt="" className="flex w-full" />
+);
 
 /** Client logos; rendered twice so the marquee loops seamlessly */
 function ClientLogos({ clients }: { clients: Organisation[] }) {
   return (
     <div role="list" className="flex h-30 w-[117vw] text-[0px] max-sm:w-[250vw]">
       {clients.map((org) => (
-        <div key={org.id} role="listitem" className="mx-2.5 flex flex-1 items-center justify-center max-md:px-5 max-sm:relative">
-          <Img src={org.data.logo} className="w-56 max-lg:w-40 max-md:w-50 max-sm:w-[250px]" sizes="(max-width: 991px) 110px, 12vw" />
+        <div
+          key={org.id}
+          role="listitem"
+          className="mx-2.5 flex flex-1 items-center justify-center max-md:px-5 max-sm:relative"
+        >
+          <Img
+            src={org.data.logo}
+            className="w-56 max-lg:w-40 max-md:w-50 max-sm:w-[250px]"
+            sizes="(max-width: 991px) 110px, 12vw"
+          />
         </div>
       ))}
     </div>
@@ -68,10 +114,18 @@ export default function HomePage({ team, clients, video, quote, event, featuredC
       <header className="relative flex overflow-hidden bg-[#000] px-[25px] pt-45 pb-40 max-lg:pt-52.5 max-lg:pb-35 max-md:pt-50 max-md:pb-25 max-sm:pt-56.5 max-sm:pb-16">
         <HeroVideo src={SLOMO_REVERSE} />
         <div className={containerClass('wide', false, '-mt-19.5 text-left max-md:-mt-15.5')}>
-          <HeroTitle className="[--rise-from:40px] motion-safe:animate-rise-in">Fly HigH <br />with The Flock.<br /></HeroTitle>
+          <HeroTitle className="[--rise-from:40px] motion-safe:animate-rise-in">
+            Fly HigH <br />
+            with The Flock.
+            <br />
+          </HeroTitle>
           <Team team={team} className="motion-safe:animate-rise-in" />
           <div className="-mt-12 flex flex-col items-center max-lg:pt-12.5">
-            <p className="mt-5 mb-7.5 max-w-125 text-center text-[17px] max-lg:mb-2.5 motion-safe:animate-rise-in-slow">Wat AI niet kan, doen wij wel: luisteren, echt begrijpen, adviseren. Wij zijn een community van software engineering consultants. We bouwen niet alleen - wij denken mee over strategie, architectuur en implementatie. Flock.: elkaar inspireren, risico’s durven nemen en samen steeds (nog) beter worden.</p>
+            <p className="mt-5 mb-7.5 max-w-125 text-center text-[17px] max-lg:mb-2.5 motion-safe:animate-rise-in-slow">
+              Wat AI niet kan, doen wij wel: luisteren, echt begrijpen, adviseren. Wij zijn een community van software
+              engineering consultants. We bouwen niet alleen - wij denken mee over strategie, architectuur en
+              implementatie. Flock.: elkaar inspireren, risico’s durven nemen en samen steeds (nog) beter worden.
+            </p>
             <Button href="/over-ons" label="Meer over Flock" className="mt-10 motion-safe:animate-rise-in-slow" />
           </div>
         </div>
@@ -86,11 +140,24 @@ export default function HomePage({ team, clients, video, quote, event, featuredC
                   tag={p.tag}
                   tagColor={p.tagColor}
                   dark
-                  footer={<Button href={p.href} variant={p.buttonVariant} className="min-h-[45px] self-auto" label={p.button} />}
+                  footer={
+                    <Button
+                      href={p.href}
+                      variant={p.buttonVariant}
+                      className="min-h-[45px] self-auto"
+                      label={p.button}
+                    />
+                  }
                 >
-                  <h3 className="mx-auto text-center">{p.title}</h3>
-                  <CardThumbnail src={p.image} alt="" sizes="(max-width: 991px) 80vw, 24vw" />
-                  <p className="relative mx-auto text-left text-body">{p.text}<br /></p>
+                  {/* title and photo stay together at the top; titles keep two lines so the photos line up */}
+                  <div className="w-full">
+                    <h3 className="mx-auto min-h-[2lh] text-center max-lg:min-h-0">{p.title}</h3>
+                    <CardThumbnail src={p.image} alt="" sizes="(max-width: 991px) 80vw, 24vw" />
+                  </div>
+                  <p className="relative mx-auto text-left text-body">
+                    {p.text}
+                    <br />
+                  </p>
                 </ContentCard>
               </div>
             ))}
@@ -99,7 +166,10 @@ export default function HomePage({ team, clients, video, quote, event, featuredC
       </Section>
       {/* hidden below 992px, as on the old site (where a float squeezed it to zero width) */}
       <div className="mt-32.5 overflow-hidden py-[25px] max-lg:hidden">
-        <div className="mt-2 flex w-[1000vw] items-center bg-yellow py-5 [--marquee-distance:-100vw] motion-safe:animate-marquee" data-marquee="">
+        <div
+          className="mt-2 flex w-[1000vw] items-center bg-yellow py-5 [--marquee-distance:-100vw] motion-safe:animate-marquee"
+          data-marquee=""
+        >
           <ClientLogos clients={clients} />
           <ClientLogos clients={clients} />
         </div>
@@ -108,7 +178,13 @@ export default function HomePage({ team, clients, video, quote, event, featuredC
         <Container overlap>
           <SectionTitle>What&#x27;s Happening @ Flock.</SectionTitle>
           <p className="mx-auto mt-5 mb-[25px] text-left text-[17px] max-sm:text-[16px]/[31px]" data-reveal="">
-            <a href="https://www.linkedin.com/company/flockcommunity/?viewAsMember=true" target="_blank" className="flex justify-center">Volg onze nieuwe updates</a>
+            <a
+              href="https://www.linkedin.com/company/flockcommunity/?viewAsMember=true"
+              target="_blank"
+              className="flex justify-center"
+            >
+              Volg onze nieuwe updates
+            </a>
           </p>
         </Container>
         {LINE}
@@ -116,7 +192,9 @@ export default function HomePage({ team, clients, video, quote, event, featuredC
           <Container size="small" overlap>
             {/* two flex levels: the card's h-full then includes its top margin (as before) */}
             <div className="flex w-full flex-wrap justify-center">
-              <div className="flex w-full flex-wrap"><VideoCard video={video} alwaysDescription /></div>
+              <div className="flex w-full flex-wrap">
+                <VideoCard video={video} alwaysDescription />
+              </div>
             </div>
           </Container>
         </Container>
@@ -124,15 +202,26 @@ export default function HomePage({ team, clients, video, quote, event, featuredC
       <Section variant="flush">
         {LINE}
         <Container>
-          <div className="mx-auto mt-5 flex justify-center rounded-[17px] bg-[url(/assets/images/63dd2997dd65ed64d9f10cfd_FLOCK-kleurensessie-2023-27.webp)] bg-cover bg-position-[20%_35%] px-[25px] py-[75px] text-center max-sm:flex-col max-sm:items-center" data-reveal="">
-            <div className="mt-5 mr-5 size-41 flex-none rounded-full border border-grey-500 p-[5px] max-sm:mr-0 max-sm:mb-2.5" data-reveal="">
+          <div
+            className="mx-auto mt-5 flex justify-center rounded-[17px] bg-[url(/assets/images/63dd2997dd65ed64d9f10cfd_FLOCK-kleurensessie-2023-27.webp)] bg-cover bg-position-[20%_35%] px-[25px] py-[75px] text-center max-sm:flex-col max-sm:items-center"
+            data-reveal=""
+          >
+            <div
+              className="mt-5 mr-5 size-41 flex-none rounded-full border border-grey-500 p-[5px] max-sm:mr-0 max-sm:mb-2.5"
+              data-reveal=""
+            >
               <Img src={quote.author.data.photo} className="size-full rounded-full object-cover" sizes="152px" />
             </div>
             <div className="mt-5 self-center" data-reveal="">
               <p className="relative max-w-95 text-left font-display text-body leading-[31px]">{quote.text}</p>
               <p className="relative mb-0 text-left text-body font-bold tracking-[.6px] uppercase">{quote.source}</p>
               <div className="flex items-center">
-                <img src="/assets/images/60e2a82e7616f6b5b273b9f9_small-line.svg" loading="lazy" alt="" className="mr-2.5 mb-[3px] max-sm:hidden" />
+                <img
+                  src="/assets/images/60e2a82e7616f6b5b273b9f9_small-line.svg"
+                  loading="lazy"
+                  alt=""
+                  className="mr-2.5 mb-[3px] max-sm:hidden"
+                />
                 <p className="relative text-left text-body">{`${quote.author.data.name} - ${quote.role}`}</p>
               </div>
             </div>
