@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /preview/
+
+Sitemap: https://www.flock.community/sitemap.xml
