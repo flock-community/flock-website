@@ -11,7 +11,8 @@ const run = (cmd, args, timeout = 8000) => {
     return null;
   }
 };
-const PREVIEW = 'https://flock-community.github.io/flock-website/preview';
+const SITE = 'https://www.flock.community';
+const PREVIEW = `${SITE}/preview`;
 const slug = (b) =>
   b
     .toLowerCase()
@@ -66,7 +67,7 @@ const others = (run('git', ['branch', '--format=%(refname:short)']) || '')
   .split('\n')
   .filter((b) => b && b !== 'main' && b !== branch);
 if (others.length) lines.push(`- Other unpublished changes on this computer: ${others.join(', ')}`);
-lines.push(`- Main preview: ${PREVIEW}/main/`);
+lines.push(`- Live site: ${SITE}/`);
 
 if (setup.length) lines.push('', '### Setup needed', ...setup.map((s) => `- ${s}`));
 console.log(lines.join('\n'));

@@ -70,7 +70,7 @@ The edit is done when she says she is happy with what she sees.
 2. `git add` the files of this change and `git commit` with a short, plain English message
    ("Add blog post about Hack Days 2027").
 3. `git push -u origin <change>`. This builds the **online preview** at
-   `https://flock-community.github.io/flock-website/preview/<change>/`.
+   `https://www.flock.community/preview/<change>/`.
 4. Wait for the build with `gh run watch` (the "Branch preview" run), then give her the link to
    the changed page on the online preview. She can share it with colleagues.
 
@@ -93,8 +93,8 @@ another change.
    `gh pr merge --squash --delete-branch`, `git switch main && git pull`. If GitHub requires a
    developer approval (because technical code files changed), tell her in plain words that the
    change is saved and waiting for a quick OK from a developer at Flock, and give her the link.
-6. Give her the link to the page on the main preview:
-   `https://flock-community.github.io/flock-website/preview/main/`.
+6. Give her the link to the page on the live site:
+   `https://www.flock.community/`.
 
 ## Guardrails
 

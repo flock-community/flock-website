@@ -138,40 +138,40 @@ failed requests and saves a full-page screenshot.
 
 ## Deployment
 
-### Branch previews (current)
+### Production (`main`)
 
-Every push to any branch builds the site and publishes it to
+Every push to `main` builds the production site (`npm run build:production`, which sets
+`SITE_ENV=production`) and publishes it to the root of the `gh-pages` branch, leaving `preview/`
+alone (`.github/workflows/deploy.yml`). Pages are written as `name.html`, which GitHub Pages
+serves on clean URLs (`/contact`).
 
-    https://<owner>.github.io/<repo>/preview/<branch>/
+One-time setup: **Settings → Pages → Source: Deploy from a branch → `gh-pages` / root**,
+**Custom domain: `www.flock.community`**, and **Enforce HTTPS**.
+
+### Branch previews
+
+Every push to a non-`main` branch builds the site and publishes it to
+
+    https://www.flock.community/preview/<branch>/
 
 (`.github/workflows/preview.yml`). The build is committed into `preview/<branch>/` on the
-`gh-pages` branch; deleting a branch removes its preview. `https://<owner>.github.io/<repo>/`
+`gh-pages` branch; deleting a branch removes its preview. `https://www.flock.community/preview/`
 lists the published previews.
 
 Previews are public but kept out of search engines: every page has
-`<meta name="robots" content="noindex, nofollow">`. (A `robots.txt` in a sub folder has no effect;
-crawlers only read it at the root of a host.)
-
-One-time setup: **Settings → Pages → Source: Deploy from a branch → `gh-pages` / root**. The branch
-is created by the first workflow run.
+`<meta name="robots" content="noindex, nofollow">` and production `robots.txt` disallows
+`/preview/`.
 
 ### Builds
 
 | | `npm run build` (default) | `npm run build:production` |
 | --- | --- | --- |
-| robots | `noindex` on every page, `robots.txt` disallows all | indexable, `robots.txt` points to the sitemap |
+| robots | `noindex` on every page, `robots.txt` disallows all | indexable, `robots.txt` disallows `/preview/` and points to the sitemap |
 | `sitemap.xml`, `CNAME` | not written | written |
 
 `PATH_PREFIX=/some/folder/` builds the site for a sub folder. After the build, root-relative URLs in
 the HTML and CSS get the prefix (`src/integrations/path-prefix.ts`). Pages, components and CSS
 just write root-relative URLs (`/contact`, `/assets/…`).
-
-### Production (later)
-
-When production moves here: build `main` with `SITE_ENV=production` (no prefix) into the root of
-`gh-pages`, leaving `preview/` alone. Add `Disallow: /preview/` to the production `robots.txt`, set
-the custom domain in Settings → Pages, and point DNS at GitHub Pages. Pages are written as
-`name.html`, which GitHub Pages serves on the clean URLs (`/contact`).
 
 ## History
 
