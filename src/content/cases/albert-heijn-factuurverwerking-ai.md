@@ -10,12 +10,14 @@ technologies:
 video: "/assets/videos/flock-video-slomo.mp4"
 ---
 
-Albert Heijn houdt dagelijks een grote vloot bezorgwagens op de weg. Voor reparaties en onderhoud komen er **circa 2.000 facturen per maand** binnen, afkomstig van allerlei garages en schadeherstellers. Elke leverancier stuurt facturen in een eigen opmaak: kenteken, factuurbedrag en reparatieomschrijving staan telkens op een andere plek in de PDF. Vaste sjablonen liepen daarop stuk, waardoor een hele afdeling druk was met handmatig overtypen en controleren.
+Albert Heijn heeft elke dag een grote vloot bezorgwagens op de weg. Voor reparaties en onderhoud komen er ongeveer 2.000 facturen per maand binnen van verschillende garages en schadeherstellers. Elke leverancier gebruikt een eigen opmaak. Het kenteken, het bedrag en de omschrijving van de reparatie staan telkens op een andere plek in de pdf. Vaste sjablonen werkten daardoor niet. Een hele afdeling was druk met alles met de hand overtypen en controleren.
 
-Met onze bewezen opzet voor factuurverwerking — gebouwd op [Aigentic](https://aigentic.io) — richtten we binnen **vier weken** een geautomatiseerde flow in die direct bij Albert Heijn draait:
+Met onze aanpak voor factuurverwerking op basis van [Aigentic](https://aigentic.io) bouwden we binnen vier weken een geautomatiseerd proces. Dat draait nu direct bij Albert Heijn.
 
-- **Binnenkomst en extractie:** inkomende e-mails en PDF-facturen worden automatisch opgepakt en uitgelezen, waarbij de AI gestructureerd gegevens zoals kenteken, factuurbedrag en schadedetails extraheert.
-- **Automatische integriteitscontroles:** elke verwerkte factuur gaat langs vaste controles — bijvoorbeeld of een kenteken ontbreekt en of deelbedragen en totalen kloppen.
-- **Gerichte controle-interface:** alleen facturen die niet door de controles komen, worden klaargezet in een overzichtelijke interface zodat medewerkers gericht kunnen bijsturen.
+Eerst worden binnenkomende e-mails en pdf-facturen automatisch opgepakt en uitgelezen. De AI haalt gegevens zoals het kenteken, het factuurbedrag en de schadedetails er gestructureerd uit.
 
-Over alle klanten op hetzelfde systeem wordt **96% van de facturen zonder correctie geaccepteerd**. Voor Albert Heijn betekende dat een directe omslag op de werkvloer: waar eerder een hele afdeling bezig was met het invoeren van facturen, kost dat nu nog hooguit **één persoon één middag per week** — puur voor de uitzonderingen die menselijke aandacht vragen.
+Daarna gaat elke factuur door vaste controles. Het systeem kijkt bijvoorbeeld of er een kenteken ontbreekt en of alle deelbedragen en totalen kloppen.
+
+Alleen facturen die niet door die controle komen, belanden in een overzichtelijk scherm. Medewerkers hoeven dus alleen die uitzonderingen na te kijken en bij te sturen.
+
+Bij alle klanten die op dit systeem draaien, wordt 96% van de facturen zonder aanpassingen goedgekeurd. Voor Albert Heijn veranderde dat het werk op de vloer direct. Waar eerst een hele afdeling bezig was met facturen invoeren, kost het nu hooguit één persoon één middag per week. Puur voor de gevallen waar echt een mens naar moet kijken.
