@@ -1,0 +1,59 @@
+# Production deployment to GitHub Pages (https://www.flock.community).
+#
+# Pushes to main build the production site (SITE_ENV=production: indexable, sitemap.xml, CNAME,
+# robots.txt disallowing /preview/) and publish it to the root of the gh-pages branch while
+# leaving preview/ untouched.
+#
+# Repository setup: Settings → Pages → Source: "Deploy from a branch", branch gh-pages, / (root),
+# Custom domain: www.flock.community, Enforce HTTPS.
+name: Deploy production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages # one writer at a time (shared with preview.yml)
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: sitemap lastmod dates come from git
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Astro's optimized images (src/assets/images → WebP in several widths), kept between runs
+      - uses: actions/cache@v4
+        with:
+          path: .cache/astro
+          key: astro-images-${{ hashFiles('src/assets/images/**', 'src/lib/images.ts') }}
+          restore-keys: astro-images-
+      - name: Build production site
+        run: npm run build:production
+      - name: Publish to gh-pages
+        run: |
+          .github/scripts/checkout-gh-pages.sh pages
+          # Remove old production files at the root while preserving .git, .nojekyll, and preview/
+          find pages -mindepth 1 -maxdepth 1 ! -name .git ! -name .nojekyll ! -name preview -exec rm -rf {} +
+          # Clean up any legacy preview/main folder now that main lives at /
+          rm -rf pages/preview/main
+          cp -R _site/. pages/
+          .github/scripts/preview-index.sh pages
+          cd pages
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Deploy production at ${GITHUB_SHA::7}"
+          git push -q origin gh-pages
+      - name: Summary
+        run: |
+          echo "Live site: https://www.flock.community/" >> "$GITHUB_STEP_SUMMARY"

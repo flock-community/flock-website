@@ -36,7 +36,7 @@
       "Bash(gh run view*)",
       "Bash(gh run watch*)",
       "Bash(open http://localhost*)",
-      "Bash(open https://flock-community.github.io/*)"
+      "Bash(open https://www.flock.community/*)"
     ]
   },
   "hooks": {

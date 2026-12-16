@@ -1,16 +1,16 @@
 # Branch previews on GitHub Pages.
 #
-# Every branch is built and published to   https://<owner>.github.io/<repo>/preview/<branch>/
+# Every non-main branch is built and published to   https://www.flock.community/preview/<branch>/
 # by committing the build into preview/<branch>/ on the gh-pages branch (other folders on
 # that branch are left alone). Deleting a branch removes its preview.
 # Preview builds are not production builds: every page has <meta name="robots" content="noindex">.
 #
-# Repository setup: Settings → Pages → Source: "Deploy from a branch", branch gh-pages, / (root).
+# Production (main) is deployed to the root of gh-pages by deploy.yml.
 name: Branch preview
 
 on:
   push:
-    branches-ignore: [gh-pages]
+    branches-ignore: [main, gh-pages]
   delete:
 
 permissions:
@@ -26,7 +26,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BRANCH: ${{ github.ref_name }}
-      REPO: ${{ github.event.repository.name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,7 +45,7 @@ jobs:
         run: |
           slug=$(.github/scripts/slug.sh "$BRANCH")
           echo "SLUG=$slug" >> "$GITHUB_ENV"
-          PATH_PREFIX="/$REPO/preview/$slug/" npm run build
+          PATH_PREFIX="/preview/$slug/" npm run build
       - name: Publish to gh-pages
         run: |
           .github/scripts/checkout-gh-pages.sh pages
@@ -61,7 +60,7 @@ jobs:
           git push -q origin gh-pages
       - name: Summary
         run: |
-          echo "Preview: https://${GITHUB_REPOSITORY_OWNER,,}.github.io/$REPO/preview/$SLUG/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Preview: https://www.flock.community/preview/$SLUG/" >> "$GITHUB_STEP_SUMMARY"
 
   remove:
     if: github.event_name == 'delete' && github.event.ref_type == 'branch'
