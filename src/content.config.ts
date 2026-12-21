@@ -20,7 +20,6 @@ const cases = defineCollection({
   loader: folder('cases'),
   schema: z.strictObject({
     title: z.string(),
-    /** second, smaller line under the title on the case page */
     subtitle: z.string().optional(),
     order: z.number(),
     intro: z.string(),
