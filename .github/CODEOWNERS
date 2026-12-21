@@ -2,25 +2,25 @@
 # site owner can publish them directly once automated checks pass.
 # Structural code, styling, script, test, and configuration changes require a developer review.
 
-/src/components/ @skoppers @wilmveel
-/src/views/ @skoppers @wilmveel
-/src/layouts/ @skoppers @wilmveel
-/src/pages/ @skoppers @wilmveel
-/src/styles/ @skoppers @wilmveel
-/src/scripts/ @skoppers @wilmveel
-/src/lib/ @skoppers @wilmveel
-/src/integrations/ @skoppers @wilmveel
-/src/content.config.ts @skoppers @wilmveel
+/src/components/ @flock-community/flockers
+/src/views/ @flock-community/flockers
+/src/layouts/ @flock-community/flockers
+/src/pages/ @flock-community/flockers
+/src/styles/ @flock-community/flockers
+/src/scripts/ @flock-community/flockers
+/src/lib/ @flock-community/flockers
+/src/integrations/ @flock-community/flockers
+/src/content.config.ts @flock-community/flockers
 
-/tests/ @skoppers @wilmveel
-/scripts/ @skoppers @wilmveel
-/.github/ @skoppers @wilmveel
-/.claude/ @skoppers @wilmveel
-/.githooks/ @skoppers @wilmveel
+/tests/ @flock-community/flockers
+/scripts/ @flock-community/flockers
+/.github/ @flock-community/flockers
+/.claude/ @flock-community/flockers
+/.githooks/ @flock-community/flockers
 
-/package.json @skoppers @wilmveel
-/package-lock.json @skoppers @wilmveel
-/astro.config.mjs @skoppers @wilmveel
-/playwright.config.mjs @skoppers @wilmveel
-/tsconfig.json @skoppers @wilmveel
-/biome.json @skoppers @wilmveel
+/package.json @flock-community/flockers
+/package-lock.json @flock-community/flockers
+/astro.config.mjs @flock-community/flockers
+/playwright.config.mjs @flock-community/flockers
+/tsconfig.json @flock-community/flockers
+/biome.json @flock-community/flockers
