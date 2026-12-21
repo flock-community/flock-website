@@ -10,7 +10,7 @@ technologies:
   - "ai"
 ---
 
-Romans eerste opdracht is bij bol. Met zijn logistieke IT-achtergrond van 10 jaar bij DHL voelde hij zich meteen thuis in het team *Carrier Connections*: een gevarieerd team uit allerlei windstreken waar de voertaal meestal Engels is, maar soms ook Nederlands met de Nederlandse collega's, of degenen die dat aan het leren zijn.
+Romans eerste opdracht is bij bol. Met zijn logistieke IT-achtergrond van 10 jaar bij DHL voelde hij zich meteen thuis in het team *Carrier Connections*: een gevarieerd team uit allerlei windstreken. De voertaal is Engels, maar sommige collega's spreken ook Nederlands, en sommigen zijn het zelfs aan het leren.
 
 <h2 class="h4">Soepele start</h2>
 
