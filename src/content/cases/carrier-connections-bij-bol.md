@@ -24,10 +24,10 @@ Een van de leukste dingen aan dit team: elke woensdagmiddag maakt het team op ka
 
 <h2 class="h4">AI-transitie</h2>
 
-Roman landde midden in de AI-transitie, die bij bol volop in ontwikkeling is. Als AI-enthousiasteling zette hij graag agentic coding practices in, wat op sommige vlakken tot onverwacht snel resultaat leidde. "Maar het lost niet zomaar alle problemen op, en het blijft belangrijk dat je goed begrijpt wat er gebeurt. De bottleneck is dan vaker je aandacht, en hoe snel je de overvloed aan informatie kunt omzetten in begrip."
+Roman landde midden in de AI-transitie, die bij bol volop in ontwikkeling is. Als AI-enthousiasteling zette hij graag agentic coding practices in, wat op sommige vlakken tot onverwacht snel resultaat leidde. "Maar het lost niet zomaar alle problemen op, en het blijft belangrijk dat je goed begrijpt wat er gebeurt."
 
 <h2 class="h4">Technisch versnellen</h2>
 
 "Als externe merk je, zeker in de beginmaanden, dat je kracht ligt in de zaken waarvoor je minder domeinkennis nodig hebt." Roman pakte daarom vooral de meer technische klussen op, zoals onderhoud, refactoren, het onderzoeken van memory issues en het opzetten van een library met agent skills. Hij zag het als een uitdaging om in die eerste periode zo productief mogelijk te zijn, terwijl hij nog nieuw was in het team.
 
-In het nieuwe jaar gaat Roman binnen bol aan de slag bij een ander team, dat zich bezighoudt met de software voor de warehouses van bol: team Order Realization.
+In het nieuwe jaar gaat Roman binnen bol aan de slag bij een ander team, dat zich bezighoudt met de software voor de warehouses van bol.
