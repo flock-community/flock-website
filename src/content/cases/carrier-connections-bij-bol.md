@@ -14,19 +14,20 @@ Romans eerste opdracht is bij bol. Met zijn logistieke IT-achtergrond van 10 jaa
 
 ## Soepele start
 
-Wat me meteen opviel, was hoe goed alles georganiseerd was vanaf dag 1. Laptop, onboarding, trainingen, maar ook hoe de backlog en het werk georganiseerd en verdeeld worden.
-Ook mag je al vrijwel meteen als volwaardig lid meedraaien als EoD (Engineer on Duty), in het beantwoorden van vragen die van buiten op het team afkomen. Die vragen gooien je enerzijds in het diepe, maar het is ook meteen een mooie kans om het domein, de codebases en je collega's beter te leren kennen.
+Wat Roman meteen opviel, was hoe goed alles georganiseerd was vanaf dag 1: laptop, onboarding en trainingen, maar ook hoe de backlog en het werk georganiseerd en verdeeld worden.
+
+Ook draaide hij al vrijwel meteen als volwaardig teamlid mee als EoD (Engineer on Duty), die de vragen beantwoordt die van buiten op het team afkomen. "Die vragen gooien je enerzijds in het diepe, maar het is ook meteen een mooie kans om het domein, de codebases en je collega's beter te leren kennen."
 
 ## "Mandatory fun"
 
-Een van de leukste dingen in dit team was hoe we tijd maakten elke woensdagmiddag op kantoor voor een spelletje. Deze meeting, genaamd "mandatory fun", was meestal Hitster of Codenames, maar de laatste tijd ook een door onszelf samengestelde Hitster, wat het extra leuk maakte.
+Een van de leukste dingen aan dit team: elke woensdagmiddag maakt het team op kantoor tijd voor een spelletje. Deze meeting, genaamd "mandatory fun", is meestal Hitster of Codenames, maar de laatste tijd ook een zelf samengestelde Hitster, wat het extra leuk maakt.
 
 ## AI-transitie
 
-Ik landde ook te midden van de volop in ontwikkeling zijnde AI-transitie. Als AI-enthousiasteling zette ik graag agentic coding practices in, wat op sommige vlakken tot onverwacht snel resultaat leidde, maar het lost niet zomaar alle problemen op, en daarnaast blijft het belangrijk dat je goed blijft begrijpen wat er gebeurt. De bottleneck is dan vaker je
+Roman landde midden in de AI-transitie, die bij bol volop in ontwikkeling is. Als AI-enthousiasteling zette hij graag agentic coding practices in, wat op sommige vlakken tot onverwacht snel resultaat leidde. "Maar het lost niet zomaar alle problemen op, en het blijft belangrijk dat je goed begrijpt wat er gebeurt. De bottleneck is dan vaker je …"
 
 ## Technisch versnellen
 
-Als externe merk je wel, zeker in de beginmaanden, dat je kracht ligt in de zaken waar je minder domeinkennis voor nodig hebt, dus de meer technische handelingen zoals onderhoud, refactoren, onderzoeken van memory issues, een agent skills library. Ik zag het dan ook als een uitdaging om in die eerste periode toch zo productief mogelijk te zijn, terwijl ik nog nieuw was in het team.
+"Als externe merk je, zeker in de beginmaanden, dat je kracht ligt in de zaken waarvoor je minder domeinkennis nodig hebt." Roman pakte daarom vooral de meer technische klussen op, zoals onderhoud, refactoren, het onderzoeken van memory issues en het opzetten van een library met agent skills. Hij zag het als een uitdaging om in die eerste periode zo productief mogelijk te zijn, terwijl hij nog nieuw was in het team.
 
-Om budgettaire redenen binnen bol ga ik in het nieuwe jaar aan de slag bij een nieuw team dat zich bezighoudt met de software voor de warehouses van bol: team Order Realization.
+In het nieuwe jaar gaat Roman binnen bol aan de slag bij een ander team, dat zich bezighoudt met de software voor de warehouses van bol: team Order Realization.
