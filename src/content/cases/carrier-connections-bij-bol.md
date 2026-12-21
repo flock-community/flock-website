@@ -24,7 +24,7 @@ Een van de leukste dingen aan dit team: elke woensdagmiddag maakt het team op ka
 
 ## AI-transitie
 
-Roman landde midden in de AI-transitie, die bij bol volop in ontwikkeling is. Als AI-enthousiasteling zette hij graag agentic coding practices in, wat op sommige vlakken tot onverwacht snel resultaat leidde. "Maar het lost niet zomaar alle problemen op, en het blijft belangrijk dat je goed begrijpt wat er gebeurt. De bottleneck is dan vaker je …"
+Roman landde midden in de AI-transitie, die bij bol volop in ontwikkeling is. Als AI-enthousiasteling zette hij graag agentic coding practices in, wat op sommige vlakken tot onverwacht snel resultaat leidde. "Maar het lost niet zomaar alle problemen op, en het blijft belangrijk dat je goed begrijpt wat er gebeurt. De bottleneck is dan vaker je aandacht, en hoe snel je de overvloed aan informatie kunt omzetten in begrip."
 
 ## Technisch versnellen
 
