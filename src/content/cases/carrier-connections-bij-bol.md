@@ -3,7 +3,7 @@ title: "Carrier Connections bij bol"
 order: 0
 intro: "bol, de winkel van ons allemaal, zorgt dat miljoenen pakketten elke dag bij de juiste vervoerder terechtkomen. Het team Carrier Connections bouwt de koppelingen met die vervoerders. In juli begon Flocker Roman er aan zijn eerste opdracht voor Flock, met tien jaar logistieke IT-ervaring bij DHL op zak."
 thumbnail: "/assets/images/bol-logo-case.png"
-background: "/assets/images/bol-logo-case.png"
+background: "/assets/images/bol-logo-case-wide.png"
 technologies:
   - "kotlin"
   - "springboot"
