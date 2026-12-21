@@ -12,7 +12,7 @@ video: "/assets/videos/flock-video-slomo.mp4"
 
 <h2 class="h4">1. Van innovatieteam naar de hele organisatie</h2>
 
-Binnen veel bedrijven is er wel een enthousiaste kern rondom AI, zoals het innovatieteam waarin ik werkte. Maar om echt impact te maken, heb je de domeinteams nodig, zoals de teams voor product search, bonus en recepten. Zij kennen hun eigen domein als geen ander: het product search team weet bijvoorbeeld precies hoe klanten naar producten zoeken. Hoe krijg je hen mee? Daar zaten Flock en Albert Heijn op één lijn: betrekken, mee laten denken en eigenaarschap geven. Tijdens een speciale versnellingsperiode begeleidde ik het product search team en het bonusteam. We begonnen bij de basis – wat verwachten jullie eigenlijk van een AI-agent? – en werkten vervolgens als één team samen om producten vindbaar te maken via Steijn.
+Binnen veel bedrijven is er wel een enthousiaste kern rondom AI, zoals het innovatieteam waarin onze engineer werkte. Maar om echt impact te maken, heb je de domeinteams nodig, zoals de teams voor product search, bonus en recepten. Zij kennen hun eigen domein als geen ander: het product search team weet bijvoorbeeld precies hoe klanten naar producten zoeken. Hoe krijg je hen mee? Daar zaten Flock en Albert Heijn op één lijn: betrekken, mee laten denken en eigenaarschap geven. Tijdens een speciale versnellingsperiode begeleidde Sjors het product search team en het bonusteam. We begonnen bij de basis – wat verwachten jullie eigenlijk van een AI-agent? – en werkten vervolgens als één team samen om producten vindbaar te maken via Steijn.
 
 <h2 class="h4">2. Niet de UI testen, maar het gedrag</h2>
 
