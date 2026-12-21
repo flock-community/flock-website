@@ -14,7 +14,7 @@ video: "/assets/videos/flock-video-slomo.mp4"
 
 Binnen veel bedrijven is er wel een enthousiaste kern rondom AI, zoals het innovatieteam waarin ik werkte. Maar om echt impact te maken, heb je de domeinteams nodig, zoals de teams voor product search, bonus en recepten. Zij kennen hun eigen domein als geen ander: het product search team weet bijvoorbeeld precies hoe klanten naar producten zoeken. Hoe krijg je hen mee? Daar zaten Flock en Albert Heijn op één lijn: betrekken, mee laten denken en eigenaarschap geven. Tijdens een speciale versnellingsperiode begeleidde ik het product search team en het bonusteam. We begonnen bij de basis – wat verwachten jullie eigenlijk van een AI-agent? – en werkten vervolgens als één team samen om producten vindbaar te maken via Steijn.
 
-<h2 class="h4">2. Gedrag testen in plaats van functies</h2>
+<h2 class="h4">2. Gedrag testen, geen functies</h2>
 
 Zodra meerdere teams tegelijk aan een AI-agent bouwen, doemt de volgende vraag op: hoe weet je zeker dat het systeem zich blijft gedragen zoals jij wilt, zonder regressie? Voor Quality Assurance (QA) vraagt dit om een compleet andere mindset. Je checkt niet langer of een knop werkt of iets wel of niet op het scherm staat; je valideert gedrag. Dat betekent scenario's bedenken om gesprekken te testen. En hoe test je een gesprek op schaal? Precies: óók met AI. Door gesprekken automatisch te scoren over alle scenario's heen, krijgen we een totaalscore die we continu kunnen volgen. Zo wordt de kwaliteit van een agent echt meetbaar.
 
