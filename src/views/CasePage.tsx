@@ -18,6 +18,14 @@ export default function CasePage({ item, body, others }: { item: Case; body: str
           <h1 className="mt-5 text-center max-sm:leading-[31px]" data-reveal="">
             {c.title}
           </h1>
+          {c.subtitle && (
+            <p
+              className="mt-0 mb-5 text-center font-display text-[25px]/[1.2] text-fg uppercase max-sm:text-[20px]"
+              data-reveal=""
+            >
+              {c.subtitle}
+            </p>
+          )}
           <div className="mx-auto mb-12.5 flex flex-col items-center text-center">
             <HeroIntro>{c.intro}</HeroIntro>
           </div>
