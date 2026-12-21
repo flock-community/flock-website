@@ -1,5 +1,5 @@
 ---
-title: "Van een webshop naar een AI-shoppingervaring waar klanten écht blij van worden. Hoe doe je dat als grote organisatie?"
+title: "Van een webshop naar een AI-shoppingervaring waar klanten écht blij van worden"
 order: 0
 intro: "Boodschappen doen met AI – door Albert Heijn Agentic Shopping genoemd – wordt een steeds belangrijker kanaal. Met Steijn, de AI-assistent van Albert Heijn, plannen en bestellen klanten niet alleen hun boodschappen, maar doen ze ook inspiratie op voor recepten en aanbiedingen. Om dat waar te maken, schakelde Albert Heijn de consultants van Flock in. Onze rol? Meebouwen aan Steijn en de teams helpen er zelf eigenaar van te worden. Onze AI engineer Sjors Engels werkte mee in het innovatieteam en deelt de vier uitdagingen die hij tegenkwam – van cultuur tot techniek."
 thumbnail: "/assets/images/668fa8d8f3a31810f96786d0_Aigentic - case.png"
