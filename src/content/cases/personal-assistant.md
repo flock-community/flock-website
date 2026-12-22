@@ -2,7 +2,7 @@
 title: "Een eigen Jarvis op je laptop"
 subtitle: "Hoe bouw je samen aan software als iedereen met agents werkt?"
 order: 0
-intro: "Tijdens onze hackweek op Mykonos begonnen Flockers Julius, Angelo, Sjors en Roman aan een persoonlijke assistent: eentje die meedenkt, onthoudt wat je eerder zei en volledig op je eigen computer draait. Het project bleek Ausdauer te hebben: het overleefde de hackweek, en drie maanden later komen er nog steeds nieuwe features bij. We leerden veel over lokale AI, maar misschien nog wel meer over samenwerken in een tijd waarin agents een groot deel van de code schrijven."
+intro: "Tijdens onze hackweek op Mykonos begonnen Flockers Julius, Angelo, Sjors en Roman aan een persoonlijke assistent: eentje die meedenkt, onthoudt wat je eerder zei en volledig op je eigen computer draait. Het project overleefde de hackweek, en drie maanden later komen er nog steeds nieuwe features bij. We leerden veel over lokale AI, maar misschien nog wel meer over samenwerken in een tijd waarin agents een groot deel van de code schrijven."
 thumbnail: "/assets/images/personal-assistant-logo.svg"
 background: "/assets/images/personal-assistant-logo-wide.svg"
 technologies:
