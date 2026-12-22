@@ -17,7 +17,7 @@ video: "/assets/videos/flock-video-slomo.mp4"
 
 Welke developer wil er nou geen Jarvis, de digitale butler van Iron Man? Die van ons is in de eerste plaats een denktool. Je legt een idee voor, de assistent stelt vragen en geeft tegengas. Wat eruit komt, onthoudt hij voor de volgende keer. Daarnaast helpt hij met je mail, je notities, je agenda en je taken, en voert hij geplande opdrachten uit, zoals elke maandagochtend een overzicht van je week.
 
-Zo'n assistent weet al snel veel over je. Daarom draait het LLM lokaal, staan je gesprekken in een encrypted database op je eigen computer en gaat er niets naar buiten zonder jouw toestemming. Een lokaal model is wel trager en minder slim dan de grote modellen in de cloud, maar voor dit soort dagelijkse klussen is het krachtig genoeg.
+Zo'n assistent weet al snel veel over je. Daarom draait de LLM lokaal, staan je gesprekken in een encrypted database op je eigen computer en gaat er niets naar buiten zonder jouw toestemming. Een lokaal model is wel trager en minder slim dan de grote modellen in de cloud, maar voor dit soort dagelijkse klussen is het krachtig genoeg.
 
 <h2 class="h4">Als code schrijven niet meer de bottleneck is</h2>
 
@@ -33,7 +33,7 @@ Een grote pull request vol gegenereerde code lees je niet even tussendoor. Een f
 
 <h2 class="h4">3. Trek duidelijke grenzen, met hex arch en Wirespec</h2>
 
-We kozen voor een hexagonale architectuur. Zo blijft de core los van extensies als Gmail en het LLM, en kunnen we er naast elkaar aan werken. Het API-contract tussen backend en frontend leggen we vast in <a href="/cases/wirespec">Wirespec</a>, onze eigen contract language. Momenteel zijn we ook aan het verkennen of het <a href="https://www.aigentic.io/docs/platform" target="_blank" rel="noopener">Aigentic Platform</a> een goede fit zou kunnen zijn.
+We kozen voor een hexagonale architectuur. Zo blijft de core los van extensies als Gmail en de LLM, en kunnen we er naast elkaar aan werken. Het API-contract tussen backend en frontend leggen we vast in <a href="/cases/wirespec">Wirespec</a>, onze eigen contract language. Momenteel zijn we ook aan het verkennen of het <a href="https://www.aigentic.io/docs/platform" target="_blank" rel="noopener">Aigentic Platform</a> een goede fit zou kunnen zijn.
 
 <h2 class="h4">Van Kotlin naar Rust</h2>
 
