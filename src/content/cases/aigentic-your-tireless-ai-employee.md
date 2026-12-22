@@ -18,5 +18,3 @@ Aigentic, developed by Flock. engineers, can read, interpret, tag, and follow up
 Additionally, Aigentic features a safeguard against unwanted behaviour by your AI tools. AI tools like ChatGPT are known to "hallucinate" or provide inadequate output at times, which can be problematic for businesses relying on them. The strength of Aigentic is that it ensures your new AI employee works as expected and doesn't go out of control.
 
 On top of that, Aigentic stands out among comparable solutions with its agent monitoring tools. It tracks your AI employee's costs, success, and failure rates, providing opportunities for learning and improvement. It's as if you've hired a new employee who is always eager to get better, never complains, and is never tired or bored, even after filling out forms all night.
-
-&zwj;

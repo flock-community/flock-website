@@ -18,11 +18,7 @@ For a major innovation project at [bol.com](http://bol.com/) we were requested t
 
 Bol.com’s first mobile app, launched in 2014, was initially linked to the direct xml API of the web-shop’s backend. It was a quick solution which came with a few major drawbacks (e.g. modifications were burdensome and the app-team had no control of the business logic). As a result the app frequently stopped functioning whenever changes were being made to the web-shop. In addition, exponential growth of the mobile app user base, size and complexity made the need to release the app from its dependency on the web-shop truly paramount.
 
-&zwj;
-
 <blockquote>“The challenge was to keep the app function uninterrupted during this major shift”</blockquote>
-
-&zwj;
 
 ## Solution
 

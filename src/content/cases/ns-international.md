@@ -18,5 +18,3 @@ Rather than choosing the ‘usual’, test-driven development method, this time 
 In the course of the project we encountered a number of challenges, the most complex ones being the local travel regulations and the various discount types applicable across Europe. They all had to be translated into proper test examples with a considerable number of variables, including number and age of the travellers, departure, destination as well as countries crossed. As a side effect, we discovered that travelling with minors across Europe can be massively complex.
 
 All in all, it was a thrilling project with tangible results and a great learning curve. Not only is the new version of the app developer-friendly and secure, other teams within NS International followed our lead: nowadays virtually everybody in the company is using Specification by Example for their new projects.
-
-<p><br><br></p>

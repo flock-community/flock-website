@@ -20,11 +20,7 @@ As many companies are looking to achieve greater visibility into their financial
 
 Flock. joined the bank’s innovation team in 2020 and participated actively in the development of the platform.
 
-&zwj;
-
 <blockquote>“Intellichain analyses the immense volume of internet news and returns the 1% of information which requires attention.”</blockquote>
-
-&zwj;
 
 ## Solution
 
@@ -35,5 +31,3 @@ Our approach was to identify the priorities based on a competitive analysis and 
 We worked in sprints of two weeks within the scrum framework. Regular UX interviews helped identify possible improvements and the next steps on our way to increase simplicity and boost client interaction within the platform.  
 
 The technologies used include: React, Typescript, Kotlin and Spring Boot. The ease of use of Intellichain is perhaps best summarised by one of our beta customers who called it: “risk management for dummies”. Compared to the other tools available on the market, Intellichain can indeed be called an intuitive and visually attractive solution to a complex problem every Procurement Department knows all too well.
-
-<p><br><br></p>

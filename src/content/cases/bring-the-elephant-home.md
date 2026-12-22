@@ -23,5 +23,3 @@ As a next step, we created an interface to connect the sponsors’ database to M
 The new interface meant great improvements in communication, too, including targeted follow-ups (for example, information regarding particular elephants in the “Adopt an Elephant” project).
 
 Technology-wise we used Kotlin and React. It was a great opportunity to experiment and gain confidence in those two languages (the project dates back to our company’s early days). But the main reason we were so keen to help Bring the Elephant Home is because at Flock. we understand dreamers very well.  Needless to say, our tool is open-source and available to any NGO for free ([https://github.com/flock-community/flock-eco-fundraising/tree/master/src/main](https://github.com/flock-community/flock-eco-fundraising/tree/master/src/main)), so don’t hesitate and contact us if you would like to use it, too.
-
-<p><br><br></p>

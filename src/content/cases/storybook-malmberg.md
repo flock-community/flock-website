@@ -21,5 +21,3 @@ This is, more or less, the situation we encountered at Malmberg, a Dutch educati
 Coincidentally, during one of our Flock. Days we studied Storybook and we were totally enthusiastic about it. Storybook allows components to be designed as if they were Lego-blocks: separate, robust and with clear instructions as to how they should be used. It’s enough to build them once in isolation, showcase them and allow others to re-use them. As to the unhappy scenarios, the developers don’t need to wait for them to actually happen. Error production (and reproduction) is easy in Storybook and most, if not all, unhappy scenarios can be tested and amended beforehand.
 
 Needless to say, we were very eager to introduce it at Malmberg, as it seemed exactly the solution we were looking for. The result is a library of robust, reusable components, a way to involve various stakeholders in the development of features and, last but not least, a gradual change in engineering culture: from silos to cross-pollination. The latter usually takes time, but the first step is made and we’re proud to have been a part of it.
-
-&zwj;

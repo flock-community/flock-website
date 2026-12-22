@@ -18,5 +18,3 @@ Together with Essent's UX researchers, the team asked customers what they needed
 Tom works mainly on the frontend, but building it meant working with the whole stack: Angular for the web applications, React Native for the mobile app, and Node.js serverless functions on AWS Lambda. All bound by the same API contract, making the feature appear in both channels at once.
 
 Now, instead of a number on a graph, customers get an explanation: where their gas goes and why. That insight gives them the tools to change their habits where it matters most. Helping people save energy, being a part of building the whole feature and helping the Netherlands become more sustainable in the process, is what makes this assignment stand out for Tom.
-
-&zwj;

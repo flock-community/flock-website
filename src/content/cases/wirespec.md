@@ -22,21 +22,13 @@ As a result both teams only respect the contract more or less (usually less) and
 
 Our goal was to write a new language which would not only specify how the data needs to be structured - but one which would literally *force* the developer to be compliant with the specs by generating the code.
 
-&zwj;
-
 <h2 class="h4">Wirespec isn’t a programming language but rather a contract specification language, one which describes how data is organised and moved around within a software system.</h2>
-
-&zwj;
 
 Furthermore, it helps generate the necessary code to make this data transfer happen in a safe and consistent manner across multiple programming languages. Our ambition is to do away with the huge API specifications defined as a Json schema, cut unnecessary discussions between teams and make communication throughout microservices a piece of cake.
 
 <figure class="align-floatleft" style="max-width:30%"><div><img src="/assets/images/65f41a75a732eab62399c506_UrNyg9WuqYF5yVD6CBmA0ekN6FcLzuRBuvJuTg838AEikHJy3Y7GITE-36NTmi1-i1sAvTOLViNhSyAyWV6rLhXeDLP8MTlYjRaB228Nm-0lvXzypAlw7V4Gt0WCHuTRRGyioWsV7-XWzSTknz8eneQ.jpeg" loading="lazy" alt=""></div></figure>
 
-&zwj;
-
 <h2 class="h4">Current status</h2>
-
-&zwj;
 
 Currently, Wirespec is in the development stage. Several Flock. engineers are testing it already, we’re collecting feedback, we’re building plug-ins for some IDE’s and build tools. Once the 1.0 version is released, we’ll be looking for collaborators (and guinea pigs!) to help us develop Wirespec, test it and provide feedback. Our goal is to produce a commercially stable version in the months to come.
 

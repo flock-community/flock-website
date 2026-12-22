@@ -4,6 +4,20 @@
   .richtext {
     display: flow-root; /* contains floated figures */
 
+    /* white space between blocks, so the content needs no empty lines of its own */
+    & :is(p, ul, ol, blockquote) {
+      margin-bottom: 24px;
+    }
+
+    & :is(h2, h3) {
+      margin-top: 48px;
+      margin-bottom: 12px;
+    }
+
+    & > :first-child {
+      margin-top: 0;
+    }
+
     & p {
       position: relative;
       text-align: left;
@@ -16,7 +30,6 @@
 
     /* a heading styled as a smaller one: <h2 class="h4"> */
     & .h4 {
-      margin-block: 10px;
       font-family: Technasans, sans-serif;
       font-size: 18px;
       line-height: 24px;

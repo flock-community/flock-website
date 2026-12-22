@@ -25,8 +25,4 @@ Remarkably, within just two Hack Day sessions, spanning four days in total, we p
 
 We have to say collaborating with our partner on this project has been very rewarding. We are delighted to have provided a solution tailored to their needs, showcasing the power of partnership and collective problem-solving.
 
-&zwj;
-
 Do you find yourself facing a challenge beyond your current resources? Don’t wait any longer and reach out to Flock.! Together, we can unlock innovative solutions through the strength of collaboration.
-
-&zwj;
