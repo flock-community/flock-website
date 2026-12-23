@@ -14,13 +14,13 @@ video: "/assets/videos/flock-video-slomo.mp4"
 
 In een bedrijf is er vaak een enthousiaste kern rondom AI. Bij Albert Heijn was dat het innovatieteam, waar Sjors in werkte. In het begin was dat team zelf verantwoordelijk voor de koppeling van Steijn met de domeinen, zoals producten en bonus. Maar de domeinteams kennen hun eigen domein het best: producten, recepten, search, bonus etc. Het product search team weet bijvoorbeeld precies hoe klanten naar producten zoeken.
 
-Hoe krijg je die teams mee? Flock en Albert Heijn dachten daar hetzelfde over: betrekken, laten meedenken en eigenaarschap geven. Tijdens een speciale versnellingsperiode begeleidde Sjors één samengesteld team, met mensen uit die domeinteams en data scientists. We begonnen bij de basis: wat verwachten jullie eigenlijk van een AI-agent? Daarna werkten we samen om producten vindbaar te maken via Steijn. Zo droeg Sjors vanuit het innovatieteam de verantwoordelijkheid voor alles rond producten over aan dat team.
+Hoe krijg je die teams mee? Flock en Albert Heijn dachten daar hetzelfde over: betrekken, laten meedenken en eigenaarschap geven. Tijdens een speciale versnellingsperiode begeleidde Sjors één samengesteld team, met mensen uit die domeinteams en data scientists. We begonnen bij de basis: wat verwachten jullie eigenlijk van een AI-agent? Daarna werkten we samen aan het zoeken, sorteren en filteren van producten via Steijn. Zo droeg Sjors vanuit het innovatieteam de verantwoordelijkheid voor alles rond producten over aan dat team.
 
 <h2 class="h4">2. Niet de UI testen, maar het gedrag</h2>
 
 Zodra meerdere teams tegelijk aan één agent bouwen, komt de volgende vraag: hoe weet je dat het systeem zich blijft gedragen zoals jij wilt? Testers noemen dat regressie: iets wat gisteren goed ging en vandaag niet meer.
 
-Bij een webshop controleert een tester of een knop werkt en of het juiste op het scherm staat. Bij een agent zegt dat weinig, want het gedrag zit in het gesprek. Dus bedenk je scenario's en test je gesprekken. Dat worden er al snel te veel om met de hand na te lezen, en daarom doen we ook dat met AI: een model scoort elk gesprek, over alle scenario's heen. Samen geeft dat één totaalscore die we continu volgen. Zo is de kwaliteit van een agent een getal geworden waar teams op kunnen sturen.
+Bij een webshop controleert een tester of een knop werkt en of het juiste op het scherm staat. Bij een agent zegt dat weinig, want het gedrag zit in het gesprek. Dus bedenk je scenario's en test je gesprekken. Een voorbeeld: een klant zoekt een goedkoop product, en dan hoort het goedkoopste vooraan te staan. Dat worden er al snel te veel om met de hand na te lezen, en daarom doen we ook dat met AI: een model scoort elk gesprek, over alle scenario's heen. Samen geeft dat één totaalscore die we continu volgen. Zo is de kwaliteit van een agent een getal geworden waar teams op kunnen sturen.
 
 <h2 class="h4">3. De valkuil van de overvolle prompt</h2>
 
@@ -32,7 +32,7 @@ Eén voorbeeld. Steijn werkt met een hoofdagent en gespecialiseerde domeinagents
 
 Gespecialiseerde agents houden de prompts schoon, maar ze kosten tijd. Een LLM is van nature niet snel, en elke extra denkstap en elk overleg tussen agents merkt de klant als wachten. Dus kies je per stap welk model je inzet. Soms konden we een trage LLM-call vervangen door een snel decision model.
 
-Eén knelpunt zat op een plek waar we het niet verwachtten: producten filteren op basis van de titel. Dat klinkt simpel, maar hoe minder relevant de producten zijn, hoe langer de AI erover nadenkt.
+Eén knelpunt zat op een plek waar we het niet verwachtten: producten filteren op basis van de titel. Dat klinkt simpel, maar hoe minder relevant de producten zijn, hoe langer de AI erover nadenkt. Daarom zijn we op categorie gaan filteren, zodat de niet-relevante producten er al uit zijn.
 
 Wat we hiervan meenemen: developers krijg je mee door ze te laten meedenken en eigenaar te maken van hun eigen deel van de agent.
 
