@@ -20,7 +20,7 @@ Hoe krijg je die teams mee? Flock en Albert Heijn dachten daar hetzelfde over: b
 
 Zodra meerdere teams tegelijk aan één agent bouwen, komt de volgende vraag: hoe weet je dat het systeem zich blijft gedragen zoals jij wilt? Testers noemen dat regressie: iets wat gisteren goed ging en vandaag niet meer.
 
-Bij een webshop controleert een tester of een knop werkt en of het juiste op het scherm staat. Bij een agent zegt dat weinig, want het gedrag zit in het gesprek. Dus bedenk je scenario's en test je gesprekken. Een voorbeeld: een klant zoekt een goedkoop product, en dan hoort het goedkoopste vooraan te staan. Dat worden er al snel te veel om met de hand na te lezen, en daarom doen we ook dat met AI: een model scoort elk gesprek, over alle scenario's heen. Samen geeft dat één totaalscore die we continu volgen. Zo is de kwaliteit van een agent een getal geworden waar teams op kunnen sturen.
+Een webshop test je op wat er op het scherm staat en of het werkt. Bij een agent moet je gedrag valideren, en dat vraagt een andere manier van denken en ontwerpen. Je schrijft scenario's, bijvoorbeeld: wie een goedkoop product zoekt, krijgt het goedkoopste vooraan. De gesprekken laten we door AI beoordelen. De scores over alle scenario's vormen samen één totaalscore, waarmee we de kwaliteit van de agent kunnen volgen.
 
 <h2 class="h4">3. De valkuil van de overvolle prompt</h2>
 
