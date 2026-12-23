@@ -34,6 +34,6 @@ Gespecialiseerde agents houden de prompts schoon, maar ze kosten tijd. Een LLM i
 
 Eén knelpunt zat op een plek waar we het niet verwachtten: producten filteren op basis van de titel. Dat klinkt simpel, maar hoe minder relevant de producten zijn, hoe langer de AI erover nadenkt.
 
-Wat we hiervan meenemen: developers krijg je niet mee met tools alleen. Ze willen meedenken en eigenaar zijn van hun eigen deel van de agent.
+Wat we hiervan meenemen: developers krijg je mee door ze te laten meedenken en eigenaar te maken van hun eigen deel van de agent.
 
 Wil je met AI dichter bij je klant komen? Onze consultants denken graag met je mee.
