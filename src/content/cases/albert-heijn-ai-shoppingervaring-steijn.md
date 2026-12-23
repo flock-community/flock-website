@@ -12,7 +12,7 @@ video: "/assets/videos/flock-video-slomo.mp4"
 
 <h2 class="h4">1. Van innovatieteam naar de hele organisatie</h2>
 
-Sjors werkte in het innovatieteam, de enthousiaste kern rondom AI die je in veel bedrijven wel vindt. Maar een assistent die alles moet weten over producten, aanbiedingen en recepten bouw je niet met dat ene team. Daarvoor heb je de domeinteams nodig: product search, bonus, recepten. Zij kennen hun eigen domein het best. Het product search team weet bijvoorbeeld precies hoe klanten naar producten zoeken.
+Sjors werkte in het innovatieteam, de enthousiaste kern rondom AI die je in veel bedrijven wel vindt. Maar een assistent die alles moet weten over producten, aanbiedingen en recepten bouw je niet met dat ene team. Daarvoor heb je de domeinteams nodig: producten, recepten, search, bonus etc. Zij kennen hun eigen domein het best. Het product search team weet bijvoorbeeld precies hoe klanten naar producten zoeken.
 
 Hoe krijg je die teams mee? Flock en Albert Heijn dachten daar hetzelfde over: betrekken, laten meedenken en eigenaarschap geven. Tijdens een speciale versnellingsperiode begeleidde Sjors het product search team en het bonusteam. We begonnen bij de basis: wat verwachten jullie eigenlijk van een AI-agent? Daarna werkten we als één team om producten vindbaar te maken via Steijn.
 
