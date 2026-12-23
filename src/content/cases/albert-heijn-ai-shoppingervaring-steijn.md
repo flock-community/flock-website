@@ -2,7 +2,7 @@
 title: "Van een webshop naar een AI-shoppingervaring"
 subtitle: "Waar klanten écht blij van worden. Hoe doe je dat als grote organisatie?"
 order: 0
-intro: "Met Steijn, de AI-assistent van Albert Heijn, plannen en bestellen klanten hun boodschappen en doen ze ideeën op voor recepten en aanbiedingen. Albert Heijn noemt dat Agentic Shopping, en het wordt een steeds belangrijker kanaal. Flock bouwde mee aan Steijn en hielp de teams er zelf eigenaar van te worden. Onze AI engineer Sjors Engels werkte mee in het innovatieteam. Dit zijn de vier dingen die daar lastig bleken, van cultuur tot techniek."
+intro: "Met Steijn, de AI-assistent van Albert Heijn, plannen en bestellen klanten hun boodschappen en doen ze ideeën op voor recepten en aanbiedingen. Albert Heijn noemt dat Agentic Shopping, en het wordt een steeds belangrijker kanaal. Onze AI engineer Sjors Engels bouwde in het innovatieteam mee aan Steijn en hielp een domeinteam er zelf eigenaar van te worden. Dit zijn de vier dingen die daar lastig bleken, van cultuur tot techniek."
 thumbnail: "/assets/images/albert-heijn-steijn-ai-shopping.jpg"
 background: "/assets/images/albert-heijn-steijn-ai-shopping.jpg"
 technologies:
