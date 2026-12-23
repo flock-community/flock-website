@@ -308,12 +308,11 @@
     background-position: 0 0;
     background-repeat: no-repeat;
     background-size: auto;
-    justify-content: flex-start;
     padding-bottom: 8px;
     padding-left: 35px;
     font-size: 17px;
     list-style-type: none;
-    display: flex;
+    display: block;
   }
 
   blockquote {
