@@ -26,7 +26,7 @@ Bij een webshop controleert Quality Assurance (QA) of een knop werkt en of het j
 
 Wie meet, ziet ook waar de agent ontspoort. Hij valt in herhaling, schakelt over naar de verkeerde taal of gaat zelf producten filteren in plaats van opnieuw te zoeken. De verleiding is groot om voor elk geval een extra regel aan de prompt toe te voegen. Maar de context van een AI is beperkt: hoe meer erin staat, hoe minder elke regel opvalt.
 
-Eén voorbeeld. Steijn werkt met een hoofdagent en gespecialiseerde domeinagents. Een van die domeinagents somde alle producten op, terwijl we van de hoofdagent juist een samenvatting wilden. Dat oplossen in de hoofdagent kostte een hele alinea aan instructies, zonder garantie dat het werkte. De oplossing lag bij de bron: we pasten het gedrag aan in de domeinagent zelf.
+Eén voorbeeld. Steijn werkt met een hoofdagent en gespecialiseerde domeinagents. Een van die domeinagents somde alle producten op, terwijl we van de hoofdagent juist een samenvatting wilden. In de hoofdagent kregen we dat pas werkend met strenge, overdreven eisen en een uitgebreide uitleg met voorbeelden. Voor zo'n klein randgeval nam dat veel te veel ruimte in de prompt in. De oplossing lag bij de bron: we pasten het gedrag aan in de domeinagent zelf.
 
 <h2 class="h4">4. Slim omgaan met snelheid</h2>
 
