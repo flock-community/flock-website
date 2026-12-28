@@ -26,7 +26,7 @@ Een webshop test je op wat er op het scherm staat en of het werkt. Bij een agent
 
 Wie meet, ziet ook waar de agent ontspoort. Hij valt in herhaling, schakelt over naar de verkeerde taal of gaat zelf producten filteren in plaats van opnieuw te zoeken. De verleiding is groot om voor elk geval een extra regel aan de prompt toe te voegen. Maar de context van een AI is beperkt: hoe meer erin staat, hoe minder elke regel opvalt.
 
-Eén voorbeeld. Steijn werkt met een hoofdagent en gespecialiseerde domeinagents. Een van die domeinagents somde alle producten op, terwijl we van de hoofdagent juist een samenvatting wilden. In de hoofdagent kregen we dat pas werkend met strenge, overdreven eisen en een uitgebreide uitleg met voorbeelden. Voor zo'n klein randgeval kostte dat veel te veel ruimte in de prompt. Dat wil je niet. Zo'n lange instructie gaat de rest van de prompt overheersen, en dat moet je dan op andere plekken weer compenseren. De agent moet met steeds meer rekening houden, verliest zijn scherpte, en uiteindelijk gaat het mis.
+Eén voorbeeld. Steijn werkt met een hoofdagent en gespecialiseerde domeinagents. Een van die domeinagents somde alle producten op, terwijl we van de hoofdagent juist een samenvatting wilden. In de hoofdagent kregen we dat pas werkend met strenge, overdreven eisen en een uitgebreide uitleg met voorbeelden. Voor zo'n klein randgeval kostte dat veel te veel ruimte in de prompt. Zo'n lange instructie gaat de rest van de prompt overheersen, en dat moet je dan op andere plekken weer compenseren. Daarom hebben we het aangepast waar het ontstond: in de domeinagent zelf. Zo bleef de prompt van de hoofdagent vrij van een regel voor één randgeval.
 
 <h2 class="h4">4. Slim omgaan met snelheid</h2>
 
