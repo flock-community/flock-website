@@ -32,7 +32,7 @@ Eén voorbeeld. Steijn werkt met een hoofdagent en gespecialiseerde domeinagents
 
 Gespecialiseerde agents houden de prompts schoon, maar ze kosten tijd. Een LLM is van nature niet snel, en elke extra denkstap en elk overleg tussen agents merkt de klant als wachten. Dus kies je per stap welk model je inzet. Soms konden we een trage LLM-call vervangen door een snel decision model.
 
-Eén knelpunt zat op een plek waar we het niet verwachtten: producten filteren op basis van de titel. Dat klinkt simpel, maar hoe minder relevant de producten zijn, hoe langer de AI erover nadenkt. Daarom zijn we op categorie gaan filteren, zodat de niet-relevante producten er al uit zijn.
+Eén knelpunt zat op een plek waar we het niet verwachtten: producten filteren op basis van de titel. Dat lijkt simpel voor een LLM, maar hoe minder relevant de titels van producten zijn, hoe langer de AI erover blijft nadenken en afwegen of het product relevant zou kunnen zijn. Daarom zijn we op categorie gaan filteren, waar moeilijk over te twisten valt, zodat de niet-relevante producten er al uit zijn.
 
 Een agent bouwen vraagt dat je anders over software nadenkt. Je test gesprekken in plaats van schermen, elke regel in de prompt vecht om aandacht en elke denkstap kost de klant wachttijd. Dat maakt het lastig, en eerlijk gezegd ook erg leuk om te doen.
 
