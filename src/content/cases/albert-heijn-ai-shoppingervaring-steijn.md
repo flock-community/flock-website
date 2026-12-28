@@ -14,7 +14,7 @@ video: "/assets/videos/flock-video-slomo.mp4"
 
 In een bedrijf is er vaak een enthousiaste kern rondom AI. Bij Albert Heijn was dat het innovatieteam, waar Sjors in werkte. In het begin was dat team zelf verantwoordelijk voor de koppeling van Steijn met de domeinen, zoals producten en bonus. Maar de domeinteams kennen hun eigen domein het best: producten, recepten, search, bonus etc. Het product search team weet bijvoorbeeld precies hoe klanten naar producten zoeken.
 
-Hoe krijg je die teams mee? Flock en Albert Heijn dachten daar hetzelfde over: betrekken, laten meedenken en eigenaarschap geven. Tijdens een speciale versnellingsperiode begeleidde Sjors één samengesteld team, met mensen uit die domeinteams en data scientists. We begonnen bij de basis: wat verwachten jullie eigenlijk van een AI-agent? Daarna werkten we samen aan het verbeteren van zoeken, sorteren en filteren van producten via Steijn.
+Hoe krijg je die teams mee? Flock en Albert Heijn dachten daar hetzelfde over: betrekken, laten meedenken en eigenaarschap geven. Tijdens een speciale versnellingsperiode begeleidde Sjors één samengesteld team, met mensen uit die domeinteams en data scientists. Sjors liet het team eerst zelf bedenken wat een AI-agent moet kunnen, in plaats van te kijken naar wat hij nog niet kan. Doordat ze zelf nadachten over het resultaat, kregen ze zin om de verantwoordelijkheid op te pakken. Daarna werkten we samen aan het verbeteren van zoeken, sorteren en filteren van producten via Steijn.
 
 <h2 class="h4">2. Niet de UI testen, maar het gedrag</h2>
 
