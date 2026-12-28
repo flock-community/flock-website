@@ -2,7 +2,7 @@
 title: "Van een webshop naar een AI-shoppingervaring"
 subtitle: "AI-agents in grote organisaties: hoe doe je dat en wat zijn de uitdagingen?"
 order: 0
-intro: "Met Steijn, de AI-assistent van Albert Heijn, plannen en bestellen klanten hun boodschappen en doen ze ideeën op voor recepten en aanbiedingen. Albert Heijn noemt dat Agentic Shopping, en het wordt een steeds belangrijker kanaal. Onze AI engineer Sjors Engels bouwde in het innovatieteam mee aan Steijn en droeg de verantwoordelijkheid voor alles rond producten over aan de mensen die dat domein kennen. Dit zijn de vier dingen die daar lastig bleken, van cultuur tot techniek."
+intro: "Met Steijn, de AI-assistent van Albert Heijn, plannen en bestellen klanten hun boodschappen en doen ze ideeën op voor recepten en aanbiedingen. Albert Heijn noemt dat Agentic Shopping, en het wordt een steeds belangrijker kanaal. Onze AI engineer Sjors Engels bouwde in het innovatieteam mee aan Steijn en hielp een team van domeinexperts op gang. Een chatagent ontwikkelen binnen een grote organisatie heeft zijn uitdagingen. Sjors kwam er vier tegen, van cultuur tot techniek."
 thumbnail: "/assets/images/albert-heijn-steijn-ai-shopping.jpg"
 background: "/assets/images/albert-heijn-steijn-ai-shopping.jpg"
 technologies:
