@@ -42,5 +42,9 @@
   "java-script": {
     "name": "Java Script",
     "icon": "/assets/images/6128e8f25ab32d11780653c0_JavaScript.jpeg"
+  },
+  "rust": {
+    "name": "Rust",
+    "icon": "/assets/images/rust-logo.svg"
   }
 }
